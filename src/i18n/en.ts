@@ -92,6 +92,7 @@ export const en: Content = {
     seed: 'Seed',
     replot: 'Replot',
     language: 'Language',
+    linkLabels: {},
   },
   works: {
     distillation: {

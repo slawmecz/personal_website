@@ -233,7 +233,19 @@ section {
   position: relative;
   width: clamp(130px, 14vw, 200px);
   margin-top: 0.4rem;
-  transform: rotate(-1.6deg);
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(-1.6deg + var(--tilt, 0deg)));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2;
+}
+
+html.js .portrait {
+  cursor: grab;
+}
+
+.portrait.held {
+  cursor: grabbing;
 }
 
 .portrait img {
@@ -241,6 +253,7 @@ section {
   width: 100%;
   height: auto;
   filter: saturate(0.85) contrast(1.02);
+  pointer-events: none;
 }
 
 .portrait::before,
@@ -387,9 +400,9 @@ section {
   transition: none;
 }
 
-/* on hover the pen revisits a finished drawing */
+/* under the pointer the sheet and the pen drift slowly after it */
 
-.plot .pen-head.tracing {
+.plot .pen-head.following {
   opacity: 1;
   transition: none;
 }
@@ -455,13 +468,6 @@ html.js .plot:not([data-state]) .pen-head {
   flex-direction: column;
   gap: 0.8rem;
   align-items: flex-start;
-}
-
-.work-number {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .work-catalogue {
@@ -636,7 +642,7 @@ html.js .plot:not([data-state]) .pen-head {
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1.15;
-  margin: 0.3rem 0 0.4rem;
+  margin: 0 0 0.4rem;
 }
 
 .earlier-text p {

@@ -13,19 +13,17 @@ interface Props {
 }
 
 const { work, text, ui, lang, index } = Astro.props;
-const number = String(index + 1).padStart(2, '0');
 ---
 
 <article class="work" id={work.slug}>
   <div class="work-meta">
-    <span class="work-number">No. {number}</span>
     <p class="work-catalogue">{text.catalogue}</p>
     {
       work.links && (
         <p class="work-links">
           {work.links.map((l) => (
             <a href={l.href} rel="noopener">
-              {l.label}
+              {ui.linkLabels[l.label] ?? l.label}
             </a>
           ))}
         </p>

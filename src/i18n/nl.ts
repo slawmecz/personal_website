@@ -92,6 +92,7 @@ export const nl: Content = {
     seed: 'Seed',
     replot: 'Opnieuw tekenen',
     language: 'Taal',
+    linkLabels: { Code: 'Code', Thesis: 'Scriptie', code: 'code', site: 'site', preview: 'voorbeeld' },
   },
   works: {
     distillation: {

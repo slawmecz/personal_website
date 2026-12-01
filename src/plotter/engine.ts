@@ -27,11 +27,15 @@ function draw(p: Plot, seed: number): void {
   p.svg.innerHTML = sketchMarkup(fn(mulberry32(seed), p.variant, words));
 }
 
+function parkPoint(p: Plot): { x: number; y: number } {
+  const vb = p.svg.viewBox.baseVal;
+  return { x: vb.width - 18, y: vb.height - 18 };
+}
+
 function park(p: Plot, head: SVGGElement): void {
-  const w = p.svg.viewBox.baseVal.width;
-  const h = p.svg.viewBox.baseVal.height;
+  const at = parkPoint(p);
   head.setAttribute('class', 'pen-head parked');
-  head.style.transform = `translate(${w - 18}px, ${h - 18}px)`;
+  head.style.transform = `translate(${at.x}px, ${at.y}px)`;
 }
 
 function plot(p: Plot): void {
@@ -113,44 +117,80 @@ function plot(p: Plot): void {
   p.cancel = () => cancelAnimationFrame(raf);
 }
 
-// The pen runs over a finished drawing once more, without redrawing it.
-function trace(p: Plot): void {
-  if (p.state !== 'done' || p.cancel || reduceMotion) return;
-  const paths = Array.from(p.svg.querySelectorAll<SVGPathElement>('g.strokes path'));
-  const head = p.svg.querySelector<SVGGElement>('g.pen-head');
-  if (!head || !paths.length) return;
-  const lens = paths.map((x) => x.getTotalLength());
-  const starts: number[] = [];
-  let total = 0;
-  for (const l of lens) {
-    starts.push(total);
-    total += l;
-  }
-  const duration = Math.min(1600, Math.max(700, total / 2.2));
-  const t0 = performance.now();
-  let cursor = 0;
+// While the pointer rests on a finished drawing, the sheet and the pen drift slowly after it.
+function follow(p: Plot): void {
+  const vb = p.svg.viewBox.baseVal;
+  const home = parkPoint(p);
+  const sheet = { x: 0, y: 0, tx: 0, ty: 0 };
+  const pen = { x: home.x, y: home.y, tx: home.x, ty: home.y };
+  let active = false;
   let raf = 0;
-  head.setAttribute('class', 'pen-head tracing');
-  const step = (now: number) => {
-    const t = Math.min(1, (now - t0) / duration);
-    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const at = total * eased;
-    while (cursor < paths.length - 1 && starts[cursor] + lens[cursor] < at) cursor++;
-    const x = paths[cursor];
-    const pt = x.getPointAtLength(Math.max(0, Math.min(lens[cursor], at - starts[cursor])));
-    head.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
-    head.setAttribute('class', `pen-head tracing ${x.getAttribute('class') ?? ''}`);
-    if (t < 1) raf = requestAnimationFrame(step);
-    else {
-      p.cancel = undefined;
-      park(p, head);
+
+  const groups = () => ({
+    strokes: p.svg.querySelector<SVGGElement>('g.strokes'),
+    labels: p.svg.querySelector<SVGGElement>('g.labels'),
+    head: p.svg.querySelector<SVGGElement>('g.pen-head'),
+  });
+
+  const tick = () => {
+    const g = groups();
+    if (!g.strokes || !g.labels || !g.head || p.state !== 'done') {
+      raf = 0;
+      return;
     }
+    sheet.x += (sheet.tx - sheet.x) * 0.045;
+    sheet.y += (sheet.ty - sheet.y) * 0.045;
+    pen.x += (pen.tx - pen.x) * 0.035;
+    pen.y += (pen.ty - pen.y) * 0.035;
+    g.strokes.style.transform = `translate(${sheet.x}px, ${sheet.y}px)`;
+    g.labels.style.transform = `translate(${sheet.x * 1.7}px, ${sheet.y * 1.7}px)`;
+    g.head.style.transform = `translate(${pen.x}px, ${pen.y}px)`;
+    const rest =
+      !active &&
+      Math.abs(sheet.tx - sheet.x) < 0.05 &&
+      Math.abs(sheet.ty - sheet.y) < 0.05 &&
+      Math.abs(pen.tx - pen.x) < 0.3 &&
+      Math.abs(pen.ty - pen.y) < 0.3;
+    if (rest) {
+      g.strokes.style.transform = '';
+      g.labels.style.transform = '';
+      park(p, g.head);
+      pen.x = home.x;
+      pen.y = home.y;
+      raf = 0;
+      return;
+    }
+    raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(step);
-  p.cancel = () => {
-    cancelAnimationFrame(raf);
-    p.cancel = undefined;
+
+  const run = () => {
+    if (!raf) raf = requestAnimationFrame(tick);
   };
+
+  p.el.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || p.state !== 'done' || p.cancel) return;
+    const r = p.svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const ux = ((e.clientX - r.left) / r.width) * vb.width;
+    const uy = ((e.clientY - r.top) / r.height) * vb.height;
+    sheet.tx = (ux / vb.width - 0.5) * 12;
+    sheet.ty = (uy / vb.height - 0.5) * 12;
+    pen.tx = ux;
+    pen.ty = uy;
+    const head = groups().head;
+    if (head) head.setAttribute('class', 'pen-head following');
+    active = true;
+    run();
+  });
+
+  p.el.addEventListener('pointerleave', () => {
+    active = false;
+    sheet.tx = 0;
+    sheet.ty = 0;
+    pen.tx = home.x;
+    pen.ty = home.y;
+    run();
+  });
 }
 
 function replot(p: Plot, seed: number): void {
@@ -196,16 +236,11 @@ function setupPlots(): void {
 
   for (const p of plots) {
     if (!p.el.hasAttribute('data-replot')) continue;
-    const again = () => {
+    p.el.addEventListener('click', () => {
       if (p.state === 'idle') return;
       replot(p, Math.floor(Math.random() * 1e6));
-    };
-    p.el.addEventListener('click', again);
-    if (finePointer) {
-      p.el.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse') trace(p);
-      });
-    }
+    });
+    if (finePointer && !reduceMotion) follow(p);
   }
 }
 
@@ -267,10 +302,78 @@ function setupNav(): void {
   for (const s of sections) io.observe(s);
 }
 
+// A language picked by hand is remembered, so the automatic choice does not override it.
+function setupLang(): void {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.lang a[lang]')) {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', a.getAttribute('lang') ?? 'en');
+      } catch {
+        // storage can be unavailable, the link still works
+      }
+    });
+  }
+}
+
+// The portrait is pinned loosely: it can be dragged anywhere and drifts back on its own.
+function setupPortrait(): void {
+  const el = document.querySelector<HTMLElement>('.portrait');
+  if (!el || reduceMotion) return;
+  const pos = { x: 0, y: 0 };
+  let grab: { id: number; x: number; y: number; ox: number; oy: number } | null = null;
+  let raf = 0;
+
+  const apply = () => {
+    el.style.setProperty('--dx', `${pos.x}px`);
+    el.style.setProperty('--dy', `${pos.y}px`);
+    el.style.setProperty('--tilt', `${pos.x * 0.02}deg`);
+  };
+
+  const settle = () => {
+    pos.x += (0 - pos.x) * 0.03;
+    pos.y += (0 - pos.y) * 0.03;
+    if (Math.abs(pos.x) < 0.2 && Math.abs(pos.y) < 0.2) {
+      pos.x = 0;
+      pos.y = 0;
+      apply();
+      raf = 0;
+      return;
+    }
+    apply();
+    raf = requestAnimationFrame(settle);
+  };
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: pos.x, oy: pos.y };
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('held');
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    pos.x = grab.ox + (e.clientX - grab.x);
+    pos.y = grab.oy + (e.clientY - grab.y);
+    apply();
+  });
+  const release = (e: PointerEvent) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    grab = null;
+    el.classList.remove('held');
+    if (!raf) raf = requestAnimationFrame(settle);
+  };
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+}
+
 export function boot(): void {
   setSeed(session);
   setupPlots();
   setupReplotAll();
   setupReadout();
   setupNav();
+  setupLang();
+  setupPortrait();
 }

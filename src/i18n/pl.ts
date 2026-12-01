@@ -95,6 +95,7 @@ export const pl: Content = {
     seed: 'Ziarno',
     replot: 'Kreśl ponownie',
     language: 'Język',
+    linkLabels: { Code: 'Kod', Thesis: 'Praca dyplomowa', code: 'kod', site: 'strona', preview: 'podgląd' },
   },
   works: {
     distillation: {

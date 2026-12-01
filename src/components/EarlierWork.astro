@@ -13,13 +13,11 @@ interface Props {
 }
 
 const { work, text, ui, lang, index } = Astro.props;
-const number = String(index + 1).padStart(2, '0');
 ---
 
 <article class="earlier" id={work.slug}>
   <Plot name={work.sketch} seed={48213 + index * 7919} lang={lang} label={text.caption} replot />
   <div class="earlier-text">
-    <span class="work-number">No. {number}</span>
     <h3>{text.title}</h3>
     <p>{text.short}</p>
     {
@@ -27,7 +25,7 @@ const number = String(index + 1).padStart(2, '0');
         <p class="work-links">
           {work.links.map((l) => (
             <a href={l.href} rel="noopener">
-              {l.label}
+              {ui.linkLabels[l.label] ?? l.label}
             </a>
           ))}
         </p>

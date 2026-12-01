@@ -38,6 +38,7 @@ export interface Content {
     seed: string;
     replot: string;
     language: string;
+    linkLabels: Record<string, string>;
   };
   works: Record<string, WorkText>;
 }

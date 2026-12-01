@@ -104,6 +104,28 @@ const person = {
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {
+      lang === 'en' && (
+        <script is:inline define:vars={{ base }}>
+          // Readers who prefer Polish or Dutch go to that version, unless they chose one before.
+          try {
+            var chosen = localStorage.getItem('lang');
+            var want = chosen;
+            if (!want) {
+              var list = navigator.languages || [navigator.language];
+              for (var i = 0; i < list.length; i++) {
+                var code = String(list[i]).slice(0, 2).toLowerCase();
+                if (code === 'pl' || code === 'nl' || code === 'en') {
+                  want = code;
+                  break;
+                }
+              }
+            }
+            if (want === 'pl' || want === 'nl') location.replace(base + '/' + want + '/');
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -167,6 +189,7 @@ const person = {
               sizes="(max-width: 520px) 150px, 200px"
               format="webp"
               loading="eager"
+              draggable="false"
             />
             <svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
               <circle cx="8" cy="8" r="4.5"></circle>
