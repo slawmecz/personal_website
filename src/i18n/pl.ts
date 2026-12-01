@@ -47,6 +47,11 @@ export const pl: Content = {
       ],
     },
   ],
+  contactNote: 'Chętnie podejmę współpracę i rozmowę o badaniach, dobre pytania też mile widziane. Napisz do mnie.',
+  aside: {
+    label: 'Poza stroną',
+    text: 'Zaczęło się od trąbki: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metodę się ćwiczy, a nie zna. Brązowy pas w karate nauczył cierpliwości, szachy czytania pozycji przed ruchem, a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
+  },
   heroCaption:
     'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',
   portraitAlt: 'Portret: Slawomir Meczynski',

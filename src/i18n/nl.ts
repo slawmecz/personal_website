@@ -47,6 +47,11 @@ export const nl: Content = {
       ],
     },
   ],
+  contactNote: 'Open voor samenwerking, gesprekken over onderzoek en goede vragen. Schrijf me.',
+  aside: {
+    label: 'Naast het werk',
+    text: 'Het begon met een trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode iets is wat je oefent, niet iets wat je weet. Een bruine band karate leerde geduld, schaken leerde me een stelling te lezen voor ik zet, en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
+  },
   heroCaption:
     'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',
   portraitAlt: 'Portret van Slawomir Meczynski',

@@ -799,6 +799,26 @@ html.js .plot:not([data-state]) .pen-head {
   margin-bottom: 0.8rem;
 }
 
+.contact-note {
+  max-width: 26em;
+  margin-bottom: 0.8rem;
+}
+
+.aside {
+  margin-top: 2.2rem;
+  max-width: 28em;
+}
+
+.aside .mono {
+  margin-bottom: 0.5rem;
+}
+
+.aside p + p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .contact a {
   font-style: italic;
   font-size: clamp(1.4rem, 2.2vw, 2.1rem);

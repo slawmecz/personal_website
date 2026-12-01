@@ -47,6 +47,11 @@ export const en: Content = {
       ],
     },
   ],
+  contactNote: 'Open to collaboration, research conversations and good questions. Write to me.',
+  aside: {
+    label: 'Off the page',
+    text: 'It began with a trumpet: music school, finished with distinction, taught me that a method is practised, not known. A brown belt in karate taught patience, chess taught me to read a position before I move, and travel keeps reminding me that every system looks different from where its people stand.',
+  },
   heroCaption:
     'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
   portraitAlt: 'Portrait of Slawomir Meczynski',

@@ -257,9 +257,14 @@ const person = {
         </div>
         <div class="contact" id="contact">
           <p class="mono">{ui.contact}</p>
+          <p class="contact-note">{c.contactNote}</p>
           <a href={site.github} rel="noopener">github.com/slawmecz</a>
           <a href={site.linkedin} rel="noopener">linkedin.com/in/slawomir-meczynski</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <div class="aside">
+            <p class="mono">{c.aside.label}</p>
+            <p>{c.aside.text}</p>
+          </div>
         </div>
       </section>
     </main>

@@ -18,6 +18,8 @@ export interface Content {
   statement: string[];
   now: string[];
   brief: { label: string; items: string[] }[];
+  contactNote: string;
+  aside: { label: string; text: string };
   heroCaption: string;
   portraitAlt: string;
   commercialNote: string;
