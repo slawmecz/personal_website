@@ -2,18 +2,20 @@
 import { mulberry32 } from '../plotter/random';
 import { sketches } from '../plotter/sketches';
 import { sketchSvg } from '../plotter/render';
+import { wordsFor } from '../plotter/words';
 
 interface Props {
   name: string;
   variant?: string;
   seed?: number;
+  lang?: string;
   label: string;
   replot?: boolean;
   class?: string;
 }
 
-const { name, variant = '', seed = 48213, label, replot = false, class: cls = '' } = Astro.props;
-const sketch = sketches[name](mulberry32(seed), variant);
+const { name, variant = '', seed = 48213, lang = 'en', label, replot = false, class: cls = '' } = Astro.props;
+const sketch = sketches[name](mulberry32(seed), variant, wordsFor(lang));
 const svg = sketchSvg(sketch, `role="img" aria-label="${label.replace(/"/g, '&quot;')}"`);
 ---
 

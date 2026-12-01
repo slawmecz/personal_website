@@ -1,7 +1,8 @@
 import { Pad, type Pen, type Pt, type Sketch } from './pad';
 import { type Rng, int, pick, range, spread } from './random';
 
-export type SketchFn = (rng: Rng, variant: string) => Sketch;
+export type Words = (key: string) => string;
+export type SketchFn = (rng: Rng, variant: string, w: Words) => Sketch;
 
 // ---------------------------------------------------------------------------
 // Hero: self portrait as an incomplete knowledge graph
@@ -99,7 +100,7 @@ const tallEdges: GEdge[] = [
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
 ];
 
-function drawNode(pad: Pad, n: GNode): void {
+function drawNode(pad: Pad, n: GNode, w: Words): void {
   const r = nodeRadius[n.kind];
   const j = () => spread(pad.rng, 1);
   switch (n.kind) {
@@ -130,14 +131,14 @@ function drawNode(pad: Pad, n: GNode): void {
     }
   }
   if (n.label) {
-    pad.text(n.lx ?? n.x, n.ly ?? n.y, n.label, {
+    pad.text(n.lx ?? n.x, n.ly ?? n.y, w(n.label), {
       anchor: n.anchor ?? 'start',
       pen: n.kind === 'open' ? 2 : 1,
     });
   }
 }
 
-function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge): void {
+function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void {
   const a = nodes.get(e.a)!;
   const b = nodes.get(e.b)!;
   const dx = b.x - a.x;
@@ -166,11 +167,11 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge): void {
     }
     const mx = (x1 + x2) / 2 + nx * 5;
     const my = (y1 + y2) / 2 + ny * 5;
-    pad.text(mx, my, e.label, { kind: 'tag', anchor: 'middle', rotate: deg, pen });
+    pad.text(mx, my, w(e.label), { kind: 'tag', anchor: 'middle', rotate: deg, pen });
   }
 }
 
-const hero: SketchFn = (rng, variant) => {
+const hero: SketchFn = (rng, variant, w) => {
   const tall = variant === 'tall';
   const pad = new Pad(rng, tall ? 380 : 760, tall ? 520 : 600, 0.6);
   const nodes = tall ? tallNodes : wideNodes;
@@ -178,16 +179,16 @@ const hero: SketchFn = (rng, variant) => {
   const map = new Map(nodes.map((n) => [n.id, n]));
   const drawn = new Set<string>();
 
-  drawNode(pad, map.get('me')!);
+  drawNode(pad, map.get('me')!, w);
   drawn.add('me');
   for (const e of edges) {
     if (!drawn.has(e.a)) {
-      drawNode(pad, map.get(e.a)!);
+      drawNode(pad, map.get(e.a)!, w);
       drawn.add(e.a);
     }
-    drawEdge(pad, map, e);
+    drawEdge(pad, map, e, w);
     if (!drawn.has(e.b)) {
-      drawNode(pad, map.get(e.b)!);
+      drawNode(pad, map.get(e.b)!, w);
       drawn.add(e.b);
     }
   }
@@ -198,7 +199,7 @@ const hero: SketchFn = (rng, variant) => {
 // ---------------------------------------------------------------------------
 // Works
 
-const thesis: SketchFn = (rng) => {
+const thesis: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260);
   const h = { x: 80, y: 130 };
   const context: Pt[] = [
@@ -208,7 +209,7 @@ const thesis: SketchFn = (rng) => {
   ];
   pad.circle(h.x, h.y, 7);
   pad.circle(h.x, h.y, 10.5);
-  pad.text(h.x - 16, h.y + 4, 'h', { anchor: 'end' });
+  pad.text(h.x - 16, h.y + 4, w('h'), { anchor: 'end' });
   for (const c of context) {
     const dx = c.x - h.x;
     const dy = c.y - h.y;
@@ -218,7 +219,7 @@ const thesis: SketchFn = (rng) => {
   }
   const col = 290;
   const ys = [40, 76, 112, 148, 184, 220].map((y) => y + spread(rng, 3));
-  pad.text(col, 20, 't ?', { anchor: 'middle' });
+  pad.text(col, 20, w('t ?'), { anchor: 'middle' });
   const chosen = int(rng, 1, 4);
   ys.forEach((y, i) => {
     const dx = col - h.x;
@@ -233,13 +234,13 @@ const thesis: SketchFn = (rng) => {
   const dy = ty - h.y;
   const l = Math.hypot(dx, dy);
   pad.arrow(h.x + (dx / l) * 13, h.y + (dy / l) * 13, col - (dx / l) * 14, ty - (dy / l) * 14, 2);
-  pad.text((h.x + col) / 2, (h.y + ty) / 2 - 7, 'r', { kind: 'tag', anchor: 'middle', pen: 2, rotate: (Math.atan2(dy, dx) * 180) / Math.PI });
+  pad.text((h.x + col) / 2, (h.y + ty) / 2 - 7, w('r'), { kind: 'tag', anchor: 'middle', pen: 2, rotate: (Math.atan2(dy, dx) * 180) / Math.PI });
   pad.circle(col, ty, 11, 2);
   pad.crops();
   return pad.sketch();
 };
 
-const gesture: SketchFn = (rng) => {
+const gesture: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.45);
   const base: Pt[] = [
     { x: 85, y: 235 },
@@ -281,9 +282,9 @@ const gesture: SketchFn = (rng) => {
     for (let k = 0; k < win; k++) {
       const j = i - k;
       if (j < 0) break;
-      const w = win - k;
-      num += raw[j] * w;
-      den += w;
+      const wt = win - k;
+      num += raw[j] * wt;
+      den += wt;
     }
     return num / den;
   });
@@ -291,15 +292,15 @@ const gesture: SketchFn = (rng) => {
   pad.tremor = 0.15;
   pad.dashed(pts[8].x + 4, pts[8].y - 3, x0 - 4, toPt(raw[0], 0).y, 1, 4, 5, 0.8);
   pad.path(raw.map(toPt), 1, 1.1);
-  pad.text(x0, 52, 'raw', { kind: 'tag' });
+  pad.text(x0, 52, w('raw'), { kind: 'tag' });
   pad.path(wma.map(toPt), 2, 1.8);
-  pad.text(x0 + 34, 52, 'wma', { kind: 'tag', pen: 2 });
-  pad.text((x0 + x1) / 2, 232, 'index fingertip, x over time', { kind: 'tag', anchor: 'middle' });
+  pad.text(x0 + 34, 52, w('wma'), { kind: 'tag', pen: 2 });
+  pad.text((x0 + x1) / 2, 232, w('index fingertip, x over time'), { kind: 'tag', anchor: 'middle' });
   pad.crops();
   return pad.sketch();
 };
 
-const voice: SketchFn = (rng) => {
+const voice: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.2);
   const bars = 76;
   const x0 = 40;
@@ -333,15 +334,15 @@ const voice: SketchFn = (rng) => {
       pad.line(x, cy - h / 2, x, cy + h / 2, pen, pen === 1 ? 1.4 : 1.6);
     }
   };
-  pad.text(x0, 42, 'human', { kind: 'tag' });
+  pad.text(x0, 42, w('human'), { kind: 'tag' });
   row(human, 88, 1, 0.35);
-  pad.text(x0, 150, 'synthetic', { kind: 'tag', pen: 2 });
+  pad.text(x0, 150, w('synthetic'), { kind: 'tag', pen: 2 });
   row(synth, 196, 2, 0.05);
   pad.crops();
   return pad.sketch();
 };
 
-const sentence: SketchFn = (rng) => {
+const sentence: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.3);
   const tags = ['PER', 'ORG', 'LOC', 'DATE'];
   const left = 36;
@@ -351,15 +352,15 @@ const sentence: SketchFn = (rng) => {
     let x = left;
     const words: { x: number; w: number }[] = [];
     while (x < right - 14) {
-      const w = Math.min(right - x, int(rng, 14, 40));
+      const width = Math.min(right - x, int(rng, 14, 40));
       const pts: Pt[] = [];
       const freq = range(rng, 0.9, 1.4);
-      for (let k = 0; k <= w; k += 3) {
+      for (let k = 0; k <= width; k += 3) {
         pts.push({ x: x + k, y: y + Math.sin(k * freq + line) * 2.6 + spread(rng, 0.6) });
       }
       pad.path(pts, 1, 1.1);
-      words.push({ x, w });
-      x += w + int(rng, 7, 11);
+      words.push({ x, w: width });
+      x += width + int(rng, 7, 11);
     }
     const n = words.length > 3 && rng() < 0.4 ? 2 : 1;
     const marked = new Set<number>();
@@ -378,7 +379,7 @@ const sentence: SketchFn = (rng) => {
   return pad.sketch();
 };
 
-const logic: SketchFn = (rng) => {
+const logic: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.5);
   const r = 22;
   const worlds: { x: number; y: number; t: string }[] = [
@@ -387,40 +388,40 @@ const logic: SketchFn = (rng) => {
     { x: 95, y: 190, t: '¬p' },
     { x: 265, y: 190, t: 'q' },
   ];
-  const w = worlds.map((o) => ({ ...o, x: o.x + spread(rng, 4), y: o.y + spread(rng, 4) }));
-  for (const o of w) {
+  const ws = worlds.map((o) => ({ ...o, x: o.x + spread(rng, 4), y: o.y + spread(rng, 4) }));
+  for (const o of ws) {
     pad.circle(o.x, o.y, r);
     pad.text(o.x, o.y + 4.5, o.t, { anchor: 'middle' });
   }
   const link = (a: number, b: number, pen: Pen = 1) => {
-    const dx = w[b].x - w[a].x;
-    const dy = w[b].y - w[a].y;
+    const dx = ws[b].x - ws[a].x;
+    const dy = ws[b].y - ws[a].y;
     const l = Math.hypot(dx, dy);
-    pad.arrow(w[a].x + (dx / l) * (r + 3), w[a].y + (dy / l) * (r + 3), w[b].x - (dx / l) * (r + 4), w[b].y - (dy / l) * (r + 4), pen);
+    pad.arrow(ws[a].x + (dx / l) * (r + 3), ws[a].y + (dy / l) * (r + 3), ws[b].x - (dx / l) * (r + 4), ws[b].y - (dy / l) * (r + 4), pen);
   };
   link(0, 1);
   link(1, 3);
   link(0, 2);
   link(2, 3);
   // a loop back onto one world
-  const lp = w[1];
+  const lp = ws[1];
   pad.circle(lp.x + r * 0.78, lp.y - r * 0.78, 8.5);
-  pad.text(lp.x + r * 0.78 + 12, lp.y - r * 0.78 - 8, 'R', { kind: 'tag' });
+  pad.text(lp.x + r * 0.78 + 12, lp.y - r * 0.78 - 8, w('R'), { kind: 'tag' });
 
   // the agent learns p, so the world without p is gone
-  const g = w[2];
+  const g = ws[2];
   const k = r * 0.8;
   pad.line(g.x - k, g.y - k, g.x + k, g.y + k, 2);
   pad.line(g.x + k, g.y - k, g.x - k, g.y + k, 2);
-  const sx = (w[0].x + w[2].x) / 2;
-  const sy = (w[0].y + w[2].y) / 2;
+  const sx = (ws[0].x + ws[2].x) / 2;
+  const sy = (ws[0].y + ws[2].y) / 2;
   pad.line(sx - 8, sy - 5, sx + 8, sy + 5, 2);
-  pad.text(g.x + r + 8, g.y + 4, 'learn p', { kind: 'tag', pen: 2 });
+  pad.text(g.x + r + 8, g.y + 4, w('learn p'), { kind: 'tag', pen: 2 });
   pad.crops();
   return pad.sketch();
 };
 
-const tower: SketchFn = (rng) => {
+const tower: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.5);
   const ground = 228;
   const top = 28;
@@ -459,7 +460,7 @@ const tower: SketchFn = (rng) => {
   pad.rect(camX, camY - 3, 7, 5, 2);
   pad.line(camX + 7, camY - 3, camX + 11, camY - 5, 2);
   pad.line(camX + 7, camY + 2, camX + 11, camY + 4, 2);
-  pad.text(camX + 14, camY + 2, 'cam', { kind: 'tag', pen: 2 });
+  pad.text(camX + 14, camY + 2, w('cam'), { kind: 'tag', pen: 2 });
   const camX2 = left(camY) - 1;
   pad.rect(camX2 - 7, camY - 3, 7, 5, 2);
   for (const h of heads) {
@@ -472,7 +473,7 @@ const tower: SketchFn = (rng) => {
 };
 
 // Two singular value spectra: the distilled student keeps more of its tail.
-const distill: SketchFn = (rng) => {
+const distill: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.4);
   const ox = 48;
   const oy = 215;
@@ -480,8 +481,8 @@ const distill: SketchFn = (rng) => {
   const right = 300;
   pad.line(ox, oy, right, oy);
   pad.line(ox, oy, ox, top);
-  pad.text((ox + right) / 2, oy + 16, 'singular values, in order', { kind: 'tag', anchor: 'middle' });
-  pad.text(ox - 10, (oy + top) / 2, 'size', { kind: 'tag', anchor: 'middle', rotate: -90 });
+  pad.text((ox + right) / 2, oy + 16, w('singular values, in order'), { kind: 'tag', anchor: 'middle' });
+  pad.text(ox - 10, (oy + top) / 2, w('size'), { kind: 'tag', anchor: 'middle', rotate: -90 });
 
   const n = 36;
   const curve = (tau: number, pen: Pen, w: number) => {
@@ -497,15 +498,17 @@ const distill: SketchFn = (rng) => {
   const ceTau = range(rng, 4.5, 6);
   const kdTau = range(rng, 13, 17);
   const ce = curve(ceTau, 1, 1.3);
-  pad.text(ce[n].x + 6, ce[n].y + 3, 'plain answers', { kind: 'tag' });
+  pad.line(ox + 70, top + 8, ox + 84, top + 8, 1, 1.3);
+  pad.text(ox + 90, top + 11, w('plain answers'), { kind: 'tag' });
   const kd = curve(kdTau, 2, 1.8);
-  pad.text(kd[n].x + 6, kd[n].y + 3, 'distilled', { kind: 'tag', pen: 2 });
+  pad.line(ox + 70, top + 22, ox + 84, top + 22, 2, 1.8);
+  pad.text(ox + 90, top + 25, w('distilled'), { kind: 'tag', pen: 2 });
 
   // the slack between the two
   for (let i = 8; i <= 26; i += 3) {
     pad.line(ce[i].x, ce[i].y - 2, kd[i].x, kd[i].y + 2, 2, 0.8);
   }
-  pad.text(kd[18].x + 4, (kd[18].y + ce[18].y) / 2 - 8, 'wiggle room', { kind: 'tag', pen: 2 });
+  pad.text(kd[18].x + 4, (kd[18].y + ce[18].y) / 2 - 8, w('wiggle room'), { kind: 'tag', pen: 2 });
 
   // teacher and student, top right
   const tx = 262;
@@ -514,14 +517,14 @@ const distill: SketchFn = (rng) => {
   pad.circle(tx, ty, 8.5);
   pad.arrow(tx + 16, ty, tx + 44, ty, 1, 1, 5);
   pad.circle(tx + 52, ty, 6.5);
-  pad.text(tx, ty + 24, 'teacher', { kind: 'tag', anchor: 'middle' });
-  pad.text(tx + 52, ty + 24, 'student', { kind: 'tag', anchor: 'middle' });
+  pad.text(tx, ty + 24, w('teacher'), { kind: 'tag', anchor: 'middle' });
+  pad.text(tx + 52, ty + 24, w('student'), { kind: 'tag', anchor: 'middle' });
   pad.crops();
   return pad.sketch();
 };
 
 // Six reference frames tied by a symmetry, then the same frames let loose.
-const platonic: SketchFn = (rng) => {
+const platonic: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.4);
   const frames = (cx: number, cy: number, r: number, pen: Pen, drift: number, w: number) => {
     const base = range(rng, 0, Math.PI / 3);
@@ -546,18 +549,18 @@ const platonic: SketchFn = (rng) => {
     pad.circle(cx, cy, 2.5, pen);
   };
   frames(100, 128, 58, 1, 0, 1.3);
-  pad.text(100, 220, 'exact', { kind: 'tag', anchor: 'middle' });
+  pad.text(100, 220, w('exact'), { kind: 'tag', anchor: 'middle' });
   pad.arrow(168, 128, 196, 128, 1, 1, 5);
-  pad.text(182, 118, 'relax', { kind: 'tag', anchor: 'middle' });
+  pad.text(182, 118, w('relax'), { kind: 'tag', anchor: 'middle' });
   frames(262, 128, 58, 1, 0, 0.7);
   frames(262, 128, 58, 2, 1, 1.6);
-  pad.text(262, 220, 'relaxed', { kind: 'tag', anchor: 'middle', pen: 2 });
+  pad.text(262, 220, w('relaxed'), { kind: 'tag', anchor: 'middle', pen: 2 });
   pad.crops();
   return pad.sketch();
 };
 
 // A pile of web documents going through a filter. Red is what gets removed.
-const filter: SketchFn = (rng) => {
+const filter: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.4);
   const doc = (x: number, y: number, pen: Pen = 1) => {
     pad.rect(x, y, 30, 22, pen, 1);
@@ -572,12 +575,12 @@ const filter: SketchFn = (rng) => {
   const ys: number[] = [];
   for (let i = 0; i < n; i++) ys.push(34 + i * 27 + spread(rng, 1.5));
   for (const y of ys) doc(leftX, y);
-  pad.text(leftX, 24, 'the open web', { kind: 'tag' });
+  pad.text(leftX, 24, w('the open web'), { kind: 'tag' });
 
   const fx = 172;
   pad.dashed(fx, 26, fx, 232, 1, 5, 4, 1);
-  pad.text(fx, 246, 'filter', { kind: 'tag', anchor: 'middle' });
-  pad.text(rightX, 24, 'training data', { kind: 'tag' });
+  pad.text(fx, 246, w('filter'), { kind: 'tag', anchor: 'middle' });
+  pad.text(rightX, 24, w('training data'), { kind: 'tag' });
 
   const removed = new Set<number>();
   while (removed.size < 3) removed.add(int(rng, 0, n - 1));
@@ -590,7 +593,7 @@ const filter: SketchFn = (rng) => {
       pad.line(leftX + 30, y + 11, fx - 6, y + 11, 1, 0.9);
       pad.line(fx - 14, y + 3, fx + 2, y + 19, 2);
       pad.line(fx + 2, y + 3, fx - 14, y + 19, 2);
-      pad.text(fx + 10, y + 15, tags[tagI++ % tags.length], { kind: 'tag', pen: 2 });
+      pad.text(fx + 10, y + 15, w(tags[tagI++ % tags.length]), { kind: 'tag', pen: 2 });
     } else {
       const ty = 50 + keptRow * 34 + spread(rng, 1.5);
       keptRow++;
@@ -604,13 +607,13 @@ const filter: SketchFn = (rng) => {
 };
 
 // A catalogue of items. The baseline reaches many of them, the generative model fewer.
-const catalogue: SketchFn = (rng) => {
+const catalogue: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.35);
   // an item becomes a short code
   pad.circle(46, 44, 7);
   pad.arrow(60, 44, 86, 44, 1, 1, 5);
   for (let k = 0; k < 3; k++) pad.rect(94 + k * 16, 37, 12, 14, 1, 1);
-  pad.text(154, 48, 'item as a code', { kind: 'tag' });
+  pad.text(154, 48, w('item as a code'), { kind: 'tag' });
 
   const cols = 14;
   const rows = 6;
@@ -649,8 +652,8 @@ const catalogue: SketchFn = (rng) => {
     const c = cells[i];
     pad.circle(c.x + 6.5, c.y + 6.5, 4, 2, 1.6);
   }
-  pad.text(x0, y0 + rows * step + 12, 'baseline, 59 percent of items', { kind: 'tag' });
-  pad.text(x0, y0 + rows * step + 26, 'generative, 40 percent', { kind: 'tag', pen: 2 });
+  pad.text(x0, y0 + rows * step + 12, w('baseline, 59 percent of items'), { kind: 'tag' });
+  pad.text(x0, y0 + rows * step + 26, w('generative, 40 percent'), { kind: 'tag', pen: 2 });
   pad.crops();
   return pad.sketch();
 };

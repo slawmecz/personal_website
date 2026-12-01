@@ -6,7 +6,18 @@ export default defineConfig({
   base: '/personal_website',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'pl', 'nl'],
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', pl: 'pl', nl: 'nl' },
+      },
+    }),
+  ],
   build: {
     inlineStylesheets: 'always',
   },

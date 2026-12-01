@@ -1,20 +1,25 @@
 ---
 import Plot from './Plot.astro';
+import Abstract from './Abstract.astro';
 import type { Work } from '../data/works';
+import type { Content, WorkText } from '../i18n/types';
 
 interface Props {
   work: Work;
+  text: WorkText;
+  ui: Content['ui'];
+  lang: string;
   index: number;
 }
 
-const { work, index } = Astro.props;
+const { work, text, ui, lang, index } = Astro.props;
 const number = String(index + 1).padStart(2, '0');
 ---
 
 <article class="work" id={work.slug}>
   <div class="work-meta">
     <span class="work-number">No. {number}</span>
-    <p class="work-catalogue">{work.catalogue}</p>
+    <p class="work-catalogue">{text.catalogue}</p>
     {
       work.links && (
         <p class="work-links">
@@ -28,11 +33,12 @@ const number = String(index + 1).padStart(2, '0');
     }
   </div>
   <figure class="work-figure">
-    <Plot name={work.sketch} seed={48213 + index * 7919} label={work.caption} replot />
-    <figcaption>{work.caption}</figcaption>
+    <Plot name={work.sketch} seed={48213 + index * 7919} lang={lang} label={text.caption} replot />
+    <figcaption>{text.caption}</figcaption>
   </figure>
   <div class="work-text">
-    <h3>{work.title}</h3>
-    <p>{work.text}</p>
+    <h3>{text.title}</h3>
+    <p>{text.text}</p>
+    <Abstract label={ui.abstract} title={work.abstract.title} text={work.abstract.text} />
   </div>
 </article>

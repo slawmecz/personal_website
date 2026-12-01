@@ -1,13 +1,11 @@
+// What does not change between languages: order, drawing, links, original abstracts.
+
 export interface Work {
   slug: string;
   sketch: string;
-  title: string;
-  text: string;
-  short: string;
-  catalogue: string;
-  caption: string;
   featured: boolean;
   links?: { label: string; href: string }[];
+  abstract: { title: string; text: string };
 }
 
 export const works: Work[] = [
@@ -15,44 +13,33 @@ export const works: Work[] = [
     slug: 'distillation',
     sketch: 'distill',
     featured: true,
-    title: 'Room to wiggle',
-    text: 'A model trained to imitate a stronger teacher ends up better than an identical model trained on the plain answers, although both see the same data and both could represent the better solution. We asked whether the softer signal keeps the student flexible, measured as the effective rank of its weights. Distilled students do keep more of it, and the softer the teacher, the more they keep. Yet forcing that flexibility on an ordinary student does not help, while taking it away from a distilled one erases its advantage. The flexibility is the channel, not the cause.',
-    short: 'Why a student that imitates a teacher beats one that learns from plain answers.',
-    catalogue:
-      'Knowledge distillation. Paired language and vision students, effective rank of weights and gradients, spectral regularisation.',
-    caption: 'Same size, same data. The distilled student keeps more of its spectrum.',
+    abstract: {
+      title: 'Examining the Learning Wiggle Room View of Knowledge Distillation',
+      text: 'A distilled student (KD) consistently outperforms an architecturally identical student trained from hard labels (CE), even though it has the capacity to represent the stronger solution and sees the same training data. This is an asymmetry between representing a solution and discovering it. We test the hypothesis that distillation wins by preserving learning "wiggle room", which we interpret as the spectral slack of weight matrices and measure using effective rank. Across paired Pythia-70M and ViT-tiny students we find that distilled trajectories carry higher weight effective rank. Additionally, a ViT temperature sweep shows that the effective rank of weights and gradients, as well as accuracy increase monotonically with target softness. Causally, however, we find that wiggle room is necessary but not sufficient. Heavily constraining a student’s weight rank erases the KD advantage, but enforcing higher rank in CE training via spectral regularization does not affect accuracy. We conclude that weight-space wiggle room is not the cause of distillation’s gain but the necessary channel through which the denser teacher signal is exploited.',
+    },
   },
   {
     slug: 'symmetry',
     sketch: 'platonic',
     featured: true,
-    title: 'When the symmetry is not quite there',
-    text: 'Some networks are built to respect a symmetry exactly, the way a snowflake does. That is a strong advantage until the data only roughly has that symmetry, or the finite set of frames inside the network does not match it. We compared three ways of loosening the constraint on images, point clouds and molecules. Mixing several exactly symmetric templates helped most consistently. Freeing the weights after a symmetric start mostly broke the symmetry without gaining much. Loosening works when it is structured and matched to the data.',
-    short: 'Three ways to loosen an exactly symmetric network, and which one is worth it.',
-    catalogue: 'Equivariant networks, Platonic Transformers. Template mixing, auxiliary residuals, equivariant initialisation.',
-    caption: 'Frames tied by symmetry, in black. In red, the same frames allowed to drift.',
+    abstract: {
+      title: 'Take a Chill Pill: Relaxing Platonic Transformers under Imperfect Symmetry',
+      text: 'Exact equivariance is a powerful inductive bias, but it can be too rigid when the imposed symmetry only approximately matches the data, the optimization problem, or the finite symmetry group used by the architecture. We study this tension in Platonic Transformers, which enforce equivariance by tying linear weights across a finite group of reference frames. We compare three relaxation strategies: initializing from an equivariant model and then freeing the weights, template mixing between multiple equivariant kernels, and an auxiliary residual branch added to the exact equivariant path. Across CIFAR-10, ScanObjectNN, and QM9, template mixing provides the most consistent evidence of benefit: it improves CIFAR-10 in all three paired seeds and shows smaller, non-significant gains on QM9, while not improving ScanObjectNN. Auxiliary residual relaxation is promising on 50-epoch QM9 but remains underpowered and inconclusive, and equivariant initialization mostly shows that unconstrained fine-tuning can quickly break equivariance without reliably improving performance. Our results suggest that relaxing equivariance can help, but only when the relaxation is structured and matched to the dataset.',
+    },
   },
   {
     slug: 'pretraining',
     sketch: 'filter',
     featured: true,
-    title: 'What a model reads before it speaks',
-    text: 'Language models learn from the open web, and the open web contains harm. We reproduced a recent method that sorts web text into safe, topical and toxic and filters it before training, checked it against two widely used moderation tools, and measured how much harm remains in three large corpora, at a reduced scale. We then stressed the classifiers with deliberately perturbed text, and counted the energy and carbon our own experiments cost.',
-    short: 'Reproducing a method that filters harmful text out of web scale training data.',
-    catalogue:
-      'Reproduction and extension of Mendu et al. (2025). Web corpora, moderation classifiers, adversarial robustness, carbon accounting.',
-    caption: 'A web corpus, sorted. Red is what the filter removes.',
+    abstract: {
+      title: 'Towards Safer Pretraining: Analyzing and Filtering Harmful Content in Webscale Datasets for Responsible LLMs',
+      text: 'Large language models rely on massive web corpora that inevitably contain harmful content. Mendu et al. (2025) address this problem by proposing a three-dimensional taxonomy (Safe/Topical/Toxic) and introducing two moderation tools: the Topical and Toxic Prompt (TTP) and HarmFormer. We reproduce their key evaluations on TTP-Eval and the OpenAI Moderation dataset, benchmark against Perspective API and Llama Guard, and replicate their prevalence analysis on Common Crawl, C4, and FineWeb at reduced scale due to compute constraints. We also reproduce HAVOC/RTP generation-side leakage trends using a representative prompt subset, and extend the work with a robustness study under adversarial perturbations. Quantitative deviations from the original results are mainly explained by subsampling (prevalence, HAVOC/RTP) and by model/API drift and provider-side safety filtering for LLM-backed classifiers. Finally, we estimate the environmental impact of our experiments in terms of token count, energy use and carbon emissions.',
+    },
   },
   {
     slug: 'thesis',
     sketch: 'thesis',
     featured: true,
-    title: 'Telling a model what it will be asked',
-    text: 'A knowledge graph is never finished. Models that complete it learn to guess the missing end of a link. I asked whether such a model learns faster when it is told in advance which kinds of links it will be questioned about. It does, early in training. By the end, the uninformed baseline catches up.',
-    short: 'Does a link prediction model learn faster when told what it will be asked?',
-    catalogue:
-      'Bachelor thesis, Vrije Universiteit Amsterdam. Supervised by Dr. Michael Cochez and Dr. Daniel Daza.',
-    caption: 'Given a head h and a relation r, which tail completes the link?',
     links: [
       {
         label: 'Thesis',
@@ -60,68 +47,65 @@ export const works: Work[] = [
       },
       { label: 'Code', href: 'https://github.com/slawmecz/link-prediction-thesis' },
     ],
+    abstract: {
+      title: 'Enhancing link prediction with pre-informed model training',
+      text: 'Knowledge Graphs (KG) represent a network of real-world entities and relationships between them. They enable a wide variety of applications, such as question answering and information retrieval. There exists a variety of KG embeddings. Given an incomplete knowledge graph, these machine learning models are used to predict missing edges. The prediction happens by asking the model to which node T it would connect a new edge with a label R if it starts at a node H. In this work, we investigate whether such a model could benefit from knowing the labels of the edges that will likely be asked for, especially in the first stages of the training. This involves two approaches: extending the training set and manipulating the loss function. Both strategies make use of a Recommender System that uses a trie-based method called SchemaTree. The results show that the model converges faster during the initial stages of training, but does not outperform the baseline by the end.',
+    },
   },
   {
     slug: 'recommendation',
     sketch: 'catalogue',
     featured: true,
-    title: 'The items a model never recommends',
-    text: 'A newer kind of recommender does not rank items by similarity. It writes the next item as a short code, piece by piece. We reproduced a recent study claiming that such models can beat strong conventional baselines, on the two usual benchmarks and on a much larger catalogue of about ninety thousand items. The claim held only at scale, and the margin was small. Beyond accuracy, the generative model reached far fewer distinct items across all users, forty percent of the catalogue against fifty-nine. We traced that to the trained model’s own ranking, not to its search or its tokeniser, and every fix we tried bought coverage with accuracy.',
-    short: 'Reproducing a generative recommender, and finding how much of the catalogue it never shows.',
-    catalogue:
-      'Reproduction and extension of Lepage et al., COSETTE and MARIUS. Amazon Beauty, Sports, and Arts, Crafts and Sewing. Code and artefacts released.',
-    caption: 'One catalogue. Black is what the baseline shows to someone, red is what the generative model shows.',
     links: [{ label: 'Code', href: 'https://github.com/slawmecz/rec_sys_cosette_marius' }],
+    abstract: {
+      title: 'Generative recommendation with COSETTE and MARIUS: a reproduction and extension',
+      text: 'Generative recommendation replaces similarity-based ranking with the autoregressive generation of discrete item identifiers (short code sequences that stand in for items). Lepage et al. argue that generative models have trailed well-tuned identifier-based baselines for two reasons, a tokeniser trained without collaborative signal and an inefficient encoder-decoder, and they close the gap with COSETTE, a contrastive tokeniser (it gives co-occurring items similar codes), and MARIUS, a generative model that separates modelling the user’s history from decoding the next item’s codes. We reproduce their study on the Amazon Beauty and Sports benchmarks and extend it to a large Amazon-2023 dataset, Arts Crafts and Sewing, with roughly 90,000 items. The headline ranking reproduces only at scale: a faithful SASRec++ outperforms MARIUS on the small 2014 data, while on Arts MARIUS holds a small but significant Recall@10 advantage (Holm-corrected for multiple comparisons, p = 0.032). We then ask how the two paradigms differ beyond accuracy. MARIUS produces individual lists that are about as diverse as the baseline, yet it reaches far fewer distinct catalogue items in aggregate (40 against 59 percent coverage on Arts). With an exact full-catalogue scoring oracle (we score every catalogue item directly under the model, using no ground-truth information) we trace this concentration to the trained model’s ranking rather than to the beam search or the tokeniser. Interventions at training time and at re-ranking all trade accuracy for coverage without lifting this ceiling; distilling the baseline’s ranking into MARIUS spreads exposure widely but ranks the true targets no higher. We release all code and artefacts.',
+    },
   },
   {
     slug: 'sentence',
     sketch: 'sentence',
     featured: false,
-    title: 'One sentence, three questions',
-    text: 'Who is mentioned, what is it about, and is the author pleased? We put learned models and hand written rules side by side on all three questions. Learned models do well when the test resembles what they trained on. Rules travel better, but struggle inside specialised domains.',
-    short: 'Learned models against hand written rules for entities, topic and sentiment.',
-    catalogue: 'Sentence level analysis of named entities, topic and sentiment.',
-    caption: 'Entities boxed, sentiment in the margin.',
+    abstract: {
+      title: 'Sentence-Level analysis of NERC, Topic, and Sentiment: A quantitative and qualitative NLP Study',
+      text: 'This project is a sentence-level analysis of three basic Natural Language Processing (NLP) tasks: Named Entity Recognition (NER), Sentiment Analysis, and Topic Classification. For each task we evaluated both Machine Learning (ML) models as well as rule-based systems. For the datasets we performed feature engineering, and, using quantitative and qualitative methods, evaluated the performance. The results are that ML based approaches perform well when the training set is in the area of the test set, while rule-based approaches offer better generalization but struggle with specific domains. We conclude that improving performance could be done by data balancing, feature enrichment, and more advanced and pre-tuned models.',
+    },
   },
   {
     slug: 'gesture',
     sketch: 'gesture',
     featured: false,
-    title: 'Calming a shaking hand',
-    text: 'A camera sees a hand as twenty-one trembling points. Before a machine can read a gesture, someone has to decide how to steady them. We compared three smoothing filters on a set of three gestures. A weighted moving average gave the most accurate reading, and each filter had its own way of confusing one gesture for another.',
-    short: 'Which smoothing filter lets a machine read a hand gesture best.',
-    catalogue: 'Robot Vision, Seoul National University. Hand landmarks, three filters, a support vector machine.',
-    caption: 'Black is the raw fingertip. Red is its weighted moving average.',
     links: [{ label: 'Code', href: 'https://github.com/slawmecz/gesture_recognition' }],
+    abstract: {
+      title: 'Comparative Analysis of Preprocessing Methods in Gesture Recognition',
+      text: 'This project explores the impact of preprocessing methods on hand gesture recognition (HGR). The main objective is to enhance the classification of 3 gestures. The main problem is to improve feature extraction and overcome different lighting confusions, noise, occlusion, and many more. We implemented and evaluated three types of filters on a gesture dataset, as well as Support Vector Machines (SVM) measuring their effect on accuracy, precision, recall, F1-score, and learning curves. We tested different hyperparameters in order to optimize the recognition. The results show that the weighted moving average filter achieved the highest accuracy. The confusion matrix analysis resulted in the finding that each filter has a tendency to misclassify certain gestures, providing insights into areas for optimization. Also, the use of SVM increased the accuracy of all filters. The results highlight the critical role of preprocessing methods for HGR, especially the hyperparameter selection and the use of certain filters.',
+    },
   },
   {
     slug: 'logic',
     sketch: 'logic',
     featured: false,
-    title: 'An agent that knows too much',
-    text: 'In the standard logic of belief, an ideal agent believes every consequence of everything it believes, at once. No real mind works that way. This paper compares two repairs: letting the agent reach its beliefs through inquiry, and making the logic dynamic, so that belief changes step by step.',
-    short: 'Two repairs for the omniscience problem in the logic of belief.',
-    catalogue: 'Doxastic logic. Rational inquiry and dynamization.',
-    caption: 'Four possible worlds. Learning p removes one.',
+    abstract: {
+      title: 'Solving the Omniscience Problem of Ideal Agents in Doxastic Logic by the Incorporation of Rational Inquiry and Dynamization',
+      text: 'Doxastic Logic and its applications are topics of a variety of research. There are, however, some concepts within this field that are perceived as unrealistic or paradoxical. They challenge the very foundations of our understanding of logic itself. One of those concepts is the problem of the ideal agents’ omniscience, which is being scrutinized by many scientists. In this paper, we analyze two potential solutions to the problem as well as compare them. The first approach makes agents more rational by adding the process of inquiry. The second approach dynamizes the system by adding a dynamic component to the semantics. The solutions are chosen among others because of their applicability and efficiency.',
+    },
   },
   {
     slug: 'voice',
     sketch: 'voice',
     featured: false,
-    title: 'Is this voice a person?',
-    text: 'We trained convolutional networks to look at speech as an image and to say whether a human or a machine produced it. On validation data the model was right 98% of the time. On voices it had never heard it did worse, yet it still generalised.',
-    short: 'Networks that look at speech as an image and tell human from synthetic.',
-    catalogue: 'Spectrograms, convolutional networks, L1 and L2 regularisation.',
-    caption: 'Two voices. One of them was never spoken.',
+    abstract: {
+      title: 'How Effective Are Convolutional Neural Networks with Various Hyperparameters in Differentiating AI-generated Speech from Real Human Speech?',
+      text: 'This project investigates the effectiveness of Convolutional Neural Networks (CNNs) with varying hyperparameters in discerning AI-generated speech from authentic human speech. We construct a baseline CNN model, employing convolutional, max pooling, flattening, and dense layers to extract and analyze spectrogram features. We investigate the impact of L1 and L2 regularization techniques on model performance, alongside the influence of integrating RGB color channels into the neural network architecture. Despite achieving high training accuracy on validation data (98%), testing on unseen voices showcases a lower accuracy, nevertheless, still indicating its ability to generalize to novel data. Our findings underscore the potential of CNN-based models in detecting deepfake audio and highlight areas for further research in detection capabilities for AI-generated audio.',
+    },
   },
   {
     slug: 'tower',
     sketch: 'tower',
     featured: false,
-    title: 'Who is watching the tower?',
-    text: 'An ethnographic study at Lotte World Tower, the tallest building in South Korea, where AI systems help run the building and recognise faces. Field observation, a survey and interviews showed that few visitors were aware of it. Once they knew, they were concerned, and people from different countries reacted differently.',
-    short: 'What visitors of a Seoul skyscraper know about the systems watching them.',
-    catalogue: 'Ethnography, Seoul National University. Supervised by Dr. Chamee Yang.',
-    caption: 'Visitors, and what the building sees.',
+    abstract: {
+      title: 'AI-Driven Systems in Seoul’s Skyscrapers: Exploring Visitors Awareness and Privacy Concerns',
+      text: 'This ethnographic study investigates the use of AI-driven management systems in public spaces, focusing on the Lotte World Tower, South Korea’s tallest skyscraper. With the increasing use of data-driven systems in Korean cities, this paper explores their impact on operational efficiency and sustainability. Such rapid development and introduction of AI algorithms raise ethical questions. Hence, this research addresses the privacy concerns regarding the use of such technologies, focusing on face recognition. Through literature review, field observation, a survey, and interviews, this research is an analysis of the awareness and public concerns about the integration of such systems. The findings suggest that while AI helps to maintain such buildings and to keep them safe, visitor awareness is limited and, after realizing that they are being tracked by the mentioned AI systems, they have concerns about it. Additionally, people from different backgrounds and countries react differently.',
+    },
   },
 ];

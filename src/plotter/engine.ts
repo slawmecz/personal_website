@@ -1,6 +1,9 @@
 import { mulberry32 } from './random';
 import { sketches } from './sketches';
 import { sketchMarkup } from './render';
+import { wordsFor } from './words';
+
+const words = wordsFor(document.documentElement.lang);
 
 interface Plot {
   el: HTMLElement;
@@ -21,7 +24,7 @@ const plots: Plot[] = [];
 function draw(p: Plot, seed: number): void {
   const fn = sketches[p.name];
   if (!fn) return;
-  p.svg.innerHTML = sketchMarkup(fn(mulberry32(seed), p.variant));
+  p.svg.innerHTML = sketchMarkup(fn(mulberry32(seed), p.variant, words));
 }
 
 function park(p: Plot, head: SVGGElement): void {
