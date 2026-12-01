@@ -23,7 +23,10 @@ export interface Content {
   heroCaption: string;
   portraitAlt: string;
   commercialNote: string;
-  commercial: Record<string, { name: string; tag: string; note: string; linkLabels?: Record<string, string> }>;
+  commercial: Record<
+    string,
+    { name: string; tag: string; note: string; linkLabels?: Record<string, string>; sites?: Record<string, string> }
+  >;
   ui: {
     works: string;
     worksNote: string;

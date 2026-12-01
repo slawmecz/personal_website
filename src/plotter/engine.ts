@@ -389,10 +389,16 @@ function setupInk(): void {
   document.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0 || reduceMotion) return;
     const t = e.target as Element | null;
-    if (t?.closest('a, button, summary, input, textarea, select, label, nav, .portrait, .plot')) return;
+    // only on bare paper: text stays selectable, controls stay clickable
+    if (
+      t?.closest(
+        'p, h1, h2, h3, h4, li, figcaption, span, em, strong, a, button, summary, details, input, textarea, select, label, nav, .portrait, .plot, .track',
+      )
+    )
+      return;
     e.preventDefault();
     path = document.createElementNS(ns, 'path');
-    last = { x: e.clientX, y: e.clientY };
+    last = { x: e.pageX, y: e.pageY };
     d = `M${last.x} ${last.y}`;
     path.setAttribute('d', `${d} l0.1 0`);
     svg.appendChild(path);
@@ -400,10 +406,10 @@ function setupInk(): void {
 
   window.addEventListener('pointermove', (e) => {
     if (!path || e.pointerType !== 'mouse') return;
-    const dx = e.clientX - last.x;
-    const dy = e.clientY - last.y;
+    const dx = e.pageX - last.x;
+    const dy = e.pageY - last.y;
     if (dx * dx + dy * dy < 4) return;
-    last = { x: e.clientX, y: e.clientY };
+    last = { x: e.pageX, y: e.pageY };
     d += ` L${last.x} ${last.y}`;
     path.setAttribute('d', d);
   });

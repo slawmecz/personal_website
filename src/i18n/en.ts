@@ -55,6 +55,16 @@ export const en: Content = {
       tag: 'InStep internship, 2026',
       note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company’s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
     },
+    magnes: {
+      name: 'Magnes',
+      tag: 'Matchmaking agency, Poland, 2025 to 2026',
+      note: 'Three sites for one agency.',
+      sites: {
+        card: 'Business card site on its own domain',
+        search: 'Search of the agency\u2019s offers',
+        discreet: 'Discreet service, with an enrolment form',
+      },
+    },
     arawashi: {
       name: 'Arawashi',
       tag: 'Karate club, Poland, in preparation',

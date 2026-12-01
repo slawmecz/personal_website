@@ -246,6 +246,23 @@ const person = {
                     <span class="mono">{t.tag}</span>
                   </p>
                   <p class="commercial-text">{t.note}</p>
+                  {s.sites && (
+                    <ul class="commercial-sites">
+                      {s.sites.map((w) => (
+                        <li>
+                          <span>{t.sites?.[w.key]}</span>
+                          <span class="work-links">
+                            <a href={w.href} rel="noopener">
+                              {ui.linkLabels.site ?? 'site'}
+                            </a>
+                            <a href={w.code} rel="noopener">
+                              {ui.linkLabels.code ?? 'code'}
+                            </a>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {s.links.length > 0 && (
                     <p class="work-links">
                       {s.links.map((l) => (

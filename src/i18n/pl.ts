@@ -55,6 +55,16 @@ export const pl: Content = {
       tag: 'Staż InStep, 2026',
       note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
     },
+    magnes: {
+      name: 'Magnes',
+      tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
+      note: 'Trzy strony dla jednego biura.',
+      sites: {
+        card: 'Wizytówka na własnej domenie',
+        search: 'Wyszukiwarka ofert biura',
+        discreet: 'Usługa dyskretna, z formularzem zgłoszeniowym',
+      },
+    },
     arawashi: {
       name: 'Arawashi',
       tag: 'Klub karate, Polska, w przygotowaniu',

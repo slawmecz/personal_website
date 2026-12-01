@@ -28,6 +28,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--paper);
   line-height: 1.5;
@@ -726,6 +727,26 @@ html.js .plot:not([data-state]) .pen-head {
   margin-top: 0.3rem;
 }
 
+.commercial-sites {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.98rem;
+}
+
+.commercial-sites li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding-block: 0.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.commercial-sites .work-links {
+  margin-top: 0;
+}
+
 /* in brief and contact */
 
 .brief {
@@ -1057,10 +1078,12 @@ html.js .plot:not([data-state]) .pen-head {
 /* red ink drawn by the visitor, gone after a few seconds */
 
 .ink {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
   z-index: 40;
 }

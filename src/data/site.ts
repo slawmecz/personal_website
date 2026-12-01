@@ -11,6 +11,23 @@ export const site = {
   commercial: [
     { key: 'infosys', links: [] },
     {
+      key: 'magnes',
+      links: [],
+      sites: [
+        { key: 'card', href: 'https://kojarzeniepar.pl', code: 'https://github.com/slawmecz/perfect-match' },
+        {
+          key: 'search',
+          href: 'https://interactive-matchmaking-website.vercel.app',
+          code: 'https://github.com/slawmecz/interactive-matchmaking-website',
+        },
+        {
+          key: 'discreet',
+          href: 'https://connecting-people-cyan.vercel.app',
+          code: 'https://github.com/slawmecz/connecting-people',
+        },
+      ],
+    },
+    {
       key: 'arawashi',
       links: [{ label: 'preview', href: 'https://test.arawashi.eu' }],
     },
