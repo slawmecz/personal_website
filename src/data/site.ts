@@ -14,12 +14,9 @@ export const site = {
       key: 'magnes',
       links: [],
       sites: [
-        { key: 'card', href: 'https://kojarzeniepar.pl', code: 'https://github.com/slawmecz/perfect-match' },
-        {
-          key: 'search',
-          href: 'https://matrymonialne24.pl/',
-          code: 'https://github.com/slawmecz/interactive-matchmaking-website',
-        },
+        { key: 'card', href: 'https://kojarzeniepar.pl/', code: 'https://github.com/slawmecz/perfect-match' },
+        { key: 'search', href: 'https://matrymonialne24.pl/' },
+        { key: 'landing', href: 'https://swatanie.pl/', code: 'https://github.com/slawmecz/interactive-matchmaking-website' },
         {
           key: 'discreet',
           href: 'https://connecting-people-cyan.vercel.app',

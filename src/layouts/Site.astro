@@ -255,9 +255,11 @@ const person = {
                             <a href={w.href} rel="noopener">
                               {ui.linkLabels.site ?? 'site'}
                             </a>
-                            <a href={w.code} rel="noopener">
-                              {ui.linkLabels.code ?? 'code'}
-                            </a>
+                            {w.code && (
+                              <a href={w.code} rel="noopener">
+                                {ui.linkLabels.code ?? 'code'}
+                              </a>
+                            )}
                           </span>
                         </li>
                       ))}
