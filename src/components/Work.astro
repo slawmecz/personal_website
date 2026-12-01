@@ -15,7 +15,17 @@ const number = String(index + 1).padStart(2, '0');
   <div class="work-meta">
     <span class="work-number">No. {number}</span>
     <p class="work-catalogue">{work.catalogue}</p>
-    {work.link && <a class="work-link" href={work.link.href} rel="noopener">{work.link.label}</a>}
+    {
+      work.links && (
+        <p class="work-links">
+          {work.links.map((l) => (
+            <a href={l.href} rel="noopener">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )
+    }
   </div>
   <figure class="work-figure">
     <Plot name={work.sketch} seed={48213 + index * 7919} label={work.caption} replot />

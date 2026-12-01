@@ -1,0 +1,32 @@
+---
+import Plot from './Plot.astro';
+import type { Work } from '../data/works';
+
+interface Props {
+  work: Work;
+  index: number;
+}
+
+const { work, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article class="earlier" id={work.slug}>
+  <Plot name={work.sketch} seed={48213 + index * 7919} label={work.caption} replot />
+  <div class="earlier-text">
+    <span class="work-number">No. {number}</span>
+    <h3>{work.title}</h3>
+    <p>{work.short}</p>
+    {
+      work.links && (
+        <p class="work-links">
+          {work.links.map((l) => (
+            <a href={l.href} rel="noopener">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</article>

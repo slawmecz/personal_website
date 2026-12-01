@@ -65,17 +65,17 @@ const wideEdges: GEdge[] = [
 ];
 
 const tallNodes: GNode[] = [
-  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 190, ly: 282, anchor: 'middle' },
-  { id: 'vu', kind: 'place', x: 85, y: 160, label: 'VU Amsterdam', lx: 85, ly: 143, anchor: 'middle' },
+  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 204, ly: 228 },
+  { id: 'vu', kind: 'place', x: 85, y: 165, label: 'VU Amsterdam', lx: 85, ly: 148, anchor: 'middle' },
   { id: 'kg', kind: 'subject', x: 40, y: 70, label: 'knowledge graphs', lx: 52, ly: 74 },
-  { id: 'snu', kind: 'place', x: 225, y: 85, label: 'Seoul National University', lx: 225, ly: 68, anchor: 'middle' },
-  { id: 'gest', kind: 'subject', x: 140, y: 22, label: 'gestures', lx: 128, ly: 26, anchor: 'end' },
-  { id: 'priv', kind: 'subject', x: 330, y: 45, label: 'privacy', lx: 330, ly: 28, anchor: 'middle' },
-  { id: 'uva', kind: 'place', x: 330, y: 175, label: 'University of Amsterdam', lx: 338, ly: 159, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 325, y: 300, label: 'Genosen', lx: 325, ly: 322, anchor: 'middle' },
-  { id: 'unc', kind: 'subject', x: 345, y: 370, label: 'uncertainty', lx: 350, ly: 392, anchor: 'end' },
+  { id: 'snu', kind: 'place', x: 270, y: 95, label: 'Seoul National University', lx: 270, ly: 77, anchor: 'middle' },
+  { id: 'gest', kind: 'subject', x: 130, y: 100, label: 'gestures', lx: 130, ly: 121, anchor: 'middle' },
+  { id: 'priv', kind: 'subject', x: 355, y: 100, label: 'privacy', lx: 358, ly: 121, anchor: 'end' },
+  { id: 'uva', kind: 'place', x: 330, y: 180, label: 'UvA', lx: 344, ly: 184 },
+  { id: 'gen', kind: 'place', x: 315, y: 300, label: 'Genosen', lx: 305, ly: 322, anchor: 'end' },
+  { id: 'unc', kind: 'subject', x: 350, y: 365, label: 'uncertainty', lx: 352, ly: 386, anchor: 'end' },
   { id: 'bol', kind: 'place', x: 40, y: 230, label: 'Boleslawiec', lx: 10, ly: 215 },
-  { id: 'mi', kind: 'place', x: 55, y: 330, label: 'Fruitport, Michigan', lx: 12, ly: 352 },
+  { id: 'mi', kind: 'place', x: 45, y: 320, label: 'Michigan', lx: 45, ly: 342, anchor: 'middle' },
   { id: 'sp', kind: 'subject', x: 80, y: 420, label: 'speech', lx: 80, ly: 442, anchor: 'middle' },
   { id: 'lang', kind: 'subject', x: 165, y: 460, label: 'language', lx: 165, ly: 482, anchor: 'middle' },
   { id: 'logic', kind: 'subject', x: 235, y: 410, label: 'logic', lx: 235, ly: 432, anchor: 'middle' },
@@ -291,9 +291,9 @@ const gesture: SketchFn = (rng) => {
   pad.tremor = 0.15;
   pad.dashed(pts[8].x + 4, pts[8].y - 3, x0 - 4, toPt(raw[0], 0).y, 1, 4, 5, 0.8);
   pad.path(raw.map(toPt), 1, 1.1);
-  pad.text(x1 + 4, toPt(raw[n - 1], n - 1).y + 3, 'raw', { kind: 'tag' });
+  pad.text(x0, 52, 'raw', { kind: 'tag' });
   pad.path(wma.map(toPt), 2, 1.8);
-  pad.text(x1 + 4, toPt(wma[n - 1], n - 1).y + 3, 'wma', { kind: 'tag', pen: 2 });
+  pad.text(x0 + 34, 52, 'wma', { kind: 'tag', pen: 2 });
   pad.text((x0 + x1) / 2, 232, 'index fingertip, x over time', { kind: 'tag', anchor: 'middle' });
   pad.crops();
   return pad.sketch();
@@ -471,9 +471,197 @@ const tower: SketchFn = (rng) => {
   return pad.sketch();
 };
 
+// Two singular value spectra: the distilled student keeps more of its tail.
+const distill: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.4);
+  const ox = 48;
+  const oy = 215;
+  const top = 60;
+  const right = 300;
+  pad.line(ox, oy, right, oy);
+  pad.line(ox, oy, ox, top);
+  pad.text((ox + right) / 2, oy + 16, 'singular values, in order', { kind: 'tag', anchor: 'middle' });
+  pad.text(ox - 10, (oy + top) / 2, 'size', { kind: 'tag', anchor: 'middle', rotate: -90 });
+
+  const n = 36;
+  const curve = (tau: number, pen: Pen, w: number) => {
+    const pts: Pt[] = [];
+    for (let i = 0; i <= n; i++) {
+      const x = ox + 10 + ((right - ox - 20) * i) / n;
+      const y = oy - 6 - 140 * Math.exp(-i / tau) * (1 + spread(rng, 0.03));
+      pts.push({ x, y });
+    }
+    pad.path(pts, pen, w);
+    return pts;
+  };
+  const ceTau = range(rng, 4.5, 6);
+  const kdTau = range(rng, 13, 17);
+  const ce = curve(ceTau, 1, 1.3);
+  pad.text(ce[n].x + 6, ce[n].y + 3, 'plain answers', { kind: 'tag' });
+  const kd = curve(kdTau, 2, 1.8);
+  pad.text(kd[n].x + 6, kd[n].y + 3, 'distilled', { kind: 'tag', pen: 2 });
+
+  // the slack between the two
+  for (let i = 8; i <= 26; i += 3) {
+    pad.line(ce[i].x, ce[i].y - 2, kd[i].x, kd[i].y + 2, 2, 0.8);
+  }
+  pad.text(kd[18].x + 4, (kd[18].y + ce[18].y) / 2 - 8, 'wiggle room', { kind: 'tag', pen: 2 });
+
+  // teacher and student, top right
+  const tx = 262;
+  const ty = 76;
+  pad.circle(tx, ty, 12);
+  pad.circle(tx, ty, 8.5);
+  pad.arrow(tx + 16, ty, tx + 44, ty, 1, 1, 5);
+  pad.circle(tx + 52, ty, 6.5);
+  pad.text(tx, ty + 24, 'teacher', { kind: 'tag', anchor: 'middle' });
+  pad.text(tx + 52, ty + 24, 'student', { kind: 'tag', anchor: 'middle' });
+  pad.crops();
+  return pad.sketch();
+};
+
+// Six reference frames tied by a symmetry, then the same frames let loose.
+const platonic: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.4);
+  const frames = (cx: number, cy: number, r: number, pen: Pen, drift: number, w: number) => {
+    const base = range(rng, 0, Math.PI / 3);
+    const pts: Pt[] = [];
+    for (let i = 0; i < 6; i++) {
+      const a = base + (i * Math.PI) / 3;
+      const x = cx + Math.cos(a) * r + spread(rng, drift * 4);
+      const y = cy + Math.sin(a) * r + spread(rng, drift * 4);
+      pts.push({ x, y });
+      const t = a + Math.PI / 2 + spread(rng, drift * 0.5);
+      pad.arrow(x, y, x + Math.cos(t) * 16, y + Math.sin(t) * 16, pen, w, 5.5);
+      const u = a + spread(rng, drift * 0.5);
+      pad.arrow(x, y, x + Math.cos(u) * 12, y + Math.sin(u) * 12, pen, w, 4);
+    }
+    pad.tremor = 0.2;
+    for (let i = 0; i < 6; i++) {
+      const p = pts[i];
+      const q = pts[(i + 1) % 6];
+      pad.dashed(p.x, p.y, q.x, q.y, pen, 4, 5, 0.7);
+    }
+    pad.tremor = 0.4;
+    pad.circle(cx, cy, 2.5, pen);
+  };
+  frames(100, 128, 58, 1, 0, 1.3);
+  pad.text(100, 220, 'exact', { kind: 'tag', anchor: 'middle' });
+  pad.arrow(168, 128, 196, 128, 1, 1, 5);
+  pad.text(182, 118, 'relax', { kind: 'tag', anchor: 'middle' });
+  frames(262, 128, 58, 1, 0, 0.7);
+  frames(262, 128, 58, 2, 1, 1.6);
+  pad.text(262, 220, 'relaxed', { kind: 'tag', anchor: 'middle', pen: 2 });
+  pad.crops();
+  return pad.sketch();
+};
+
+// A pile of web documents going through a filter. Red is what gets removed.
+const filter: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.4);
+  const doc = (x: number, y: number, pen: Pen = 1) => {
+    pad.rect(x, y, 30, 22, pen, 1);
+    for (let k = 0; k < 3; k++) {
+      const yy = y + 6 + k * 5.5;
+      pad.line(x + 5, yy, x + 25 - int(rng, 0, 9), yy, pen, 0.8);
+    }
+  };
+  const n = 7;
+  const leftX = 36;
+  const rightX = 290;
+  const ys: number[] = [];
+  for (let i = 0; i < n; i++) ys.push(34 + i * 27 + spread(rng, 1.5));
+  for (const y of ys) doc(leftX, y);
+  pad.text(leftX, 24, 'the open web', { kind: 'tag' });
+
+  const fx = 172;
+  pad.dashed(fx, 26, fx, 232, 1, 5, 4, 1);
+  pad.text(fx, 246, 'filter', { kind: 'tag', anchor: 'middle' });
+  pad.text(rightX, 24, 'training data', { kind: 'tag' });
+
+  const removed = new Set<number>();
+  while (removed.size < 3) removed.add(int(rng, 0, n - 1));
+  const tags = ['toxic', 'topical', 'toxic'];
+  let keptRow = 0;
+  let tagI = 0;
+  for (let i = 0; i < n; i++) {
+    const y = ys[i];
+    if (removed.has(i)) {
+      pad.line(leftX + 30, y + 11, fx - 6, y + 11, 1, 0.9);
+      pad.line(fx - 14, y + 3, fx + 2, y + 19, 2);
+      pad.line(fx + 2, y + 3, fx - 14, y + 19, 2);
+      pad.text(fx + 10, y + 15, tags[tagI++ % tags.length], { kind: 'tag', pen: 2 });
+    } else {
+      const ty = 50 + keptRow * 34 + spread(rng, 1.5);
+      keptRow++;
+      pad.line(leftX + 30, y + 11, fx - 4, y + 11, 1, 0.9);
+      pad.line(fx + 4, y + 11, rightX - 6, ty + 11, 1, 0.9);
+      doc(rightX, ty);
+    }
+  }
+  pad.crops();
+  return pad.sketch();
+};
+
+// A catalogue of items. The baseline reaches many of them, the generative model fewer.
+const catalogue: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.35);
+  // an item becomes a short code
+  pad.circle(46, 44, 7);
+  pad.arrow(60, 44, 86, 44, 1, 1, 5);
+  for (let k = 0; k < 3; k++) pad.rect(94 + k * 16, 37, 12, 14, 1, 1);
+  pad.text(154, 48, 'item as a code', { kind: 'tag' });
+
+  const cols = 14;
+  const rows = 6;
+  const x0 = 40;
+  const y0 = 80;
+  const step = 20;
+  const cells: Pt[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = x0 + c * step;
+      const y = y0 + r * step;
+      cells.push({ x, y });
+      pad.rect(x, y, 13, 13, 1, 0.8);
+    }
+  }
+  const total = cells.length;
+  // baseline: spread over 59 percent of the catalogue
+  const order = cells.map((_, i) => i).sort(() => rng() - 0.5);
+  const baseline = new Set(order.slice(0, Math.round(total * 0.59)));
+  for (const i of baseline) {
+    const c = cells[i];
+    pad.line(c.x + 3, c.y + 7, c.x + 6, c.y + 10, 1, 1.2);
+    pad.line(c.x + 6, c.y + 10, c.x + 10.5, c.y + 3.5, 1, 1.2);
+  }
+  // generative: 40 percent, concentrated on the popular corner
+  const weight = (i: number) => {
+    const c = i % cols;
+    const r = Math.floor(i / cols);
+    return Math.exp(-(c / 5.5) - r / 3) + rng() * 0.05;
+  };
+  const gen = cells
+    .map((_, i) => i)
+    .sort((a, b) => weight(b) - weight(a))
+    .slice(0, Math.round(total * 0.4));
+  for (const i of gen) {
+    const c = cells[i];
+    pad.circle(c.x + 6.5, c.y + 6.5, 4, 2, 1.6);
+  }
+  pad.text(x0, y0 + rows * step + 12, 'baseline, 59 percent of items', { kind: 'tag' });
+  pad.text(x0, y0 + rows * step + 26, 'generative, 40 percent', { kind: 'tag', pen: 2 });
+  pad.crops();
+  return pad.sketch();
+};
+
 export const sketches: Record<string, SketchFn> = {
   hero,
+  distill,
+  platonic,
+  filter,
   thesis,
+  catalogue,
   gesture,
   voice,
   sentence,

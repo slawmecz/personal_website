@@ -398,7 +398,7 @@ html.js .plot:not([data-state]) .pen-head {
 /* works */
 
 .works {
-  padding-block: clamp(3rem, 6vw, 5rem) 1rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem) 0;
 }
 
 .works-head {
@@ -429,7 +429,7 @@ html.js .plot:not([data-state]) .pen-head {
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
   grid-template-areas: 'meta figure text';
   gap: clamp(1.5rem, 3vw, 3rem);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
   border-top: 1px solid var(--rule);
   scroll-margin-top: calc(var(--top-h) + 1rem);
 }
@@ -462,11 +462,16 @@ html.js .plot:not([data-state]) .pen-head {
   max-width: 22em;
 }
 
-.work-link {
+.work-links {
+  display: flex;
+  gap: 1.2rem;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.work-links a {
   padding-block: 0.4rem;
 }
 
@@ -512,6 +517,99 @@ html.js .plot:not([data-state]) .pen-head {
 
 .work:nth-child(odd) .work-text {
   padding-top: clamp(0rem, 3vw, 2.5rem);
+}
+
+/* earlier work, compact */
+
+.earlier-head {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
+  color: var(--muted);
+}
+
+.earlier-head h2 {
+  font-weight: 400;
+}
+
+.earlier-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.5vw, 2.5rem);
+  padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.earlier .plot {
+  cursor: crosshair;
+}
+
+.earlier svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.earlier-text {
+  margin-top: 0.6rem;
+}
+
+.earlier-text h3 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  margin: 0.3rem 0 0.4rem;
+}
+
+.earlier-text p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.earlier-text .work-links {
+  color: var(--ink);
+  margin-top: 0.2rem;
+}
+
+/* websites, one line each */
+
+.sites {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.sites h2 {
+  font-weight: 400;
+  grid-row: 1 / span 2;
+}
+
+.sites-note {
+  font-size: 0.95rem;
+}
+
+.sites-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.sites-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+  padding-block: 0.4rem;
+  font-size: 1rem;
+}
+
+.sites-list a {
+  color: var(--ink);
+  font-style: italic;
+  font-size: 1.15rem;
 }
 
 /* in brief and contact */
@@ -730,6 +828,19 @@ html.js .plot:not([data-state]) .pen-head {
     gap: 1.5rem;
   }
 
+  .earlier-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sites {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .sites h2 {
+    grid-row: auto;
+  }
+
   .brief h2 {
     grid-column: auto;
   }
@@ -785,6 +896,11 @@ html.js .plot:not([data-state]) .pen-head {
 
   .plot text.tag {
     font-size: 9.5px;
+  }
+
+  .earlier-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
   }
 }
 

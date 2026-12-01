@@ -23,6 +23,19 @@ export const site = {
     'Founding R&D Lead, Genosen',
   ],
 
+  websites: [
+    {
+      name: 'Biuro Matrymonialne Magnes',
+      note: 'Site of a matchmaking agency in Poland, with its services and packages.',
+      href: 'https://interactive-matchmaking-website.vercel.app',
+    },
+    {
+      name: 'Magnes, discreet service',
+      note: 'A second site for the same agency: a three step process and an enrolment form.',
+      href: 'https://connecting-people-cyan.vercel.app',
+    },
+  ],
+
   brief: [
     'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027',
     'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, Honours Programme, 8.0 / 10',

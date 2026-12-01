@@ -9,8 +9,12 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Plot from '../components/Plot.astro';
 import Work from '../components/Work.astro';
+import EarlierWork from '../components/EarlierWork.astro';
 import { site } from '../data/site';
 import { works } from '../data/works';
+
+const featured = works.filter((w) => w.featured);
+const earlier = works.filter((w) => !w.featured);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = new URL(base + '/', Astro.site);
@@ -156,11 +160,32 @@ const person = {
       <section class="works" id="works">
         <div class="works-head">
           <h2>Works</h2>
-          <p>Six pieces of research. The drawings are sketches, not data. They are plotted fresh on every visit, and again if you touch one.</p>
+          <p>Ten pieces of research, the five most recent in full. The drawings are sketches, not data. They are plotted fresh on every visit, and again if you touch one.</p>
         </div>
         <div class="works-list">
-          {works.map((work, i) => <Work work={work} index={i} />)}
+          {featured.map((work, i) => <Work work={work} index={i} />)}
         </div>
+        <div class="earlier-head">
+          <h2 class="mono">Earlier</h2>
+        </div>
+        <div class="earlier-list">
+          {earlier.map((work, i) => <EarlierWork work={work} index={featured.length + i} />)}
+        </div>
+      </section>
+
+      <section class="sites" id="websites">
+        <h2 class="mono">Websites</h2>
+        <p class="sites-note">Built on commission, outside research.</p>
+        <ul class="sites-list">
+          {
+            site.websites.map((s) => (
+              <li>
+                <a href={s.href} rel="noopener">{s.name}</a>
+                <span>{s.note}</span>
+              </li>
+            ))
+          }
+        </ul>
       </section>
 
       <section class="brief" id="brief">
