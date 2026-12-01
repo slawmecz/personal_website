@@ -60,7 +60,7 @@ export const pl: Content = {
   ui: {
     works: 'Prace',
     worksNote:
-      'Dziesięć prac badawczych, pięć najnowszych w całości. Rysunki to szkice, nie dane. Kreślone są na nowo przy każdej wizycie, i jeszcze raz, gdy któregoś dotkniesz.',
+      'Od najnowszych. Rysunki to szkice, nie dane.',
     earlier: 'Wcześniejsze',
     inBrief: 'W skrócie',
     contact: 'Kontakt',

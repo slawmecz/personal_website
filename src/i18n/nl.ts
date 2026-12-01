@@ -60,7 +60,7 @@ export const nl: Content = {
   ui: {
     works: 'Werk',
     worksNote:
-      'Tien onderzoeken, de vijf meest recente volledig. De tekeningen zijn schetsen, geen data. Ze worden bij elk bezoek opnieuw getekend, en nog eens als je er een aanraakt.',
+      'Nieuwste eerst. De tekeningen zijn schetsen, geen data.',
     earlier: 'Eerder',
     inBrief: 'In het kort',
     contact: 'Contact',

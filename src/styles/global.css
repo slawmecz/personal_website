@@ -602,21 +602,12 @@ html.js .plot:not([data-state]) .pen-head {
 
 /* earlier work, compact */
 
-.earlier-head {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.2rem;
-  color: var(--muted);
-}
-
-.earlier-head h2 {
-  font-weight: 400;
-}
-
 .earlier-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(1.2rem, 2.5vw, 2.5rem);
-  padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .earlier .plot {

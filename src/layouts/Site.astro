@@ -200,9 +200,6 @@ const person = {
         <div class="works-list">
           {featured.map((work, i) => <Work work={work} text={c.works[work.slug]} ui={ui} lang={lang} index={i} />)}
         </div>
-        <div class="earlier-head">
-          <h2 class="mono">{ui.earlier}</h2>
-        </div>
         <div class="earlier-list">
           {
             earlier.map((work, i) => (
