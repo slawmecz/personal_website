@@ -867,6 +867,9 @@ html.js .plot:not([data-state]) .pen-head {
     right: 1rem;
     bottom: 0.8rem;
     z-index: 10;
+    padding: 0.25rem 0.5rem;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--rule);
     color: var(--muted);
     pointer-events: none;
     white-space: pre;
