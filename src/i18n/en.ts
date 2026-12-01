@@ -34,16 +34,20 @@ export const en: Content = {
       tag: 'InStep internship, 2026',
       note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company’s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
     },
-    league: {
-      name: 'Weekend League',
-      tag: 'Web application, 2026',
-      note: 'Runs football game nights with friends: five tournament formats, an Elo ranking and all time statistics. Works offline, installs like an app, in Polish and English.',
+    magnesCard: {
+      name: 'Magnes, business card site',
+      tag: 'Matchmaking agency, Poland, 2026',
+      note: 'A single page on its own domain that presents the agency and sends visitors on to its main site.',
     },
-    magnes: {
-      name: 'Biuro Matrymonialne Magnes',
-      tag: 'Matchmaking agency, Poland, 2025 to 2026',
-      note: 'Three sites for one agency: a business card page on its own domain, a landing page with services and packages, and a discreet service page with an enrolment form.',
-      linkLabels: { 'landing page': 'landing page', 'discreet service': 'discreet service' },
+    magnesLanding: {
+      name: 'Magnes, landing page',
+      tag: 'Matchmaking agency, Poland, 2025',
+      note: 'The agency’s services and packages, with a guided walk through the benefits.',
+    },
+    magnesDiscreet: {
+      name: 'Magnes, discreet service',
+      tag: 'Matchmaking agency, Poland, 2025',
+      note: 'A page for the discreet service: a three step process and an enrolment form.',
     },
     arawashi: {
       name: 'Arawashi',

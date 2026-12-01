@@ -11,15 +11,24 @@ export const site = {
   commercial: [
     { key: 'infosys', links: [] },
     {
-      key: 'league',
-      links: [{ label: 'liga.smeczynski.pl', href: 'https://liga.smeczynski.pl' }],
-    },
-    {
-      key: 'magnes',
+      key: 'magnesCard',
       links: [
         { label: 'kojarzeniepar.pl', href: 'https://kojarzeniepar.pl' },
-        { label: 'landing page', href: 'https://interactive-matchmaking-website.vercel.app' },
-        { label: 'discreet service', href: 'https://connecting-people-cyan.vercel.app' },
+        { label: 'code', href: 'https://github.com/slawmecz/perfect-match' },
+      ],
+    },
+    {
+      key: 'magnesLanding',
+      links: [
+        { label: 'site', href: 'https://interactive-matchmaking-website.vercel.app' },
+        { label: 'code', href: 'https://github.com/slawmecz/interactive-matchmaking-website' },
+      ],
+    },
+    {
+      key: 'magnesDiscreet',
+      links: [
+        { label: 'site', href: 'https://connecting-people-cyan.vercel.app' },
+        { label: 'code', href: 'https://github.com/slawmecz/connecting-people' },
       ],
     },
     {

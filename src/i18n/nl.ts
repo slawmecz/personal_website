@@ -34,16 +34,20 @@ export const nl: Content = {
       tag: 'InStep-stage, 2026',
       note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
     },
-    league: {
-      name: 'Weekend League',
-      tag: 'Webapplicatie, 2026',
-      note: 'Organiseert voetbalavonden met vrienden: vijf toernooivormen, een Elo-ranglijst en statistieken van alle tijden. Werkt offline, installeert als een app, in het Pools en Engels.',
+    magnesCard: {
+      name: 'Magnes, visitekaartje',
+      tag: 'Relatiebemiddelingsbureau, Polen, 2026',
+      note: 'Eén pagina op een eigen domein die het bureau voorstelt en bezoekers doorstuurt naar de hoofdsite.',
     },
-    magnes: {
-      name: 'Biuro Matrymonialne Magnes',
-      tag: 'Relatiebemiddelingsbureau, Polen, 2025 tot 2026',
-      note: 'Drie sites voor één bureau: een visitekaartje op een eigen domein, een landingspagina met diensten en pakketten, en een pagina voor de discrete dienst met een inschrijfformulier.',
-      linkLabels: { 'landing page': 'landingspagina', 'discreet service': 'discrete dienst' },
+    magnesLanding: {
+      name: 'Magnes, landingspagina',
+      tag: 'Relatiebemiddelingsbureau, Polen, 2025',
+      note: 'De diensten en pakketten van het bureau, met een rondleiding langs de voordelen.',
+    },
+    magnesDiscreet: {
+      name: 'Magnes, discrete dienst',
+      tag: 'Relatiebemiddelingsbureau, Polen, 2025',
+      note: 'Een pagina voor de discrete dienst: drie stappen en een inschrijfformulier.',
     },
     arawashi: {
       name: 'Arawashi',

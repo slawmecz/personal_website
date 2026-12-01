@@ -34,16 +34,23 @@ export const pl: Content = {
       tag: 'Staż InStep, 2026',
       note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
     },
-    league: {
-      name: 'Weekend League',
-      tag: 'Aplikacja internetowa, 2026',
-      note: 'Prowadzi piłkarskie wieczory ze znajomymi: pięć formatów turnieju, ranking Elo i statystyki wszech czasów. Działa offline, instaluje się jak aplikacja, po polsku i po angielsku.',
+    magnesCard: {
+      name: 'Magnes, wizytówka',
+      tag: 'Biuro matrymonialne, Polska, 2026',
+      note: 'Jedna strona na własnej domenie, która przedstawia biuro i kieruje odwiedzających na jego główny serwis.',
+      linkLabels: { code: 'kod' },
     },
-    magnes: {
-      name: 'Biuro Matrymonialne Magnes',
-      tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
-      note: 'Trzy strony dla jednego biura: wizytówka na własnej domenie, strona z ofertą usług i pakietów oraz strona usługi dyskretnej z formularzem zgłoszeniowym.',
-      linkLabels: { 'landing page': 'strona główna', 'discreet service': 'usługa dyskretna' },
+    magnesLanding: {
+      name: 'Magnes, strona główna',
+      tag: 'Biuro matrymonialne, Polska, 2025',
+      note: 'Oferta usług i pakietów biura, z przewodnikiem po korzyściach.',
+      linkLabels: { site: 'strona', code: 'kod' },
+    },
+    magnesDiscreet: {
+      name: 'Magnes, usługa dyskretna',
+      tag: 'Biuro matrymonialne, Polska, 2025',
+      note: 'Strona usługi dyskretnej: trzy kroki i formularz zgłoszeniowy.',
+      linkLabels: { site: 'strona', code: 'kod' },
     },
     arawashi: {
       name: 'Arawashi',
