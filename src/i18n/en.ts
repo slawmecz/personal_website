@@ -35,7 +35,7 @@ export const en: Content = {
         'AI research intern, Infosys InStep, India, 2026: cross session memory for LLM agents, shipped as a production feature',
         'Research and teaching assistant, Vrije Universiteit Amsterdam, 2024 to 2026',
         'Chief IT Architect at two startups, Gensy, 2022 to 2025, and Beholst, 2025',
-        'AI intern, Ancora Health, 2024 to 2025: an application that reads the nutrition of a meal from text and image',
+        'AI intern, Ancora Health, 2024 to 2025: an AI based nutrition app',
         'Freelance web development, since 2022',
       ],
     },

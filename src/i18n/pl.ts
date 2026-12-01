@@ -35,7 +35,7 @@ export const pl: Content = {
         'Stażysta badawczy AI, Infosys InStep, Indie, 2026: pamięć między sesjami dla agentów LLM, wdrożona jako funkcja produkcyjna',
         'Asystent badawczy i dydaktyczny, Vrije Universiteit Amsterdam, 2024 do 2026',
         'Główny architekt IT w dwóch startupach: Gensy, 2022 do 2025, i Beholst, 2025',
-        'Stażysta AI, Ancora Health, 2024 do 2025: aplikacja, która odczytuje wartość odżywczą posiłku z tekstu i zdjęcia',
+        'Stażysta AI, Ancora Health, 2024 do 2025: aplikacja żywieniowa oparta na AI',
         'Tworzenie stron internetowych na zlecenie, od 2022',
       ],
     },

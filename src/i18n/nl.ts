@@ -35,7 +35,7 @@ export const nl: Content = {
         'AI-onderzoeksstagiair, Infosys InStep, India, 2026: geheugen over sessies heen voor LLM-agents, opgeleverd als productiefunctie',
         'Onderzoeks- en onderwijsassistent, Vrije Universiteit Amsterdam, 2024 tot 2026',
         'Chief IT Architect bij twee startups, Gensy, 2022 tot 2025, en Beholst, 2025',
-        'AI-stagiair, Ancora Health, 2024 tot 2025: een applicatie die de voedingswaarde van een maaltijd uit tekst en beeld leest',
+        'AI-stagiair, Ancora Health, 2024 tot 2025: een AI-voedingsapp',
         'Freelance webontwikkeling, sinds 2022',
       ],
     },
