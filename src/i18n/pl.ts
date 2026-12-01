@@ -14,7 +14,7 @@ export const pl: Content = {
   ],
   now: [
     'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski',
-    'Asystent badawczy i dydaktyczny w uczeniu maszynowym, VU Amsterdam i UvA',
+    'Asystent badawczy i dydaktyczny, program Honours, VU Amsterdam i UvA',
     'Founding R&D Lead, Genosen',
   ],
   brief: [

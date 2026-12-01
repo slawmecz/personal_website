@@ -14,7 +14,7 @@ export const nl: Content = {
   ],
   now: [
     'MSc Artificial Intelligence, Universiteit van Amsterdam',
-    'Onderzoeks- en onderwijsassistent machine learning, VU Amsterdam en UvA',
+    'Onderzoeks- en onderwijsassistent, honoursprogramma, VU Amsterdam en UvA',
     'Founding R&D Lead, Genosen',
   ],
   brief: [
