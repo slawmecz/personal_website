@@ -22,7 +22,7 @@ export const pl: Content = {
       label: 'Studia',
       items: [
         'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski, wrzesień 2025 do czerwca 2027',
-        'Wymiana, sztuczna inteligencja, Uniwersytet Narodowy w Seulu, wrzesień 2024 do stycznia 2025: projekt badawczy programu Honours',
+        'Wymiana, sztuczna inteligencja, Uniwersytet Narodowy w Seulu, wrzesień 2024 do stycznia 2025: zrealizowany projekt badawczy programu Honours',
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, wrzesień 2022 do czerwca 2025, dyplom z wyróżnieniem (Honours)',
         'Fruitport High School, Michigan, 2019 do 2020, jako finalista programu FLEX Departamentu Stanu USA (2,5% przyjętych)',
         'Technikum nr 4, Bolesławiec, profil informatyczny, 2018 do 2022, pierwsze miejsce w roczniku 2022',

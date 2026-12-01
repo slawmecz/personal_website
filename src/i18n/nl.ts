@@ -22,7 +22,7 @@ export const nl: Content = {
       label: 'Studie',
       items: [
         'MSc Artificial Intelligence, Universiteit van Amsterdam, september 2025 tot juni 2027',
-        'Uitwisseling Artificial Intelligence, Seoul National University, september 2024 tot januari 2025: onderzoeksproject van het honoursprogramma',
+        'Uitwisseling Artificial Intelligence, Seoul National University, september 2024 tot januari 2025: onderzoeksproject van het Honours Programme uitgevoerd',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, september 2022 tot juni 2025, afgestudeerd met honours',
         'Fruitport High School, Michigan, 2019 tot 2020, als FLEX-finalist van het Amerikaanse ministerie van Buitenlandse Zaken (2,5% toegelaten)',
         'Technische school nr. 4, Boleslawiec, profiel informatica, 2018 tot 2022, eerste van de lichting 2022',
