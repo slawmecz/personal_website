@@ -32,5 +32,9 @@ export const site = {
       key: 'kraina',
       links: [{ label: 'przedszkolesportowakraina.pl', href: 'https://przedszkolesportowakraina.pl/' }],
     },
+    {
+      key: 'dbl',
+      links: [{ label: 'dbl59-700.pl', href: 'https://www.dbl59-700.pl/' }],
+    },
   ],
 };

@@ -77,6 +77,11 @@ export const nl: Content = {
       tag: 'Openbare kleuterschool, Siechnice, Polen',
       note: 'Site van een sportieve openbare kleuterschool: groepen, team, openingstijden, inschrijfdocumenten en contact voor ouders.',
     },
+    dbl: {
+      name: 'DBL 59-700',
+      tag: 'Rockband, Boleslawiec, Polen',
+      note: 'Site van een rockband die sinds 2015 speelt: opnames, een fotogalerij, concertnieuws en contact.',
+    },
   },
   ui: {
     works: 'Werk',

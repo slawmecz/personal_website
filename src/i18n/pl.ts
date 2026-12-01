@@ -77,6 +77,11 @@ export const pl: Content = {
       tag: 'Przedszkole publiczne, Siechnice',
       note: 'Strona sportowego przedszkola publicznego: grupy, kadra, godziny otwarcia, dokumenty rekrutacyjne i kontakt dla rodziców.',
     },
+    dbl: {
+      name: 'DBL 59-700',
+      tag: 'Zespół rockowy, Bolesławiec',
+      note: 'Strona zespołu rockowego grającego od 2015 roku: nagrania, galeria zdjęć, aktualności koncertowe i kontakt.',
+    },
   },
   ui: {
     works: 'Prace',

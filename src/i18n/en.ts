@@ -77,6 +77,11 @@ export const en: Content = {
       tag: 'Public kindergarten, Siechnice, Poland',
       note: 'Site of a sports minded public kindergarten: groups, staff, opening hours, enrolment documents and contact for parents.',
     },
+    dbl: {
+      name: 'DBL 59-700',
+      tag: 'Rock band, Boleslawiec, Poland',
+      note: 'Site of a rock band playing since 2015: recordings, a photo gallery, gig news and a way to get in touch.',
+    },
   },
   ui: {
     works: 'Works',
