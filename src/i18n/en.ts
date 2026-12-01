@@ -72,6 +72,11 @@ export const en: Content = {
       note: 'A club site the club edits itself through a content system. Sign-ups go straight to the club and nothing is stored. Checked for accessibility on every build.',
       linkLabels: { preview: 'preview' },
     },
+    kraina: {
+      name: 'Sportowa Kraina',
+      tag: 'Public kindergarten, Siechnice, Poland',
+      note: 'Site of a sports minded public kindergarten: groups, staff, opening hours, enrolment documents and contact for parents.',
+    },
   },
   ui: {
     works: 'Works',

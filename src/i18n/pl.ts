@@ -72,6 +72,11 @@ export const pl: Content = {
       note: 'Strona klubu, którą klub sam redaguje przez system treści. Zgłoszenia trafiają prosto do klubu i nic nie jest przechowywane. Dostępność sprawdzana przy każdej budowie.',
       linkLabels: { preview: 'podgląd' },
     },
+    kraina: {
+      name: 'Sportowa Kraina',
+      tag: 'Przedszkole publiczne, Siechnice',
+      note: 'Strona sportowego przedszkola publicznego: grupy, kadra, godziny otwarcia, dokumenty rekrutacyjne i kontakt dla rodziców.',
+    },
   },
   ui: {
     works: 'Prace',

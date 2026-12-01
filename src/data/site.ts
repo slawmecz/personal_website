@@ -28,5 +28,9 @@ export const site = {
       key: 'arawashi',
       links: [{ label: 'preview', href: 'https://test.arawashi.eu' }],
     },
+    {
+      key: 'kraina',
+      links: [{ label: 'przedszkolesportowakraina.pl', href: 'https://przedszkolesportowakraina.pl/' }],
+    },
   ],
 };

@@ -72,6 +72,11 @@ export const nl: Content = {
       note: 'Een clubsite die de club zelf bijhoudt via een contentsysteem. Aanmeldingen gaan rechtstreeks naar de club en er wordt niets opgeslagen. Bij elke build gecontroleerd op toegankelijkheid.',
       linkLabels: { preview: 'voorbeeld' },
     },
+    kraina: {
+      name: 'Sportowa Kraina',
+      tag: 'Openbare kleuterschool, Siechnice, Polen',
+      note: 'Site van een sportieve openbare kleuterschool: groepen, team, openingstijden, inschrijfdocumenten en contact voor ouders.',
+    },
   },
   ui: {
     works: 'Werk',
