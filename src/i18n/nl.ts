@@ -48,27 +48,12 @@ export const nl: Content = {
   heroCaption:
     'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',
   portraitAlt: 'Portret van Slawomir Meczynski',
-  commercialNote: 'Applicaties en sites gebouwd voor opdrachtgevers sinds 2022, naast het onderzoek.',
+  commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',
   commercial: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'InStep-stage, 2026',
       note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
-    },
-    magnesCard: {
-      name: 'Magnes, visitekaartje',
-      tag: 'Relatiebemiddelingsbureau, Polen, 2026',
-      note: 'Eén pagina op een eigen domein die het bureau voorstelt en bezoekers doorstuurt naar de hoofdsite.',
-    },
-    magnesLanding: {
-      name: 'Magnes, landingspagina',
-      tag: 'Relatiebemiddelingsbureau, Polen, 2025',
-      note: 'De diensten en pakketten van het bureau, met een rondleiding langs de voordelen.',
-    },
-    magnesDiscreet: {
-      name: 'Magnes, discrete dienst',
-      tag: 'Relatiebemiddelingsbureau, Polen, 2025',
-      note: 'Een pagina voor de discrete dienst: drie stappen en een inschrijfformulier.',
     },
     arawashi: {
       name: 'Arawashi',

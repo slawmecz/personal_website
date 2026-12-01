@@ -48,30 +48,12 @@ export const pl: Content = {
   heroCaption:
     'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',
   portraitAlt: 'Portret: Slawomir Meczynski',
-  commercialNote: 'Aplikacje i strony budowane dla klientów od 2022 roku, równolegle do badań.',
+  commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
   commercial: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'Staż InStep, 2026',
       note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
-    },
-    magnesCard: {
-      name: 'Magnes, wizytówka',
-      tag: 'Biuro matrymonialne, Polska, 2026',
-      note: 'Jedna strona na własnej domenie, która przedstawia biuro i kieruje odwiedzających na jego główny serwis.',
-      linkLabels: { code: 'kod' },
-    },
-    magnesLanding: {
-      name: 'Magnes, strona główna',
-      tag: 'Biuro matrymonialne, Polska, 2025',
-      note: 'Oferta usług i pakietów biura, z przewodnikiem po korzyściach.',
-      linkLabels: { site: 'strona', code: 'kod' },
-    },
-    magnesDiscreet: {
-      name: 'Magnes, usługa dyskretna',
-      tag: 'Biuro matrymonialne, Polska, 2025',
-      note: 'Strona usługi dyskretnej: trzy kroki i formularz zgłoszeniowy.',
-      linkLabels: { site: 'strona', code: 'kod' },
     },
     arawashi: {
       name: 'Arawashi',

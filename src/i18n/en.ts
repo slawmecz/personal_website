@@ -48,27 +48,12 @@ export const en: Content = {
   heroCaption:
     'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
-  commercialNote: 'Applications and sites built for clients since 2022, alongside the research.',
+  commercialNote: 'A few examples of work for clients since 2022, alongside the research.',
   commercial: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'InStep internship, 2026',
       note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company’s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
-    },
-    magnesCard: {
-      name: 'Magnes, business card site',
-      tag: 'Matchmaking agency, Poland, 2026',
-      note: 'A single page on its own domain that presents the agency and sends visitors on to its main site.',
-    },
-    magnesLanding: {
-      name: 'Magnes, landing page',
-      tag: 'Matchmaking agency, Poland, 2025',
-      note: 'The agency’s services and packages, with a guided walk through the benefits.',
-    },
-    magnesDiscreet: {
-      name: 'Magnes, discreet service',
-      tag: 'Matchmaking agency, Poland, 2025',
-      note: 'A page for the discreet service: a three step process and an enrolment form.',
     },
     arawashi: {
       name: 'Arawashi',
