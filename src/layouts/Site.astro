@@ -292,6 +292,29 @@ const person = {
       </section>
     </main>
 
+    <div class="track" aria-hidden="true">
+      <svg class="critter" viewBox="0 0 64 32">
+        <rect class="hit" x="0" y="0" width="64" height="32" />
+        <g class="body">
+          <path d="M14 18 Q20 10 34 11 Q46 12 50 17 M16 21 Q32 25 48 20" />
+          <g class="tail"><path d="M14 18 Q7 15 10 7" /></g>
+          <g class="head">
+            <path d="M49 13 Q50 7 56 7 Q61 7 61 12 Q61 16 56 16 Q52 16 50 14 M60 13 L64 14 M52 7 Q50 2 55 4" />
+            <circle cx="57" cy="10" r="0.9" fill="currentColor" stroke="none" />
+          </g>
+        </g>
+        <g class="legs a">
+          <path d="M20 21 L16 30 M24 21 L25 30 M42 20 L46 30 M46 19 L43 30" />
+        </g>
+        <g class="legs b">
+          <path d="M20 21 L24 30 M24 21 L19 30 M42 20 L39 30 M46 19 L50 30" />
+        </g>
+        <g class="legs rest">
+          <path d="M20 21 L19 30 M24 21 L25 30 M42 20 L41 30 M46 19 L47 30" />
+        </g>
+      </svg>
+    </div>
+
     <footer class="foot">
       <div class="foot-inner mono">
         <span>{ui.plotted}</span>
@@ -303,21 +326,6 @@ const person = {
     </footer>
 
     <div class="readout mono" data-readout aria-hidden="true">X 0000  Y 0000</div>
-
-    <svg class="critter" viewBox="0 0 64 32" aria-hidden="true">
-      <g class="body">
-        <path d="M14 18 Q20 10 34 11 Q46 12 50 17 M16 21 Q32 25 48 20" />
-        <path d="M14 18 Q7 15 10 7" />
-        <path d="M49 13 Q50 7 56 7 Q61 7 61 12 Q61 16 56 16 Q52 16 50 14 M60 13 L64 14 M52 7 Q50 2 55 4" />
-        <circle cx="57" cy="10" r="0.9" fill="currentColor" stroke="none" />
-      </g>
-      <g class="legs a">
-        <path d="M20 21 L16 30 M24 21 L25 30 M42 20 L46 30 M46 19 L43 30" />
-      </g>
-      <g class="legs b">
-        <path d="M20 21 L24 30 M24 21 L19 30 M42 20 L39 30 M46 19 L50 30" />
-      </g>
-    </svg>
 
     <script>
       import { boot } from '../plotter/engine';

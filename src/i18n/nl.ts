@@ -43,7 +43,7 @@ export const nl: Content = {
   contactNote: 'Open voor samenwerking, gesprekken over onderzoek en goede vragen. Schrijf me.',
   aside: {
     label: 'Naast het werk',
-    text: 'Ik ben opgegroeid met een trompet in mijn handen. De muziekschool, afgerond met onderscheiding, gaf me de eerste les: een methode ken je niet, die oefen je. Daarna kwam schaken, en jaren leren een stelling te lezen voor je een stuk aanraakt. Karate voegde geduld toe, band na band, tot bruin. Reizen voegde de rest toe: elk systeem ziet er anders uit vanaf de plek waar zijn mensen staan. Ik speel nog steeds, ik reis nog steeds, en tussendoor lees ik non-fictie, meestal Taleb en Harari.',
+    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Karate voegde geduld toe, band na band, tot bruin. Reizen voegde de rest toe: elk systeem ziet er anders uit vanaf de plek waar zijn mensen staan. Ik speel nog steeds, ik reis nog steeds, en tussendoor lees ik non-fictie, onder anderen Taleb en Harari.',
   },
   heroCaption:
     'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',

@@ -73,8 +73,8 @@ function plot(p: Plot): void {
     starts.push(total);
     total += l;
   }
-  const cap = p.name === 'hero' ? 4.2 : 3.4;
-  const duration = Math.min(cap, Math.max(1.4, total / 780)) * 1000;
+  const cap = p.name === 'hero' ? 6 : 5;
+  const duration = Math.min(cap, Math.max(2, total / 520)) * 1000;
 
   for (const x of paths) x.style.visibility = 'hidden';
   for (const l of labels) l.style.opacity = '0';

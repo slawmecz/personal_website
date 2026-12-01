@@ -43,7 +43,7 @@ export const pl: Content = {
   contactNote: 'Chętnie podejmę współpracę i rozmowę o badaniach, dobre pytania też mile widziane. Napisz do mnie.',
   aside: {
     label: 'Poza stroną',
-    text: 'Dorastałem z trąbką w rękach. Szkoła muzyczna, skończona z wyróżnieniem, dała mi pierwszą lekcję: metody się nie zna, metodę się ćwiczy. Potem przyszły szachy i lata uczenia się, jak czytać pozycję, zanim dotknie się figury. Karate dodało cierpliwość, pas po pasie, aż do brązowego. Podróże dodały resztę: każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie. Wciąż gram, wciąż podróżuję, a pomiędzy tym czytam literaturę faktu, najczęściej Taleba i Harariego.',
+    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Karate dodało cierpliwość, pas po pasie, aż do brązowego. Podróże dodały resztę: każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie. Wciąż gram, wciąż podróżuję, a pomiędzy tym czytam literaturę faktu, między innymi Taleba i Harariego.',
   },
   heroCaption:
     'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',

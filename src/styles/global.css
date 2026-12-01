@@ -817,7 +817,7 @@ html.js .plot:not([data-state]) .pen-head {
 /* footer */
 
 .foot {
-  border-top: 1px solid var(--rule);
+  border-top: 0;
 }
 
 .foot-inner {
@@ -919,28 +919,53 @@ html.js .plot:not([data-state]) .pen-head {
   }
 }
 
-/* a small dog crosses the bottom of the screen now and then */
+/* a small dog trots along the line above the footer now and then */
+
+.track {
+  position: relative;
+  height: 28px;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
 
 .critter {
-  position: fixed;
+  position: absolute;
   left: 0;
-  bottom: 2px;
-  width: 46px;
-  height: 23px;
+  bottom: -1px;
+  width: 50px;
+  height: 25px;
   color: var(--ink);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  pointer-events: none;
-  z-index: 30;
   transform: translateX(-70px);
   animation: cross 47s linear infinite;
+  cursor: default;
+}
+
+.critter .hit {
+  fill: transparent;
+  stroke: none;
 }
 
 .critter .body {
   animation: bob 0.32s ease-in-out infinite;
+}
+
+.critter .head,
+.critter .tail {
+  transform-box: fill-box;
+  transition: transform 0.8s ease;
+}
+
+.critter .head {
+  transform-origin: 0% 100%;
+}
+
+.critter .tail {
+  transform-origin: 100% 100%;
 }
 
 .critter .legs {
@@ -949,6 +974,41 @@ html.js .plot:not([data-state]) .pen-head {
 
 .critter .legs.b {
   animation-delay: 0.16s;
+}
+
+.critter .legs.rest {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.4s ease 0.3s;
+}
+
+/* pointed at: it stops, lifts its head and wags, slowly */
+
+.critter:hover {
+  animation-play-state: paused;
+}
+
+.critter:hover .body {
+  animation-play-state: paused;
+}
+
+.critter:hover .legs.a,
+.critter:hover .legs.b {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.critter:hover .legs.rest {
+  opacity: 1;
+}
+
+.critter:hover .head {
+  transform: rotate(-14deg);
+}
+
+.critter:hover .tail {
+  animation: wag 1.4s ease-in-out infinite;
 }
 
 @keyframes cross {
@@ -981,6 +1041,16 @@ html.js .plot:not([data-state]) .pen-head {
   }
   50% {
     transform: translateY(-1.2px);
+  }
+}
+
+@keyframes wag {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(14deg);
   }
 }
 
@@ -1219,7 +1289,7 @@ html.js .plot:not([data-state]) .pen-head {
     animation: none;
   }
 
-  .critter {
+  .track {
     display: none;
   }
 }
