@@ -58,7 +58,7 @@ export const pl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
-      note: 'Trzy strony dla jednego biura.',
+      note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego trzy strony: wizytówkę, wyszukiwarkę ofert i stronę usługi dyskretnej.',
       sites: {
         card: 'Wizytówka na własnej domenie',
         search: 'Wyszukiwarka ofert biura',

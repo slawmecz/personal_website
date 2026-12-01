@@ -58,7 +58,7 @@ export const nl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Relatiebemiddelingsbureau, Polen, 2025 tot 2026',
-      note: 'Drie sites voor één bureau.',
+      note: 'Een relatiebemiddelingsbureau in Polen, al ruim twintig jaar actief. Ik bouwde zijn drie sites: een visitekaartje, de zoeker voor het aanbod en de pagina van de discrete dienst.',
       sites: {
         card: 'Visitekaartje op een eigen domein',
         search: 'Zoeker voor het aanbod van het bureau',
