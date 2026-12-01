@@ -60,8 +60,8 @@ export const en: Content = {
       tag: 'Matchmaking agency, Poland, 2025 to 2026',
       note: 'A matchmaking agency in Poland, in business for over twenty years. I built its four sites: a business card page, the search of its offers, a landing page with the packages, and the page of the discreet service.',
       sites: {
-        card: 'Business card site on its own domain',
         search: 'Search of the agency\u2019s offers',
+        card: 'Business card site on its own domain',
         landing: 'Landing page with services and packages',
         discreet: 'Discreet service, with an enrolment form',
       },

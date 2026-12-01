@@ -60,8 +60,8 @@ export const pl: Content = {
       tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
       note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego cztery strony: wizytówkę, wyszukiwarkę ofert, stronę z pakietami i stronę usługi dyskretnej.',
       sites: {
-        card: 'Wizytówka na własnej domenie',
         search: 'Wyszukiwarka ofert biura',
+        card: 'Wizytówka na własnej domenie',
         landing: 'Strona z ofertą usług i pakietów',
         discreet: 'Usługa dyskretna, z formularzem zgłoszeniowym',
       },
