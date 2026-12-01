@@ -1,0 +1,26 @@
+---
+import { mulberry32 } from '../plotter/random';
+import { sketches } from '../plotter/sketches';
+import { sketchSvg } from '../plotter/render';
+
+interface Props {
+  name: string;
+  variant?: string;
+  seed?: number;
+  label: string;
+  replot?: boolean;
+  class?: string;
+}
+
+const { name, variant = '', seed = 48213, label, replot = false, class: cls = '' } = Astro.props;
+const sketch = sketches[name](mulberry32(seed), variant);
+const svg = sketchSvg(sketch, `role="img" aria-label="${label.replace(/"/g, '&quot;')}"`);
+---
+
+<div
+  class={`plot ${cls}`.trim()}
+  data-plot={name}
+  data-variant={variant}
+  data-replot={replot ? '' : undefined}
+  set:html={svg}
+/>

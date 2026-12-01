@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slawmecz.github.io/personal_website/sitemap-index.xml

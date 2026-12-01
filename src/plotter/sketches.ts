@@ -1,0 +1,482 @@
+import { Pad, type Pen, type Pt, type Sketch } from './pad';
+import { type Rng, int, pick, range, spread } from './random';
+
+export type SketchFn = (rng: Rng, variant: string) => Sketch;
+
+// ---------------------------------------------------------------------------
+// Hero: self portrait as an incomplete knowledge graph
+
+type NodeKind = 'me' | 'place' | 'subject' | 'open';
+
+interface GNode {
+  id: string;
+  kind: NodeKind;
+  x: number;
+  y: number;
+  label?: string;
+  lx?: number;
+  ly?: number;
+  anchor?: 'start' | 'middle' | 'end';
+}
+
+interface GEdge {
+  a: string;
+  b: string;
+  label?: string;
+  pen?: Pen;
+  dashed?: boolean;
+}
+
+const nodeRadius: Record<NodeKind, number> = { me: 15, place: 6, subject: 6.5, open: 11 };
+
+const wideNodes: GNode[] = [
+  { id: 'me', kind: 'me', x: 360, y: 320, label: 'me', lx: 383, ly: 299 },
+  { id: 'vu', kind: 'place', x: 190, y: 215, label: 'VU Amsterdam', lx: 176, ly: 209, anchor: 'end' },
+  { id: 'kg', kind: 'subject', x: 70, y: 110, label: 'knowledge graphs', lx: 84, ly: 114 },
+  { id: 'snu', kind: 'place', x: 430, y: 130, label: 'Seoul National University', lx: 444, ly: 150 },
+  { id: 'gest', kind: 'subject', x: 330, y: 40, label: 'gestures', lx: 316, ly: 44, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 590, y: 60, label: 'privacy', lx: 604, ly: 64 },
+  { id: 'uva', kind: 'place', x: 570, y: 245, label: 'University of Amsterdam', lx: 584, ly: 238 },
+  { id: 'gen', kind: 'place', x: 650, y: 390, label: 'Genosen', lx: 650, ly: 414, anchor: 'middle' },
+  { id: 'unc', kind: 'subject', x: 725, y: 300, label: 'uncertainty', lx: 725, ly: 284, anchor: 'end' },
+  { id: 'bol', kind: 'place', x: 140, y: 400, label: 'Boleslawiec', lx: 126, ly: 404, anchor: 'end' },
+  { id: 'mi', kind: 'place', x: 90, y: 520, label: 'Fruitport, Michigan', lx: 90, ly: 544, anchor: 'middle' },
+  { id: 'sp', kind: 'subject', x: 300, y: 530, label: 'speech', lx: 300, ly: 554, anchor: 'middle' },
+  { id: 'lang', kind: 'subject', x: 440, y: 550, label: 'language', lx: 440, ly: 574, anchor: 'middle' },
+  { id: 'logic', kind: 'subject', x: 520, y: 500, label: 'logic', lx: 534, ly: 504 },
+  { id: 'q', kind: 'open', x: 690, y: 470, label: '?', lx: 690, ly: 475, anchor: 'middle' },
+];
+
+const wideEdges: GEdge[] = [
+  { a: 'me', b: 'vu', label: 'BSc' },
+  { a: 'vu', b: 'kg', label: 'thesis' },
+  { a: 'me', b: 'snu', label: 'exchange' },
+  { a: 'snu', b: 'gest', label: 'robot vision' },
+  { a: 'snu', b: 'priv', label: 'field study' },
+  { a: 'me', b: 'bol', label: 'high school' },
+  { a: 'me', b: 'mi', label: 'exchange year' },
+  { a: 'me', b: 'sp' },
+  { a: 'me', b: 'lang' },
+  { a: 'me', b: 'logic' },
+  { a: 'me', b: 'uva', label: 'MSc, now' },
+  { a: 'me', b: 'gen', label: 'R&D lead' },
+  { a: 'gen', b: 'unc', label: 'studies' },
+  { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
+];
+
+const tallNodes: GNode[] = [
+  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 190, ly: 282, anchor: 'middle' },
+  { id: 'vu', kind: 'place', x: 85, y: 160, label: 'VU Amsterdam', lx: 85, ly: 143, anchor: 'middle' },
+  { id: 'kg', kind: 'subject', x: 40, y: 70, label: 'knowledge graphs', lx: 52, ly: 74 },
+  { id: 'snu', kind: 'place', x: 225, y: 85, label: 'Seoul National University', lx: 225, ly: 68, anchor: 'middle' },
+  { id: 'gest', kind: 'subject', x: 140, y: 22, label: 'gestures', lx: 128, ly: 26, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 330, y: 45, label: 'privacy', lx: 330, ly: 28, anchor: 'middle' },
+  { id: 'uva', kind: 'place', x: 330, y: 175, label: 'University of Amsterdam', lx: 338, ly: 159, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 325, y: 300, label: 'Genosen', lx: 325, ly: 322, anchor: 'middle' },
+  { id: 'unc', kind: 'subject', x: 345, y: 370, label: 'uncertainty', lx: 350, ly: 392, anchor: 'end' },
+  { id: 'bol', kind: 'place', x: 40, y: 230, label: 'Boleslawiec', lx: 10, ly: 215 },
+  { id: 'mi', kind: 'place', x: 55, y: 330, label: 'Fruitport, Michigan', lx: 12, ly: 352 },
+  { id: 'sp', kind: 'subject', x: 80, y: 420, label: 'speech', lx: 80, ly: 442, anchor: 'middle' },
+  { id: 'lang', kind: 'subject', x: 165, y: 460, label: 'language', lx: 165, ly: 482, anchor: 'middle' },
+  { id: 'logic', kind: 'subject', x: 235, y: 410, label: 'logic', lx: 235, ly: 432, anchor: 'middle' },
+  { id: 'q', kind: 'open', x: 320, y: 455, label: '?', lx: 320, ly: 460, anchor: 'middle' },
+];
+
+const tallEdges: GEdge[] = [
+  { a: 'me', b: 'vu', label: 'BSc' },
+  { a: 'vu', b: 'kg', label: 'thesis' },
+  { a: 'me', b: 'snu', label: 'exchange' },
+  { a: 'snu', b: 'gest' },
+  { a: 'snu', b: 'priv' },
+  { a: 'me', b: 'bol' },
+  { a: 'me', b: 'mi' },
+  { a: 'me', b: 'sp' },
+  { a: 'me', b: 'lang' },
+  { a: 'me', b: 'logic' },
+  { a: 'me', b: 'uva', label: 'MSc' },
+  { a: 'me', b: 'gen', label: 'R&D lead' },
+  { a: 'gen', b: 'unc' },
+  { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
+];
+
+function drawNode(pad: Pad, n: GNode): void {
+  const r = nodeRadius[n.kind];
+  const j = () => spread(pad.rng, 1);
+  switch (n.kind) {
+    case 'me':
+      pad.circle(n.x, n.y, 9);
+      pad.circle(n.x + j() * 0.5, n.y + j() * 0.5, r);
+      break;
+    case 'place':
+      pad.circle(n.x, n.y, r);
+      break;
+    case 'subject':
+      pad.rect(n.x - r + j() * 0.3, n.y - r + j() * 0.3, r * 2, r * 2);
+      break;
+    case 'open': {
+      // a dashed ring, drawn as short arcs
+      const n0 = 10;
+      for (let i = 0; i < n0; i++) {
+        const a0 = (i / n0) * Math.PI * 2;
+        const a1 = a0 + (Math.PI * 2) / n0 * 0.55;
+        const pts: Pt[] = [];
+        for (let k = 0; k <= 3; k++) {
+          const a = a0 + ((a1 - a0) * k) / 3;
+          pts.push({ x: n.x + Math.cos(a) * r, y: n.y + Math.sin(a) * r });
+        }
+        pad.path(pts, 2);
+      }
+      break;
+    }
+  }
+  if (n.label) {
+    pad.text(n.lx ?? n.x, n.ly ?? n.y, n.label, {
+      anchor: n.anchor ?? 'start',
+      pen: n.kind === 'open' ? 2 : 1,
+    });
+  }
+}
+
+function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge): void {
+  const a = nodes.get(e.a)!;
+  const b = nodes.get(e.b)!;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+  const pad1 = nodeRadius[a.kind] + 3;
+  const pad2 = nodeRadius[b.kind] + 3;
+  const x1 = a.x + ux * pad1;
+  const y1 = a.y + uy * pad1;
+  const x2 = b.x - ux * pad2;
+  const y2 = b.y - uy * pad2;
+  const pen = e.pen ?? 1;
+  if (e.dashed) pad.dashed(x1, y1, x2, y2, pen, 7, 5);
+  else pad.line(x1, y1, x2, y2, pen);
+  if (e.label) {
+    let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (deg > 90 || deg < -90) deg += 180;
+    // normal pointing up on screen, so the label sits above the line
+    let nx = -uy;
+    let ny = ux;
+    if (ny > 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const mx = (x1 + x2) / 2 + nx * 5;
+    const my = (y1 + y2) / 2 + ny * 5;
+    pad.text(mx, my, e.label, { kind: 'tag', anchor: 'middle', rotate: deg, pen });
+  }
+}
+
+const hero: SketchFn = (rng, variant) => {
+  const tall = variant === 'tall';
+  const pad = new Pad(rng, tall ? 380 : 760, tall ? 520 : 600, 0.6);
+  const nodes = tall ? tallNodes : wideNodes;
+  const edges = tall ? tallEdges : wideEdges;
+  const map = new Map(nodes.map((n) => [n.id, n]));
+  const drawn = new Set<string>();
+
+  drawNode(pad, map.get('me')!);
+  drawn.add('me');
+  for (const e of edges) {
+    if (!drawn.has(e.a)) {
+      drawNode(pad, map.get(e.a)!);
+      drawn.add(e.a);
+    }
+    drawEdge(pad, map, e);
+    if (!drawn.has(e.b)) {
+      drawNode(pad, map.get(e.b)!);
+      drawn.add(e.b);
+    }
+  }
+  pad.crops(10, 9);
+  return pad.sketch();
+};
+
+// ---------------------------------------------------------------------------
+// Works
+
+const thesis: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260);
+  const h = { x: 80, y: 130 };
+  const context: Pt[] = [
+    { x: 30 + spread(rng, 6), y: 60 + spread(rng, 8) },
+    { x: 40 + spread(rng, 6), y: 205 + spread(rng, 8) },
+    { x: 125 + spread(rng, 6), y: 45 + spread(rng, 8) },
+  ];
+  pad.circle(h.x, h.y, 7);
+  pad.circle(h.x, h.y, 10.5);
+  pad.text(h.x - 16, h.y + 4, 'h', { anchor: 'end' });
+  for (const c of context) {
+    const dx = c.x - h.x;
+    const dy = c.y - h.y;
+    const l = Math.hypot(dx, dy);
+    pad.line(h.x + (dx / l) * 13, h.y + (dy / l) * 13, c.x - (dx / l) * 8, c.y - (dy / l) * 8);
+    pad.circle(c.x, c.y, 5);
+  }
+  const col = 290;
+  const ys = [40, 76, 112, 148, 184, 220].map((y) => y + spread(rng, 3));
+  pad.text(col, 20, 't ?', { anchor: 'middle' });
+  const chosen = int(rng, 1, 4);
+  ys.forEach((y, i) => {
+    const dx = col - h.x;
+    const dy = y - h.y;
+    const l = Math.hypot(dx, dy);
+    pad.dashed(h.x + (dx / l) * 13, h.y + (dy / l) * 13, col - (dx / l) * 9, y - (dy / l) * 9, 1, 5, 6, 0.9);
+    pad.circle(col, y, 5.5);
+    void i;
+  });
+  const ty = ys[chosen];
+  const dx = col - h.x;
+  const dy = ty - h.y;
+  const l = Math.hypot(dx, dy);
+  pad.arrow(h.x + (dx / l) * 13, h.y + (dy / l) * 13, col - (dx / l) * 14, ty - (dy / l) * 14, 2);
+  pad.text((h.x + col) / 2, (h.y + ty) / 2 - 7, 'r', { kind: 'tag', anchor: 'middle', pen: 2, rotate: (Math.atan2(dy, dx) * 180) / Math.PI });
+  pad.circle(col, ty, 11, 2);
+  pad.crops();
+  return pad.sketch();
+};
+
+const gesture: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.45);
+  const base: Pt[] = [
+    { x: 85, y: 235 },
+    { x: 60, y: 215 }, { x: 42, y: 190 }, { x: 28, y: 168 }, { x: 16, y: 150 },
+    { x: 65, y: 160 }, { x: 58, y: 120 }, { x: 54, y: 92 }, { x: 51, y: 68 },
+    { x: 85, y: 152 }, { x: 84, y: 105 }, { x: 84, y: 72 }, { x: 84, y: 45 },
+    { x: 105, y: 158 }, { x: 110, y: 115 }, { x: 113, y: 85 }, { x: 115, y: 60 },
+    { x: 122, y: 172 }, { x: 134, y: 140 }, { x: 142, y: 118 }, { x: 148, y: 100 },
+  ];
+  const pts = base.map((p) => ({ x: p.x + spread(rng, 2.2), y: p.y + spread(rng, 2.2) }));
+  const bones: [number, number][] = [
+    [0, 1], [1, 2], [2, 3], [3, 4],
+    [0, 5], [5, 6], [6, 7], [7, 8],
+    [5, 9], [9, 10], [10, 11], [11, 12],
+    [9, 13], [13, 14], [14, 15], [15, 16],
+    [13, 17], [17, 18], [18, 19], [19, 20],
+    [0, 17],
+  ];
+  for (const [a, b] of bones) pad.line(pts[a].x, pts[a].y, pts[b].x, pts[b].y);
+  for (const p of pts) pad.circle(p.x, p.y, 2.2);
+
+  // a fingertip moving over time, the raw track and its weighted moving average
+  const n = 60;
+  const x0 = 195;
+  const x1 = 335;
+  const mid = 135;
+  const raw: number[] = [];
+  const phase = range(rng, 0, Math.PI * 2);
+  const freq = range(rng, 1.4, 2.4);
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const smooth = Math.sin(t * Math.PI * freq + phase) * 28 + Math.sin(t * 9 + phase) * 6;
+    raw.push(smooth + spread(rng, 9));
+  }
+  const win = 7;
+  const wma: number[] = raw.map((_, i) => {
+    let num = 0;
+    let den = 0;
+    for (let k = 0; k < win; k++) {
+      const j = i - k;
+      if (j < 0) break;
+      const w = win - k;
+      num += raw[j] * w;
+      den += w;
+    }
+    return num / den;
+  });
+  const toPt = (v: number, i: number): Pt => ({ x: x0 + ((x1 - x0) * i) / (n - 1), y: mid + v });
+  pad.tremor = 0.15;
+  pad.dashed(pts[8].x + 4, pts[8].y - 3, x0 - 4, toPt(raw[0], 0).y, 1, 4, 5, 0.8);
+  pad.path(raw.map(toPt), 1, 1.1);
+  pad.text(x1 + 4, toPt(raw[n - 1], n - 1).y + 3, 'raw', { kind: 'tag' });
+  pad.path(wma.map(toPt), 2, 1.8);
+  pad.text(x1 + 4, toPt(wma[n - 1], n - 1).y + 3, 'wma', { kind: 'tag', pen: 2 });
+  pad.text((x0 + x1) / 2, 232, 'index fingertip, x over time', { kind: 'tag', anchor: 'middle' });
+  pad.crops();
+  return pad.sketch();
+};
+
+const voice: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.2);
+  const bars = 76;
+  const x0 = 40;
+  const x1 = 332;
+  const step = (x1 - x0) / (bars - 1);
+
+  const human = new Array<number>(bars).fill(0);
+  let pos = int(rng, 0, 3);
+  while (pos < bars) {
+    const len = int(rng, 4, 9);
+    const amp = range(rng, 0.45, 1);
+    for (let k = 0; k < len && pos + k < bars; k++) {
+      human[pos + k] = amp * Math.sin((Math.PI * (k + 0.5)) / len);
+    }
+    pos += len + int(rng, 1, 5);
+  }
+  const synth = new Array<number>(bars).fill(0);
+  pos = 2;
+  while (pos < bars) {
+    const len = 6;
+    for (let k = 0; k < len && pos + k < bars; k++) {
+      synth[pos + k] = 0.85 * Math.sin((Math.PI * (k + 0.5)) / len);
+    }
+    pos += len + 2;
+  }
+
+  const row = (env: number[], cy: number, pen: Pen, noise: number) => {
+    for (let i = 0; i < bars; i++) {
+      const h = env[i] * 50 * (1 - noise + noise * 2 * rng()) + 1.5 + rng() * noise * 10;
+      const x = x0 + i * step;
+      pad.line(x, cy - h / 2, x, cy + h / 2, pen, pen === 1 ? 1.4 : 1.6);
+    }
+  };
+  pad.text(x0, 42, 'human', { kind: 'tag' });
+  row(human, 88, 1, 0.35);
+  pad.text(x0, 150, 'synthetic', { kind: 'tag', pen: 2 });
+  row(synth, 196, 2, 0.05);
+  pad.crops();
+  return pad.sketch();
+};
+
+const sentence: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.3);
+  const tags = ['PER', 'ORG', 'LOC', 'DATE'];
+  const left = 36;
+  const right = 318;
+  for (let line = 0; line < 5; line++) {
+    const y = 52 + line * 40 + spread(rng, 1.5);
+    let x = left;
+    const words: { x: number; w: number }[] = [];
+    while (x < right - 14) {
+      const w = Math.min(right - x, int(rng, 14, 40));
+      const pts: Pt[] = [];
+      const freq = range(rng, 0.9, 1.4);
+      for (let k = 0; k <= w; k += 3) {
+        pts.push({ x: x + k, y: y + Math.sin(k * freq + line) * 2.6 + spread(rng, 0.6) });
+      }
+      pad.path(pts, 1, 1.1);
+      words.push({ x, w });
+      x += w + int(rng, 7, 11);
+    }
+    const n = words.length > 3 && rng() < 0.4 ? 2 : 1;
+    const marked = new Set<number>();
+    for (let k = 0; k < n; k++) marked.add(int(rng, 0, words.length - 1));
+    for (const i of marked) {
+      const wd = words[i];
+      pad.rect(wd.x - 3, y - 8, wd.w + 6, 16, 2, 1.4);
+      pad.text(wd.x + wd.w + 4, y - 10, pick(rng, tags), { kind: 'tag', pen: 2 });
+    }
+    const plus = rng() < 0.55;
+    const mx = 338;
+    pad.line(mx - 5, y, mx + 5, y, 2);
+    if (plus) pad.line(mx, y - 5, mx, y + 5, 2);
+  }
+  pad.crops();
+  return pad.sketch();
+};
+
+const logic: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.5);
+  const r = 22;
+  const worlds: { x: number; y: number; t: string }[] = [
+    { x: 95, y: 78, t: 'p, q' },
+    { x: 265, y: 78, t: 'p' },
+    { x: 95, y: 190, t: '¬p' },
+    { x: 265, y: 190, t: 'q' },
+  ];
+  const w = worlds.map((o) => ({ ...o, x: o.x + spread(rng, 4), y: o.y + spread(rng, 4) }));
+  for (const o of w) {
+    pad.circle(o.x, o.y, r);
+    pad.text(o.x, o.y + 4.5, o.t, { anchor: 'middle' });
+  }
+  const link = (a: number, b: number, pen: Pen = 1) => {
+    const dx = w[b].x - w[a].x;
+    const dy = w[b].y - w[a].y;
+    const l = Math.hypot(dx, dy);
+    pad.arrow(w[a].x + (dx / l) * (r + 3), w[a].y + (dy / l) * (r + 3), w[b].x - (dx / l) * (r + 4), w[b].y - (dy / l) * (r + 4), pen);
+  };
+  link(0, 1);
+  link(1, 3);
+  link(0, 2);
+  link(2, 3);
+  // a loop back onto one world
+  const lp = w[1];
+  pad.circle(lp.x + r * 0.78, lp.y - r * 0.78, 8.5);
+  pad.text(lp.x + r * 0.78 + 12, lp.y - r * 0.78 - 8, 'R', { kind: 'tag' });
+
+  // the agent learns p, so the world without p is gone
+  const g = w[2];
+  const k = r * 0.8;
+  pad.line(g.x - k, g.y - k, g.x + k, g.y + k, 2);
+  pad.line(g.x + k, g.y - k, g.x - k, g.y + k, 2);
+  const sx = (w[0].x + w[2].x) / 2;
+  const sy = (w[0].y + w[2].y) / 2;
+  pad.line(sx - 8, sy - 5, sx + 8, sy + 5, 2);
+  pad.text(g.x + r + 8, g.y + 4, 'learn p', { kind: 'tag', pen: 2 });
+  pad.crops();
+  return pad.sketch();
+};
+
+const tower: SketchFn = (rng) => {
+  const pad = new Pad(rng, 360, 260, 0.5);
+  const ground = 228;
+  const top = 28;
+  const cx = 180 + spread(rng, 10);
+  const baseHalf = 24;
+  const topHalf = 7;
+  const left = (y: number) => cx - baseHalf + (baseHalf - topHalf) * ((ground - y) / (ground - top));
+  const right = (y: number) => cx + baseHalf - (baseHalf - topHalf) * ((ground - y) / (ground - top));
+
+  pad.line(left(ground), ground, left(top), top);
+  pad.line(right(ground), ground, right(top), top);
+  pad.line(left(top), top, right(top), top);
+  for (let y = ground - 12; y > top + 6; y -= 12) {
+    pad.line(left(y) + 1, y + spread(rng, 0.8), right(y) - 1, y + spread(rng, 0.8), 1, 0.9);
+  }
+  pad.line(cx - 1, top, cx + spread(rng, 1), top - 14);
+  pad.line(18, ground + spread(rng, 1), 342, ground + spread(rng, 1));
+
+  const people: number[] = [52, 92, 128, 246, 288, 322].map((x) => x + spread(rng, 6));
+  const heads: Pt[] = [];
+  for (const px of people) {
+    const hy = ground - 26 + spread(rng, 2);
+    pad.circle(px, hy, 4);
+    pad.line(px, hy + 4, px + spread(rng, 1), ground - 7);
+    pad.line(px, ground - 7, px - 3.5 + spread(rng, 1), ground);
+    pad.line(px, ground - 7, px + 3.5 + spread(rng, 1), ground);
+    const ay = hy + 9;
+    pad.line(px, ay, px - 4 + spread(rng, 1), ay + 6);
+    pad.line(px, ay, px + 4 + spread(rng, 1), ay + 6);
+    heads.push({ x: px, y: hy });
+  }
+
+  // the camera, and what it sees
+  const camY = top + 48 + spread(rng, 10);
+  const camX = right(camY) + 1;
+  pad.rect(camX, camY - 3, 7, 5, 2);
+  pad.line(camX + 7, camY - 3, camX + 11, camY - 5, 2);
+  pad.line(camX + 7, camY + 2, camX + 11, camY + 4, 2);
+  pad.text(camX + 14, camY + 2, 'cam', { kind: 'tag', pen: 2 });
+  const camX2 = left(camY) - 1;
+  pad.rect(camX2 - 7, camY - 3, 7, 5, 2);
+  for (const h of heads) {
+    const from = h.x < cx ? { x: camX2 - 7, y: camY + 1 } : { x: camX + 7, y: camY + 1 };
+    pad.dashed(from.x, from.y, h.x, h.y - 8, 2, 3, 4, 0.8);
+  }
+  for (const h of heads) pad.brackets(h.x - 7, h.y - 7, 14, 14, 2, 3.5, 1.5);
+  pad.crops();
+  return pad.sketch();
+};
+
+export const sketches: Record<string, SketchFn> = {
+  hero,
+  thesis,
+  gesture,
+  voice,
+  sentence,
+  logic,
+  tower,
+};
