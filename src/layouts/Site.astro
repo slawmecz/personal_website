@@ -241,9 +241,20 @@ const person = {
 
       <section class="brief" id="brief">
         <h2>{ui.inBrief}</h2>
-        <ul class="brief-list">
-          {c.brief.map((line) => <li>{line}</li>)}
-        </ul>
+        <div class="brief-groups">
+          {
+            c.brief.map((group) => (
+              <div class="brief-group">
+                <p class="mono">{group.label}</p>
+                <ul class="brief-list">
+                  {group.items.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
         <div class="contact" id="contact">
           <p class="mono">{ui.contact}</p>
           <a href={site.github} rel="noopener">github.com/slawmecz</a>

@@ -727,6 +727,15 @@ html.js .plot:not([data-state]) .pen-head {
   grid-column: 1;
 }
 
+.brief-group + .brief-group {
+  margin-top: 1.8rem;
+}
+
+.brief-group .mono {
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
 .brief-list {
   list-style: none;
   margin: 0;

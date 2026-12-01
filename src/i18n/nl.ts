@@ -18,11 +18,26 @@ export const nl: Content = {
     'Founding R&D Lead, Genosen',
   ],
   brief: [
-    'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027',
-    'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, Honours Programme',
-    'Uitwisselingssemester, Seoul National University',
-    'Onderwijsassistent voor Machine Learning, Data Structures and Algorithms, Multi-Agent Systems en AI History',
-    'FLEX-beursstudent van het Amerikaanse ministerie van Buitenlandse Zaken (2,5% toegelaten). Prijs van de Poolse premier, 2019 en 2021',
+    {
+      label: 'Studie',
+      items: [
+        'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027',
+        'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, Honours Programme',
+        'Uitwisselingssemester, Seoul National University',
+        'FLEX-beursstudent van het Amerikaanse ministerie van Buitenlandse Zaken (2,5% toegelaten). Prijs van de Poolse premier, 2019 en 2021',
+      ],
+    },
+    {
+      label: 'Werk',
+      items: [
+        'Founding R&D Lead, Genosen, sinds 2026',
+        'Onderzoeks- en onderwijsassistent, honoursprogramma, VU Amsterdam en UvA, sinds 2024. Machine Learning, Data Structures and Algorithms, Multi-Agent Systems, AI History',
+        'InStep-stagiair, Infosys EdgeVerve, 2026',
+        'Stagiair, Ancora Health, 2024: een applicatie die een maaltijd uit tekst en foto leest en het dagelijkse dieet bijhoudt',
+        'Chief IT Architect, Gensy, fintech-startup, 2022 tot 2024: fintech-projecten, requirementsdocumentatie, een ontwikkelteam',
+        'Freelance webontwikkeling, sinds 2022',
+      ],
+    },
   ],
   heroCaption:
     'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',
@@ -54,11 +69,6 @@ export const nl: Content = {
       tag: 'Karateclub, Polen, in voorbereiding',
       note: 'Een clubsite die de club zelf bijhoudt via een contentsysteem. Aanmeldingen gaan rechtstreeks naar de club en er wordt niets opgeslagen. Bij elke build gecontroleerd op toegankelijkheid.',
       linkLabels: { preview: 'voorbeeld' },
-    },
-    gensy: {
-      name: 'Gensy',
-      tag: 'Fintech-startup, 2022 tot 2024',
-      note: 'Chief IT Architect: fintech-projecten, requirementsdocumentatie en een ontwikkelteam.',
     },
   },
   ui: {

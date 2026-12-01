@@ -17,7 +17,7 @@ export interface Content {
   role: string;
   statement: string[];
   now: string[];
-  brief: string[];
+  brief: { label: string; items: string[] }[];
   heroCaption: string;
   portraitAlt: string;
   commercialNote: string;

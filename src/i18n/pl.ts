@@ -18,11 +18,26 @@ export const pl: Content = {
     'Founding R&D Lead, Genosen',
   ],
   brief: [
-    'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski, 2025 do 2027',
-    'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, program Honours',
-    'Semestr wymiany, Uniwersytet Narodowy w Seulu',
-    'Asystent dydaktyczny: uczenie maszynowe, struktury danych i algorytmy, systemy wieloagentowe, historia AI',
-    'Stypendysta programu FLEX Departamentu Stanu USA (2,5% przyjętych). Nagroda Prezesa Rady Ministrów, 2019 i 2021',
+    {
+      label: 'Studia',
+      items: [
+        'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski, 2025 do 2027',
+        'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, program Honours',
+        'Semestr wymiany, Uniwersytet Narodowy w Seulu',
+        'Stypendysta programu FLEX Departamentu Stanu USA (2,5% przyjętych). Nagroda Prezesa Rady Ministrów, 2019 i 2021',
+      ],
+    },
+    {
+      label: 'Praca',
+      items: [
+        'Founding R&D Lead, Genosen, od 2026',
+        'Asystent badawczy i dydaktyczny, program Honours, VU Amsterdam i UvA, od 2024. Uczenie maszynowe, struktury danych i algorytmy, systemy wieloagentowe, historia AI',
+        'Stażysta InStep, Infosys EdgeVerve, 2026',
+        'Stażysta, Ancora Health, 2024: aplikacja, która odczytuje posiłek z tekstu i zdjęcia i prowadzi dziennik diety',
+        'Główny architekt IT, Gensy, startup fintech, 2022 do 2024: projekty fintech, dokumentacja wymagań, zespół programistów',
+        'Tworzenie stron internetowych na zlecenie, od 2022',
+      ],
+    },
   ],
   heroCaption:
     'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',
@@ -57,11 +72,6 @@ export const pl: Content = {
       tag: 'Klub karate, Polska, w przygotowaniu',
       note: 'Strona klubu, którą klub sam redaguje przez system treści. Zgłoszenia trafiają prosto do klubu i nic nie jest przechowywane. Dostępność sprawdzana przy każdej budowie.',
       linkLabels: { preview: 'podgląd' },
-    },
-    gensy: {
-      name: 'Gensy',
-      tag: 'Startup fintech, 2022 do 2024',
-      note: 'Główny architekt IT: projekty fintech, dokumentacja wymagań i zespół programistów.',
     },
   },
   ui: {

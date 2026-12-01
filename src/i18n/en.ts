@@ -18,11 +18,26 @@ export const en: Content = {
     'Founding R&D Lead, Genosen',
   ],
   brief: [
-    'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027',
-    'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, Honours Programme',
-    'Exchange semester, Seoul National University',
-    'Teaching assistant for Machine Learning, Data Structures and Algorithms, Multi-Agent Systems and AI History',
-    'FLEX scholar of the US Department of State (2.5% acceptance). Polish Prime Minister Award, 2019 and 2021',
+    {
+      label: 'Study',
+      items: [
+        'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027',
+        'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, Honours Programme',
+        'Exchange semester, Seoul National University',
+        'FLEX scholar of the US Department of State (2.5% acceptance). Polish Prime Minister Award, 2019 and 2021',
+      ],
+    },
+    {
+      label: 'Work',
+      items: [
+        'Founding R&D Lead, Genosen, since 2026',
+        'Research and teaching assistant, honours programme, VU Amsterdam and UvA, since 2024. Machine Learning, Data Structures and Algorithms, Multi-Agent Systems, AI History',
+        'InStep intern, Infosys EdgeVerve, 2026',
+        'Intern, Ancora Health, 2024: an application that reads a meal from text and photo and keeps track of the daily diet',
+        'Chief IT Architect, Gensy, fintech startup, 2022 to 2024: fintech projects, requirements documentation, a development team',
+        'Freelance web development, since 2022',
+      ],
+    },
   ],
   heroCaption:
     'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
@@ -54,11 +69,6 @@ export const en: Content = {
       tag: 'Karate club, Poland, in preparation',
       note: 'A club site the club edits itself through a content system. Sign-ups go straight to the club and nothing is stored. Checked for accessibility on every build.',
       linkLabels: { preview: 'preview' },
-    },
-    gensy: {
-      name: 'Gensy',
-      tag: 'Fintech startup, 2022 to 2024',
-      note: 'Chief IT Architect: fintech projects, requirements documentation and a development team.',
     },
   },
   ui: {

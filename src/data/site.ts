@@ -35,6 +35,5 @@ export const site = {
       key: 'arawashi',
       links: [{ label: 'preview', href: 'https://test.arawashi.eu' }],
     },
-    { key: 'gensy', links: [] },
   ],
 };
