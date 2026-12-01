@@ -127,6 +127,7 @@ a:hover {
 
 .top nav a {
   text-decoration: none;
+  white-space: nowrap;
   padding-block: 0.9rem;
   background-size: 0% 1px;
   background-position: left calc(100% - 0.75rem);
@@ -345,7 +346,7 @@ section {
 
 .plot text {
   fill: var(--ink);
-  transition: opacity 0.4s ease;
+  transition: opacity 0.6s ease;
   user-select: none;
 }
 
@@ -370,7 +371,7 @@ section {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1.1;
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+  transition: transform 1s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
 .plot .pen-head.p2 {
@@ -898,6 +899,11 @@ html.js .plot:not([data-state]) .pen-head {
     max-height: none;
   }
 
+  .hero-figure .wide {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
   .work {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -913,6 +919,23 @@ html.js .plot:not([data-state]) .pen-head {
       'meta'
       'figure'
       'text';
+  }
+
+  @media (min-width: 760px) {
+    .work,
+    .work:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'meta meta'
+        'figure text';
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      max-width: none;
+    }
+
+    .work-figure {
+      position: sticky;
+      top: calc(var(--top-h) + 1.5rem);
+    }
   }
 
   .work:nth-child(odd) .work-text {
@@ -962,14 +985,21 @@ html.js .plot:not([data-state]) .pen-head {
   }
 }
 
+@media (max-width: 900px) {
+  .top-name {
+    display: none;
+  }
+
+  .top nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 700px) {
   .top-inner {
     flex-wrap: wrap;
     gap: 0;
-  }
-
-  .top-name {
-    display: none;
   }
 
   .top nav {
