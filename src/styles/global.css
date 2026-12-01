@@ -919,6 +919,95 @@ html.js .plot:not([data-state]) .pen-head {
   }
 }
 
+/* a small dog crosses the bottom of the screen now and then */
+
+.critter {
+  position: fixed;
+  left: 0;
+  bottom: 2px;
+  width: 46px;
+  height: 23px;
+  color: var(--ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  z-index: 30;
+  transform: translateX(-70px);
+  animation: cross 47s linear infinite;
+}
+
+.critter .body {
+  animation: bob 0.32s ease-in-out infinite;
+}
+
+.critter .legs {
+  animation: gait 0.32s steps(1, end) infinite;
+}
+
+.critter .legs.b {
+  animation-delay: 0.16s;
+}
+
+@keyframes cross {
+  0% {
+    transform: translateX(-70px);
+  }
+  18% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes gait {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+/* red ink drawn by the visitor, gone after a few seconds */
+
+.ink {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.ink path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 1.6s ease;
+}
+
+.ink path.fade {
+  opacity: 0;
+}
+
 /* smaller screens */
 
 @media (max-width: 1099px) {
@@ -1128,5 +1217,9 @@ html.js .plot:not([data-state]) .pen-head {
 
   .ruler .carriage {
     animation: none;
+  }
+
+  .critter {
+    display: none;
   }
 }

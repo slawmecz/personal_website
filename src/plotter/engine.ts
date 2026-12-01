@@ -368,6 +368,56 @@ function setupPortrait(): void {
   el.addEventListener('pointercancel', release);
 }
 
+// Anyone with a mouse can scribble on the paper with the red pen. The ink fades after a few seconds.
+function setupInk(): void {
+  if (!finePointer) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'ink');
+  svg.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(svg);
+
+  let path: SVGPathElement | null = null;
+  let d = '';
+  let last = { x: 0, y: 0 };
+
+  const fade = (el: SVGPathElement) => {
+    window.setTimeout(() => el.classList.add('fade'), 2600);
+    window.setTimeout(() => el.remove(), 4600);
+  };
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || reduceMotion) return;
+    const t = e.target as Element | null;
+    if (t?.closest('a, button, summary, input, textarea, select, label, nav, .portrait, .plot')) return;
+    e.preventDefault();
+    path = document.createElementNS(ns, 'path');
+    last = { x: e.clientX, y: e.clientY };
+    d = `M${last.x} ${last.y}`;
+    path.setAttribute('d', `${d} l0.1 0`);
+    svg.appendChild(path);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!path || e.pointerType !== 'mouse') return;
+    const dx = e.clientX - last.x;
+    const dy = e.clientY - last.y;
+    if (dx * dx + dy * dy < 4) return;
+    last = { x: e.clientX, y: e.clientY };
+    d += ` L${last.x} ${last.y}`;
+    path.setAttribute('d', d);
+  });
+
+  const stop = () => {
+    if (!path) return;
+    fade(path);
+    path = null;
+  };
+  window.addEventListener('pointerup', stop);
+  window.addEventListener('pointercancel', stop);
+  window.addEventListener('blur', stop);
+}
+
 export function boot(): void {
   setSeed(session);
   setupPlots();
@@ -376,4 +426,5 @@ export function boot(): void {
   setupNav();
   setupLang();
   setupPortrait();
+  setupInk();
 }

@@ -43,7 +43,7 @@ export const en: Content = {
   contactNote: 'Open to collaboration, research conversations and good questions. Write to me.',
   aside: {
     label: 'Off the page',
-    text: 'Off the page I still play the trumpet. Music school, finished with distinction, is where I learned that a method is practised, not known. I played chess for years, which taught me to read a position before touching a piece, earned a brown belt in karate, which taught patience, and I travel whenever I can, because every system looks different from where its people stand. In between I read non-fiction, Taleb and Harari most often.',
+    text: 'I grew up with a trumpet in my hands. Music school, finished with distinction, taught me the first lesson: you do not know a method, you practise it. Then came chess, and years of learning to read a position before touching a piece. Karate added patience, one belt at a time, up to brown. Travel added the rest: every system looks different from where its people stand. I still play, I still travel, and in between I read non-fiction, Taleb and Harari most often.',
   },
   heroCaption:
     'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
