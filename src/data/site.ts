@@ -9,6 +9,7 @@ export const site = {
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
   commercial: [
+    { key: 'infosys', links: [] },
     {
       key: 'league',
       links: [{ label: 'liga.smeczynski.pl', href: 'https://liga.smeczynski.pl' }],

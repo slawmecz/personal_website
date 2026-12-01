@@ -29,6 +29,11 @@ export const pl: Content = {
   portraitAlt: 'Portret: Slawomir Meczynski',
   commercialNote: 'Aplikacje i strony budowane dla klientów od 2022 roku, równolegle do badań.',
   commercial: {
+    infosys: {
+      name: 'Infosys EdgeVerve',
+      tag: 'Staż InStep, 2026',
+      note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
+    },
     league: {
       name: 'Weekend League',
       tag: 'Aplikacja internetowa, 2026',

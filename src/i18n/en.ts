@@ -29,6 +29,11 @@ export const en: Content = {
   portraitAlt: 'Portrait of Slawomir Meczynski',
   commercialNote: 'Applications and sites built for clients since 2022, alongside the research.',
   commercial: {
+    infosys: {
+      name: 'Infosys EdgeVerve',
+      tag: 'InStep internship, 2026',
+      note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company’s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
+    },
     league: {
       name: 'Weekend League',
       tag: 'Web application, 2026',

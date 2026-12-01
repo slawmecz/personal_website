@@ -29,6 +29,11 @@ export const nl: Content = {
   portraitAlt: 'Portret van Slawomir Meczynski',
   commercialNote: 'Applicaties en sites gebouwd voor opdrachtgevers sinds 2022, naast het onderzoek.',
   commercial: {
+    infosys: {
+      name: 'Infosys EdgeVerve',
+      tag: 'InStep-stage, 2026',
+      note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
+    },
     league: {
       name: 'Weekend League',
       tag: 'Webapplicatie, 2026',
