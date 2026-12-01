@@ -61,7 +61,7 @@ export const pl: Content = {
       note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego cztery strony: wizytówkę, wyszukiwarkę ofert, stronę z pakietami i stronę usługi dyskretnej.',
       sites: {
         search: 'Wyszukiwarka ofert biura',
-        card: 'Wizytówka na własnej domenie',
+        card: 'Wizytówka',
         landing: 'Strona z ofertą usług i pakietów',
         discreet: 'Usługa dyskretna, z formularzem zgłoszeniowym',
       },

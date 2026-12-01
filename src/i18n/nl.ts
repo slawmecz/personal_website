@@ -61,7 +61,7 @@ export const nl: Content = {
       note: 'Een relatiebemiddelingsbureau in Polen, al ruim twintig jaar actief. Ik bouwde zijn vier sites: een visitekaartje, de zoeker voor het aanbod, een landingspagina met de pakketten en de pagina van de discrete dienst.',
       sites: {
         search: 'Zoeker voor het aanbod van het bureau',
-        card: 'Visitekaartje op een eigen domein',
+        card: 'Visitekaartje',
         landing: 'Landingspagina met diensten en pakketten',
         discreet: 'Discrete dienst, met een inschrijfformulier',
       },

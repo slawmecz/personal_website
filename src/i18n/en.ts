@@ -61,7 +61,7 @@ export const en: Content = {
       note: 'A matchmaking agency in Poland, in business for over twenty years. I built its four sites: a business card page, the search of its offers, a landing page with the packages, and the page of the discreet service.',
       sites: {
         search: 'Search of the agency\u2019s offers',
-        card: 'Business card site on its own domain',
+        card: 'Business card site',
         landing: 'Landing page with services and packages',
         discreet: 'Discreet service, with an enrolment form',
       },
