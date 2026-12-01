@@ -596,7 +596,7 @@ const filter: SketchFn = (rng, _variant, w) => {
   const fx = 172;
   pad.dashed(fx, 26, fx, 232, 1, 5, 4, 1);
   pad.text(fx, 246, w('filter'), { kind: 'tag', anchor: 'middle' });
-  pad.text(rightX, 24, w('training data'), { kind: 'tag' });
+  pad.text(rightX + 30, 24, w('training data'), { kind: 'tag', anchor: 'end' });
 
   const removed = new Set<number>();
   while (removed.size < 3) removed.add(int(rng, 0, n - 1));
