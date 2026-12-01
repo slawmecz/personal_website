@@ -161,11 +161,6 @@ function setupPlots(): void {
       replot(p, Math.floor(Math.random() * 1e6));
     };
     p.el.addEventListener('click', again);
-    if (finePointer) {
-      p.el.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse' && p.state === 'done') again();
-      });
-    }
   }
 }
 

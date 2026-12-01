@@ -28,7 +28,7 @@ export const en: Content = {
       ],
     },
     {
-      label: 'Work',
+      label: 'Experience',
       items: [
         'Founding R&D Lead, Genosen, since 2026',
         'Research and teaching assistant, honours programme, VU Amsterdam and UvA, since 2024. Machine Learning, Data Structures and Algorithms, Multi-Agent Systems, AI History',

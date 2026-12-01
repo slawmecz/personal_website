@@ -28,7 +28,7 @@ export const pl: Content = {
       ],
     },
     {
-      label: 'Praca',
+      label: 'Doświadczenie',
       items: [
         'Founding R&D Lead, Genosen, od 2026',
         'Asystent badawczy i dydaktyczny, program Honours, VU Amsterdam i UvA, od 2024. Uczenie maszynowe, struktury danych i algorytmy, systemy wieloagentowe, historia AI',

@@ -28,7 +28,7 @@ export const nl: Content = {
       ],
     },
     {
-      label: 'Werk',
+      label: 'Ervaring',
       items: [
         'Founding R&D Lead, Genosen, sinds 2026',
         'Onderzoeks- en onderwijsassistent, honoursprogramma, VU Amsterdam en UvA, sinds 2024. Machine Learning, Data Structures and Algorithms, Multi-Agent Systems, AI History',
