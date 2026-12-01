@@ -60,7 +60,7 @@ export const pl: Content = {
   ui: {
     works: 'Prace',
     worksNote:
-      'Od najnowszych. Rysunki to szkice, nie dane.',
+      'Przykłady ostatnich prac.',
     earlier: 'Wcześniejsze',
     inBrief: 'W skrócie',
     contact: 'Kontakt',

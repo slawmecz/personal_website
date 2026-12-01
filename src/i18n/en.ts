@@ -60,7 +60,7 @@ export const en: Content = {
   ui: {
     works: 'Works',
     worksNote:
-      'Newest first. The drawings are sketches, not data.',
+      'Examples of recent work.',
     earlier: 'Earlier',
     inBrief: 'In brief',
     contact: 'Contact',

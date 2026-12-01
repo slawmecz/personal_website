@@ -60,7 +60,7 @@ export const nl: Content = {
   ui: {
     works: 'Werk',
     worksNote:
-      'Nieuwste eerst. De tekeningen zijn schetsen, geen data.',
+      'Voorbeelden van recent werk.',
     earlier: 'Eerder',
     inBrief: 'In het kort',
     contact: 'Contact',
