@@ -113,6 +113,46 @@ function plot(p: Plot): void {
   p.cancel = () => cancelAnimationFrame(raf);
 }
 
+// The pen runs over a finished drawing once more, without redrawing it.
+function trace(p: Plot): void {
+  if (p.state !== 'done' || p.cancel || reduceMotion) return;
+  const paths = Array.from(p.svg.querySelectorAll<SVGPathElement>('g.strokes path'));
+  const head = p.svg.querySelector<SVGGElement>('g.pen-head');
+  if (!head || !paths.length) return;
+  const lens = paths.map((x) => x.getTotalLength());
+  const starts: number[] = [];
+  let total = 0;
+  for (const l of lens) {
+    starts.push(total);
+    total += l;
+  }
+  const duration = Math.min(1600, Math.max(700, total / 2.2));
+  const t0 = performance.now();
+  let cursor = 0;
+  let raf = 0;
+  head.setAttribute('class', 'pen-head tracing');
+  const step = (now: number) => {
+    const t = Math.min(1, (now - t0) / duration);
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const at = total * eased;
+    while (cursor < paths.length - 1 && starts[cursor] + lens[cursor] < at) cursor++;
+    const x = paths[cursor];
+    const pt = x.getPointAtLength(Math.max(0, Math.min(lens[cursor], at - starts[cursor])));
+    head.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+    head.setAttribute('class', `pen-head tracing ${x.getAttribute('class') ?? ''}`);
+    if (t < 1) raf = requestAnimationFrame(step);
+    else {
+      p.cancel = undefined;
+      park(p, head);
+    }
+  };
+  raf = requestAnimationFrame(step);
+  p.cancel = () => {
+    cancelAnimationFrame(raf);
+    p.cancel = undefined;
+  };
+}
+
 function replot(p: Plot, seed: number): void {
   draw(p, seed);
   plot(p);
@@ -161,6 +201,11 @@ function setupPlots(): void {
       replot(p, Math.floor(Math.random() * 1e6));
     };
     p.el.addEventListener('click', again);
+    if (finePointer) {
+      p.el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') trace(p);
+      });
+    }
   }
 }
 
