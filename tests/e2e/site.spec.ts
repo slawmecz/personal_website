@@ -90,14 +90,18 @@ for (const p of pages) {
 
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');
-  const top = page.locator('.top-inner a[href="#contact"]');
-  if (await top.isVisible()) await top.click();
-  else {
-    // phones keep only Email in the top row; Contact is in the menu of sections
+  // Contact is only in the menu of sections; the top row has no link to it
+  await expect(page.locator('.top-inner a[href="#contact"]')).toHaveCount(0);
+  const top = page.locator('.top-inner a[href="#brief"]');
+  if (await top.isVisible()) {
+    await top.click();
+    await expect(page.locator('#brief')).toBeInViewport();
+  } else {
+    // phones keep only the menu button and Email in the top row
     await page.locator('.burger').click();
     await page.locator('#sections a[href="#contact"]').click();
+    await expect(page.locator('#contact')).toBeInViewport();
   }
-  await expect(page.locator('#contact')).toBeInViewport();
 });
 
 // wait until the page has stopped scrolling
