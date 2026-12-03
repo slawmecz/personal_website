@@ -142,8 +142,8 @@ const person = {
           <a href="#brief" class="hide-narrow">{ui.inBrief}</a>
           <a href="#contact">{ui.contact}</a>
           <span class="sep" aria-hidden="true"></span>
-          <a href={site.github} rel="noopener">GitHub</a>
-          <a href={site.linkedin} rel="noopener">LinkedIn</a>
+          <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
           <a href={`mailto:${site.email}`}>{ui.email}</a>
           <span class="sep hide-narrow" aria-hidden="true"></span>
           <span class="lang hide-narrow" aria-label={ui.language}>
@@ -159,7 +159,8 @@ const person = {
       </div>
     </header>
 
-    <main class="page">
+    <main>
+      <div class="page">
       <section class="hero" id="top">
         <div class="hero-text">
           <p class="hero-role mono">
@@ -203,8 +204,8 @@ const person = {
             </ul>
           </div>
           <p class="hero-links mono">
-            <a href={site.github} rel="noopener">GitHub</a>
-            <a href={site.linkedin} rel="noopener">LinkedIn</a>
+            <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+            <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
@@ -232,31 +233,73 @@ const person = {
         </div>
       </section>
 
-      <section class="commercial" id="commissions">
+      </div>
+
+      <div class="band">
+        <div class="page">
+      <section class="listing" id="industry">
+        <h2 class="mono">{ui.industry}</h2>
+        <p class="listing-note">{c.industryNote}</p>
+        <ul class="listing-list">
+          {
+            site.industry.map((s) => {
+              const t = c.industry[s.key];
+              return (
+                <li>
+                  <p class="listing-head">
+                    <span class="listing-name">{t.name}</span>
+                    <span class="mono">{t.tag}</span>
+                  </p>
+                  <p class="listing-text">{t.note}</p>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <section class="listing" id="teaching">
+        <h2 class="mono">{ui.teaching}</h2>
+        <p class="listing-note">{c.teaching.intro}</p>
+        <ul class="listing-list">
+          {
+            c.teaching.courses.map((k) => (
+              <li>
+                <p class="listing-head">
+                  <span class="listing-name">{k.name}</span>
+                </p>
+                <p class="listing-text">{k.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="listing" id="commissions">
         <h2 class="mono">{ui.commercial}</h2>
-        <p class="commercial-note">{c.commercialNote}</p>
-        <ul class="commercial-list">
+        <p class="listing-note">{c.commercialNote}</p>
+        <ul class="listing-list">
           {
             site.commercial.map((s) => {
               const t = c.commercial[s.key];
               return (
                 <li>
-                  <p class="commercial-head">
-                    <span class="commercial-name">{t.name}</span>
+                  <p class="listing-head">
+                    <span class="listing-name">{t.name}</span>
                     <span class="mono">{t.tag}</span>
                   </p>
-                  <p class="commercial-text">{t.note}</p>
+                  <p class="listing-text">{t.note}</p>
                   {s.sites && (
-                    <ul class="commercial-sites">
+                    <ul class="listing-sites">
                       {s.sites.map((w) => (
                         <li>
                           <span>{t.sites?.[w.key]}</span>
                           <span class="work-links">
-                            <a href={w.href} rel="noopener">
+                            <a href={w.href} target="_blank" rel="noopener">
                               {ui.linkLabels.site ?? 'site'}
                             </a>
                             {w.code && (
-                              <a href={w.code} rel="noopener">
+                              <a href={w.code} target="_blank" rel="noopener">
                                 {ui.linkLabels.code ?? 'code'}
                               </a>
                             )}
@@ -268,7 +311,7 @@ const person = {
                   {s.links.length > 0 && (
                     <p class="work-links">
                       {s.links.map((l) => (
-                        <a href={l.href} rel="noopener">
+                        <a href={l.href} target="_blank" rel="noopener">
                           {t.linkLabels?.[l.label] ?? l.label}
                         </a>
                       ))}
@@ -281,6 +324,10 @@ const person = {
         </ul>
       </section>
 
+        </div>
+      </div>
+
+      <div class="page">
       <section class="brief" id="brief">
         <h2>{ui.inBrief}</h2>
         <div class="brief-groups">
@@ -300,8 +347,8 @@ const person = {
         <div class="contact" id="contact">
           <p class="mono">{ui.contact}</p>
           <p class="contact-note">{c.contactNote}</p>
-          <a href={site.github} rel="noopener">github.com/slawmecz</a>
-          <a href={site.linkedin} rel="noopener">linkedin.com/in/slawomir-meczynski</a>
+          <a href={site.github} target="_blank" rel="noopener">github.com/slawmecz</a>
+          <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/slawomir-meczynski</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <div class="aside">
             <p class="mono">{c.aside.label}</p>
@@ -309,6 +356,7 @@ const person = {
           </div>
         </div>
       </section>
+      </div>
     </main>
 
     <div class="track" aria-hidden="true">

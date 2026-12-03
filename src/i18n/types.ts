@@ -22,6 +22,9 @@ export interface Content {
   aside: { label: string; text: string };
   heroCaption: string;
   portraitAlt: string;
+  industryNote: string;
+  industry: Record<string, { name: string; tag: string; note: string }>;
+  teaching: { intro: string; courses: { name: string; text: string }[] };
   commercialNote: string;
   commercial: Record<
     string,
@@ -35,6 +38,8 @@ export interface Content {
     contact: string;
     email: string;
     commercial: string;
+    industry: string;
+    teaching: string;
     now: string;
     abstract: string;
     plotted: string;

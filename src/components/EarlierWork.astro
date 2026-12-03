@@ -24,7 +24,7 @@ const { work, text, ui, lang, index } = Astro.props;
       work.links && (
         <p class="work-links">
           {work.links.map((l) => (
-            <a href={l.href} rel="noopener">
+            <a href={l.href} target="_blank" rel="noopener">
               {ui.linkLabels[l.label] ?? l.label}
             </a>
           ))}

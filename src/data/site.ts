@@ -8,8 +8,8 @@ export const site = {
   email: 'slaw.mecz@gmail.com',
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
+  industry: [{ key: 'infosys' }, { key: 'ancora' }, { key: 'combit' }, { key: 'amma' }, { key: 'vanbelkum' }],
   commercial: [
-    { key: 'infosys', links: [] },
     {
       key: 'magnes',
       links: [],

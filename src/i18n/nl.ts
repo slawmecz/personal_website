@@ -32,29 +32,60 @@ export const nl: Content = {
       label: 'Ervaring',
       items: [
         'Founding R&D Lead, Genosen, sinds 2026',
-        'AI-onderzoeksstagiair, Infosys InStep, India, 2026: geheugen over sessies heen voor LLM-agents, opgeleverd als productiefunctie',
         'Onderzoeks- en onderwijsassistent, Vrije Universiteit Amsterdam, 2024 tot 2026',
         'Chief IT Architect bij twee startups, Gensy, 2022 tot 2025, en Beholst, 2025',
-        'AI-stagiair, Ancora Health, 2024 tot 2025: een AI-voedingsapp',
         'Freelance webontwikkeling, sinds 2022',
       ],
     },
   ],
   contactNote: 'Open voor samenwerking, gesprekken over onderzoek en goede vragen. Schrijf me.',
   aside: {
-    label: 'Naast het werk',
-    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Karate voegde geduld toe, band na band, tot bruin. Reizen voegde de rest toe: elk systeem ziet er anders uit vanaf de plek waar zijn mensen staan. Ik speel nog steeds, ik reis nog steeds, en tussendoor lees ik non-fictie, onder anderen Taleb en Harari.',
+    label: 'Hoe ik hier kwam',
+    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin, en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
   },
   heroCaption:
     'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',
   portraitAlt: 'Portret van Slawomir Meczynski',
-  commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',
-  commercial: {
+  industryNote: 'Stages en functies bij bedrijven.',
+  industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
-      tag: 'InStep-stage, 2026',
+      tag: 'AI-onderzoeksstagiair, InStep, India, juni tot augustus 2026',
       note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
     },
+    ancora: {
+      name: 'Ancora Health',
+      tag: 'AI-stagiair, juli 2024 tot februari 2025',
+      note: 'Een applicatie die een maaltijd uit tekst en een foto leest, de voedingswaarde bepaalt en het dagelijkse dieet bijhoudt.',
+    },
+    combit: {
+      name: 'Combit',
+      tag: 'IT-stagiair, Boleslawiec, juni tot augustus 2021',
+      note: 'Softwarebeheer en het assembleren van printers.',
+    },
+    amma: {
+      name: 'AMMA',
+      tag: 'IT-stagiair, Boleslawiec, april tot juni 2021',
+      note: 'Een fabrikant van ramen en deuren. Beheer van het computernetwerk en de systemen.',
+    },
+    vanbelkum: {
+      name: 'Vanbelkum',
+      tag: 'Stagiair, Michigan, februari 2019',
+      note: 'Spraak- en dataoplossingen, tijdens het uitwisselingsjaar in de Verenigde Staten.',
+    },
+  },
+  teaching: {
+    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, april 2024 tot november 2025. Vijf vakken, en in elk één ding dat ik de studenten wilde meegeven.',
+    courses: [
+      { name: 'Machine Learning', text: 'Dat een model een gok met een budget is: wat het mag zien, wat het moet vergeten, en hoe je merkt dat het alleen uit het hoofd leert.' },
+      { name: 'Data Structures and Algorithms for AI', text: 'Dat de vorm die je aan data geeft bepaalt wat je eraan kunt vragen; een lijst, een heap en een graaf zijn drie verschillende vragen.' },
+      { name: 'Multi-Agent Systems', text: 'Dat intelligentie ook een menigte is: agents die onderhandelen, samenwerken en samen falen, en dat de spelregels meer uitmaken dan één speler.' },
+      { name: 'History of AI', text: 'Dat elk idee in het vak een verjaardag en een grootvader heeft, en dat de winters evenveel leren als de zomers.' },
+      { name: 'Ethical AI', text: 'Dat een systeem tussen mensen leeft, dus de vraag is nooit alleen of het werkt, maar voor wie, en ten koste van wie.' },
+    ],
+  },
+  commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',
+  commercial: {
     magnes: {
       name: 'Magnes',
       tag: 'Relatiebemiddelingsbureau, Polen, 2025 tot 2026',
@@ -92,6 +123,8 @@ export const nl: Content = {
     contact: 'Contact',
     email: 'E-mail',
     commercial: 'Werk in opdracht',
+    industry: 'Ervaring in de industrie',
+    teaching: 'Onderwijs',
     now: 'Nu',
     abstract: 'Oorspronkelijke samenvatting',
     plotted: 'Getekend in je browser met twee pennen: zwart 0,3 mm, rood 0,5 mm.',

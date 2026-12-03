@@ -32,29 +32,60 @@ export const pl: Content = {
       label: 'Doświadczenie',
       items: [
         'Founding R&D Lead, Genosen, od 2026',
-        'Stażysta badawczy AI, Infosys InStep, Indie, 2026: pamięć między sesjami dla agentów LLM, wdrożona jako funkcja produkcyjna',
         'Asystent badawczy i dydaktyczny, Vrije Universiteit Amsterdam, 2024 do 2026',
         'Główny architekt IT w dwóch startupach: Gensy, 2022 do 2025, i Beholst, 2025',
-        'Stażysta AI, Ancora Health, 2024 do 2025: aplikacja żywieniowa oparta na AI',
         'Tworzenie stron internetowych na zlecenie, od 2022',
       ],
     },
   ],
   contactNote: 'Chętnie podejmę współpracę i rozmowę o badaniach, dobre pytania też mile widziane. Napisz do mnie.',
   aside: {
-    label: 'Poza stroną',
-    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Karate dodało cierpliwość, pas po pasie, aż do brązowego. Podróże dodały resztę: każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie. Wciąż gram, wciąż podróżuję, a pomiędzy tym czytam literaturę faktu, między innymi Taleba i Harariego.',
+    label: 'Jak tu trafiłem',
+    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego, a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
   },
   heroCaption:
     'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',
   portraitAlt: 'Portret: Slawomir Meczynski',
-  commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
-  commercial: {
+  industryNote: 'Staże i role w firmach.',
+  industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
-      tag: 'Staż InStep, 2026',
+      tag: 'Stażysta badawczy AI, InStep, Indie, czerwiec do sierpnia 2026',
       note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
     },
+    ancora: {
+      name: 'Ancora Health',
+      tag: 'Stażysta AI, lipiec 2024 do lutego 2025',
+      note: 'Aplikacja, która odczytuje posiłek z tekstu i zdjęcia, mierzy jego wartość odżywczą i prowadzi dziennik diety.',
+    },
+    combit: {
+      name: 'Combit',
+      tag: 'Stażysta IT, Bolesławiec, czerwiec do sierpnia 2021',
+      note: 'Zarządzanie oprogramowaniem i montaż drukarek.',
+    },
+    amma: {
+      name: 'AMMA',
+      tag: 'Stażysta IT, Bolesławiec, kwiecień do czerwca 2021',
+      note: 'Producent okien i drzwi. Administracja sieci komputerowej i systemów.',
+    },
+    vanbelkum: {
+      name: 'Vanbelkum',
+      tag: 'Stażysta, Michigan, luty 2019',
+      note: 'Rozwiązania głosowe i transmisji danych, w czasie roku wymiany w Stanach Zjednoczonych.',
+    },
+  },
+  teaching: {
+    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, kwiecień 2024 do listopada 2025. Pięć kursów i w każdym jedna rzecz, z którą chciałem, by studenci wyszli.',
+    courses: [
+      { name: 'Uczenie maszynowe', text: 'Że model to zgadywanie z budżetem: co może zobaczyć, co musi zapomnieć i po czym poznać, że tylko zapamiętuje.' },
+      { name: 'Struktury danych i algorytmy dla AI', text: 'Że kształt nadany danym decyduje o tym, o co można je zapytać; lista, kopiec i graf to trzy różne pytania.' },
+      { name: 'Systemy wieloagentowe', text: 'Że inteligencja bywa też tłumem: agenci, którzy się targują, współpracują i razem zawodzą, i że reguły gry znaczą więcej niż pojedynczy gracz.' },
+      { name: 'Historia AI', text: 'Że każdy pomysł w tej dziedzinie ma swoje urodziny i swojego dziadka, a zimy uczą tyle samo co lata.' },
+      { name: 'Etyka AI', text: 'Że system żyje wśród ludzi, więc pytanie nigdy nie brzmi tylko, czy działa, ale dla kogo i czyim kosztem.' },
+    ],
+  },
+  commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
+  commercial: {
     magnes: {
       name: 'Magnes',
       tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
@@ -92,6 +123,8 @@ export const pl: Content = {
     contact: 'Kontakt',
     email: 'E-mail',
     commercial: 'Prace na zlecenie',
+    industry: 'Doświadczenie w branży',
+    teaching: 'Dydaktyka',
     now: 'Teraz',
     abstract: 'Oryginalny abstrakt',
     plotted: 'Wykreślone w twojej przeglądarce dwoma pisakami: czarnym 0,3 mm i czerwonym 0,5 mm.',

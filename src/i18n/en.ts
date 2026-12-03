@@ -32,29 +32,60 @@ export const en: Content = {
       label: 'Experience',
       items: [
         'Founding R&D Lead, Genosen, since 2026',
-        'AI research intern, Infosys InStep, India, 2026: cross session memory for LLM agents, shipped as a production feature',
         'Research and teaching assistant, Vrije Universiteit Amsterdam, 2024 to 2026',
         'Chief IT Architect at two startups, Gensy, 2022 to 2025, and Beholst, 2025',
-        'AI intern, Ancora Health, 2024 to 2025: an AI based nutrition app',
         'Freelance web development, since 2022',
       ],
     },
   ],
   contactNote: 'Open to collaboration, research conversations and good questions. Write to me.',
   aside: {
-    label: 'Off the page',
-    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Karate added patience, one belt at a time, up to brown. Travel added the rest: every system looks different from where its people stand. I still play, I still travel, and in between I read non-fiction, Taleb and Harari among others.',
+    label: 'How I got here',
+    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown, and travel keeps reminding me that every system looks different from where its people stand.',
   },
   heroCaption:
     'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
-  commercialNote: 'A few examples of work for clients since 2022, alongside the research.',
-  commercial: {
+  industryNote: 'Internships and roles in companies.',
+  industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
-      tag: 'InStep internship, 2026',
-      note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company’s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
+      tag: 'AI research intern, InStep, India, June to August 2026',
+      note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company\u2019s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
     },
+    ancora: {
+      name: 'Ancora Health',
+      tag: 'AI intern, July 2024 to February 2025',
+      note: 'An application that reads a meal from text and a photo, measures its nutrition and keeps track of the daily diet.',
+    },
+    combit: {
+      name: 'Combit',
+      tag: 'IT intern, Boleslawiec, June to August 2021',
+      note: 'Software management and the assembly of printers.',
+    },
+    amma: {
+      name: 'AMMA',
+      tag: 'IT intern, Boleslawiec, April to June 2021',
+      note: 'A manufacturer of windows and doors. Administration of the computer network and systems.',
+    },
+    vanbelkum: {
+      name: 'Vanbelkum',
+      tag: 'Intern, Michigan, February 2019',
+      note: 'Voice and data solutions, during the exchange year in the United States.',
+    },
+  },
+  teaching: {
+    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, April 2024 to November 2025. Five courses, and in each one thing I wanted the students to leave with.',
+    courses: [
+      { name: 'Machine Learning', text: 'That a model is a guess with a budget: what it may see, what it must forget, and how to tell when it is only memorising.' },
+      { name: 'Data Structures and Algorithms for AI', text: 'That the shape you give to data decides what you can ask of it; a list, a heap and a graph are three different questions.' },
+      { name: 'Multi-Agent Systems', text: 'That intelligence is also a crowd: agents that bargain, cooperate and fail together, and that the rules of the game matter more than any single player.' },
+      { name: 'History of AI', text: 'That every idea in the field has a birthday and a grandfather, and that the winters teach as much as the summers.' },
+      { name: 'Ethical AI', text: 'That a system lives among people, so the question is never only whether it works, but for whom, and at whose cost.' },
+    ],
+  },
+  commercialNote: 'A few examples of work for clients since 2022, alongside the research.',
+  commercial: {
     magnes: {
       name: 'Magnes',
       tag: 'Matchmaking agency, Poland, 2025 to 2026',
@@ -92,6 +123,8 @@ export const en: Content = {
     contact: 'Contact',
     email: 'Email',
     commercial: 'Commissioned work',
+    industry: 'Industry experience',
+    teaching: 'Teaching',
     now: 'Now',
     abstract: 'Original abstract',
     plotted: 'Plotted in your browser with two pens: black 0.3 mm, red 0.5 mm.',

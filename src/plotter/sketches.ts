@@ -7,7 +7,7 @@ export type SketchFn = (rng: Rng, variant: string, w: Words) => Sketch;
 // ---------------------------------------------------------------------------
 // Hero: self portrait as an incomplete knowledge graph
 
-type NodeKind = 'me' | 'place' | 'subject' | 'open';
+type NodeKind = 'me' | 'hub' | 'place' | 'subject' | 'open';
 
 interface GNode {
   id: string;
@@ -28,53 +28,75 @@ interface GEdge {
   dashed?: boolean;
 }
 
-const nodeRadius: Record<NodeKind, number> = { me: 15, place: 6, subject: 6.5, open: 11 };
+const nodeRadius: Record<NodeKind, number> = { me: 15, hub: 7, place: 6, subject: 6.5, open: 11 };
 
 const wideNodes: GNode[] = [
-  { id: 'me', kind: 'me', x: 360, y: 320, label: 'me', lx: 383, ly: 299 },
-  { id: 'vu', kind: 'place', x: 190, y: 215, label: 'VU Amsterdam', lx: 176, ly: 209, anchor: 'end' },
-  { id: 'kg', kind: 'subject', x: 60, y: 100, label: 'knowledge graphs', lx: 74, ly: 104 },
-  { id: 'snu', kind: 'place', x: 380, y: 120, label: 'Seoul National University', lx: 366, ly: 116, anchor: 'end' },
-  { id: 'gest', kind: 'subject', x: 300, y: 45, label: 'gestures', lx: 286, ly: 49, anchor: 'end' },
-  { id: 'priv', kind: 'subject', x: 470, y: 40, label: 'privacy', lx: 484, ly: 44 },
-  { id: 'uva', kind: 'place', x: 560, y: 215, label: 'University of Amsterdam', lx: 546, ly: 206, anchor: 'end' },
-  { id: 'dist', kind: 'subject', x: 540, y: 105, label: 'distillation', lx: 540, ly: 89, anchor: 'middle' },
-  { id: 'rl', kind: 'subject', x: 615, y: 85, label: 'reinforcement learning', lx: 615, ly: 69, anchor: 'middle' },
-  { id: 'adl', kind: 'subject', x: 700, y: 70, label: 'advanced deep learning', lx: 745, ly: 54, anchor: 'end' },
-  { id: 'cv', kind: 'subject', x: 700, y: 125, label: 'computer vision', lx: 700, ly: 147, anchor: 'middle' },
-  { id: 'sym', kind: 'subject', x: 740, y: 195, label: 'symmetry', lx: 740, ly: 178, anchor: 'end' },
-  { id: 'ir', kind: 'subject', x: 725, y: 255, label: 'information retrieval', lx: 752, ly: 277, anchor: 'end' },
-  { id: 'safe', kind: 'subject', x: 695, y: 305, label: 'safe data', lx: 695, ly: 327, anchor: 'middle' },
-  { id: 'rec', kind: 'subject', x: 640, y: 325, label: 'recommender systems', lx: 645, ly: 347, anchor: 'middle' },
-  { id: 'gs', kind: 'subject', x: 575, y: 400, label: '3DGS', lx: 590, ly: 404 },
-  { id: 'gen', kind: 'place', x: 650, y: 390, label: 'Genosen', lx: 664, ly: 412 },
-  { id: 'unc', kind: 'subject', x: 745, y: 385, label: 'uncertainty', lx: 745, ly: 368, anchor: 'end' },
-  { id: 'math', kind: 'subject', x: 110, y: 335, label: 'mathematics', lx: 96, ly: 339, anchor: 'end' },
-  { id: 'stat', kind: 'subject', x: 150, y: 255, label: 'statistics', lx: 136, ly: 259, anchor: 'end' },
-  { id: 'bol', kind: 'place', x: 140, y: 400, label: 'Boleslawiec', lx: 126, ly: 404, anchor: 'end' },
-  { id: 'mi', kind: 'place', x: 90, y: 520, label: 'Fruitport, Michigan', lx: 90, ly: 544, anchor: 'middle' },
-  { id: 'art', kind: 'subject', x: 210, y: 560, label: 'art', lx: 210, ly: 584, anchor: 'middle' },
-  { id: 'sp', kind: 'subject', x: 300, y: 530, label: 'speech', lx: 300, ly: 554, anchor: 'middle' },
-  { id: 'lang', kind: 'subject', x: 440, y: 550, label: 'language', lx: 440, ly: 574, anchor: 'middle' },
-  { id: 'logic', kind: 'subject', x: 520, y: 500, label: 'logic', lx: 534, ly: 504 },
-  { id: 'q', kind: 'open', x: 690, y: 470, label: '?', lx: 690, ly: 475, anchor: 'middle' },
+  { id: 'me', kind: 'me', x: 400, y: 300, label: 'me', lx: 423, ly: 281 },
+
+  // study
+  { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 486, ly: 216, anchor: 'end' },
+  { id: 'uva', kind: 'place', x: 590, y: 150, label: 'University of Amsterdam', lx: 576, ly: 142, anchor: 'end' },
+  { id: 'dist', kind: 'subject', x: 690, y: 30, label: 'distillation', lx: 702, ly: 34 },
+  { id: 'rl', kind: 'subject', x: 690, y: 60, label: 'reinforcement learning', lx: 702, ly: 64 },
+  { id: 'adl', kind: 'subject', x: 690, y: 90, label: 'advanced deep learning', lx: 702, ly: 94 },
+  { id: 'cv', kind: 'subject', x: 690, y: 120, label: 'computer vision', lx: 702, ly: 124 },
+  { id: 'sym', kind: 'subject', x: 690, y: 150, label: 'symmetry', lx: 702, ly: 154 },
+  { id: 'ir', kind: 'subject', x: 690, y: 180, label: 'information retrieval', lx: 702, ly: 184 },
+  { id: 'safe', kind: 'subject', x: 690, y: 210, label: 'safe data', lx: 702, ly: 214 },
+  { id: 'rec', kind: 'subject', x: 690, y: 240, label: 'recommender systems', lx: 702, ly: 244 },
+  { id: 'gs', kind: 'subject', x: 690, y: 270, label: '3DGS', lx: 702, ly: 274 },
+  { id: 'snu', kind: 'place', x: 470, y: 95, label: 'Seoul National University', lx: 456, ly: 99, anchor: 'end' },
+  { id: 'gest', kind: 'subject', x: 380, y: 45, label: 'gestures', lx: 366, ly: 49, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 560, y: 40, label: 'privacy', lx: 574, ly: 44 },
+  { id: 'vu', kind: 'place', x: 320, y: 120, label: 'VU Amsterdam', lx: 306, ly: 131, anchor: 'end' },
+  { id: 'kg', kind: 'subject', x: 230, y: 60, label: 'knowledge graphs', lx: 216, ly: 64, anchor: 'end' },
+  { id: 'mi', kind: 'place', x: 640, y: 300, label: 'Fruitport, Michigan', lx: 654, ly: 304 },
+  { id: 'bol', kind: 'place', x: 590, y: 330, label: 'Boleslawiec', lx: 590, ly: 352, anchor: 'middle' },
+
+  // science
+  { id: 'sci', kind: 'hub', x: 300, y: 200, label: 'science', lx: 314, ly: 196 },
+  { id: 'math', kind: 'subject', x: 200, y: 120, label: 'mathematics', lx: 186, ly: 124, anchor: 'end' },
+  { id: 'stat', kind: 'subject', x: 160, y: 170, label: 'statistics', lx: 146, ly: 174, anchor: 'end' },
+  { id: 'logic', kind: 'subject', x: 150, y: 225, label: 'logic', lx: 136, ly: 229, anchor: 'end' },
+  { id: 'lang', kind: 'subject', x: 170, y: 280, label: 'language', lx: 156, ly: 284, anchor: 'end' },
+  { id: 'sp', kind: 'subject', x: 215, y: 320, label: 'speech', lx: 201, ly: 324, anchor: 'end' },
+
+  // hobby
+  { id: 'hobby', kind: 'hub', x: 330, y: 420, label: 'hobby', lx: 344, ly: 414 },
+  { id: 'tr', kind: 'subject', x: 230, y: 380, label: 'trumpet', lx: 240, ly: 371 },
+  { id: 'msch', kind: 'subject', x: 130, y: 330, label: 'music school', lx: 116, ly: 334, anchor: 'end' },
+  { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestra', lx: 106, ly: 389, anchor: 'end' },
+  { id: 'bands', kind: 'subject', x: 140, y: 440, label: 'bands', lx: 154, ly: 444 },
+  { id: 'us', kind: 'subject', x: 60, y: 480, label: 'US', lx: 46, ly: 484, anchor: 'end' },
+  { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 100, ly: 532, anchor: 'middle' },
+  { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 189, ly: 469 },
+  { id: 'nld', kind: 'subject', x: 120, y: 560, label: 'Netherlands', lx: 120, ly: 582, anchor: 'middle' },
+  { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 190, ly: 522, anchor: 'middle' },
+  { id: 'art', kind: 'subject', x: 300, y: 480, label: 'art', lx: 300, ly: 502, anchor: 'middle' },
+  { id: 'chess', kind: 'subject', x: 250, y: 525, label: 'chess', lx: 250, ly: 547, anchor: 'middle' },
+  { id: 'karate', kind: 'subject', x: 320, y: 550, label: 'karate', lx: 320, ly: 572, anchor: 'middle' },
+  { id: 'travel', kind: 'subject', x: 390, y: 520, label: 'travel', lx: 390, ly: 542, anchor: 'middle' },
+  { id: 'pod', kind: 'subject', x: 430, y: 460, label: 'podcasts', lx: 430, ly: 482, anchor: 'middle' },
+
+  // work
+  { id: 'work', kind: 'hub', x: 530, y: 380, label: 'work', lx: 518, ly: 398, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 640, y: 380, label: 'Genosen', lx: 654, ly: 384 },
+  { id: 'unc', kind: 'subject', x: 740, y: 420, label: 'uncertainty', lx: 754, ly: 424 },
+  { id: 'inf', kind: 'place', x: 620, y: 450, label: 'Infosys', lx: 634, ly: 454 },
+  { id: 'mem', kind: 'subject', x: 720, y: 490, label: 'agent memory', lx: 734, ly: 494 },
+  { id: 'free', kind: 'subject', x: 560, y: 470, label: 'freelance', lx: 560, ly: 492, anchor: 'middle' },
+
+  { id: 'q', kind: 'open', x: 520, y: 560, label: '?', lx: 520, ly: 565, anchor: 'middle' },
 ];
 
 const wideEdges: GEdge[] = [
-  { a: 'me', b: 'vu', label: 'BSc' },
+  { a: 'me', b: 'study' },
+  { a: 'study', b: 'vu', label: 'BSc' },
   { a: 'vu', b: 'kg', label: 'thesis' },
-  { a: 'me', b: 'snu', label: 'exchange' },
+  { a: 'study', b: 'snu', label: 'exchange' },
   { a: 'snu', b: 'gest', label: 'robot vision' },
   { a: 'snu', b: 'priv', label: 'field study' },
-  { a: 'me', b: 'bol', label: 'high school' },
-  { a: 'me', b: 'mi', label: 'exchange year' },
-  { a: 'me', b: 'math' },
-  { a: 'me', b: 'stat' },
-  { a: 'me', b: 'art' },
-  { a: 'me', b: 'sp' },
-  { a: 'me', b: 'lang' },
-  { a: 'me', b: 'logic' },
-  { a: 'me', b: 'uva', label: 'MSc, now' },
+  { a: 'study', b: 'uva', label: 'MSc, now' },
   { a: 'uva', b: 'dist' },
   { a: 'uva', b: 'rl' },
   { a: 'uva', b: 'adl' },
@@ -84,49 +106,109 @@ const wideEdges: GEdge[] = [
   { a: 'uva', b: 'safe' },
   { a: 'uva', b: 'rec' },
   { a: 'uva', b: 'gs', label: 'thesis' },
-  { a: 'me', b: 'gen', label: 'R&D lead' },
+  { a: 'study', b: 'mi', label: 'exchange year' },
+  { a: 'study', b: 'bol', label: 'high school' },
+
+  { a: 'me', b: 'sci' },
+  { a: 'sci', b: 'math' },
+  { a: 'sci', b: 'stat' },
+  { a: 'sci', b: 'logic' },
+  { a: 'sci', b: 'lang' },
+  { a: 'sci', b: 'sp' },
+
+  { a: 'me', b: 'hobby' },
+  { a: 'hobby', b: 'tr' },
+  { a: 'tr', b: 'msch' },
+  { a: 'tr', b: 'orch' },
+  { a: 'tr', b: 'bands' },
+  { a: 'bands', b: 'us' },
+  { a: 'bands', b: 'de' },
+  { a: 'bands', b: 'plc' },
+  { a: 'bands', b: 'nld' },
+  { a: 'hobby', b: 'books' },
+  { a: 'hobby', b: 'art' },
+  { a: 'hobby', b: 'chess' },
+  { a: 'hobby', b: 'karate' },
+  { a: 'hobby', b: 'travel' },
+  { a: 'hobby', b: 'pod' },
+
+  { a: 'me', b: 'work' },
+  { a: 'work', b: 'gen', label: 'R&D lead' },
   { a: 'gen', b: 'unc', label: 'studies' },
+  { a: 'work', b: 'inf', label: 'internship' },
+  { a: 'inf', b: 'mem' },
+  { a: 'work', b: 'free' },
+
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
 ];
 
 const tallNodes: GNode[] = [
-  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 204, ly: 228 },
-  { id: 'vu', kind: 'place', x: 85, y: 165, label: 'VU Amsterdam', lx: 85, ly: 148, anchor: 'middle' },
-  { id: 'kg', kind: 'subject', x: 40, y: 70, label: 'knowledge graphs', lx: 52, ly: 74 },
-  { id: 'snu', kind: 'place', x: 235, y: 95, label: 'Seoul National University', lx: 235, ly: 77, anchor: 'middle' },
-  { id: 'gest', kind: 'subject', x: 120, y: 100, label: 'gestures', lx: 120, ly: 121, anchor: 'middle' },
-  { id: 'priv', kind: 'subject', x: 340, y: 70, label: 'privacy', lx: 340, ly: 53, anchor: 'middle' },
-  { id: 'uva', kind: 'place', x: 320, y: 185, label: 'UvA', lx: 334, ly: 189 },
-  { id: 'dist', kind: 'subject', x: 350, y: 135, label: 'distillation', lx: 358, ly: 118, anchor: 'end' },
-  { id: 'sym', kind: 'subject', x: 365, y: 228, label: 'symmetry', lx: 368, ly: 249, anchor: 'end' },
-  { id: 'gs', kind: 'subject', x: 290, y: 237, label: '3DGS', lx: 290, ly: 258, anchor: 'middle' },
-  { id: 'gen', kind: 'place', x: 315, y: 300, label: 'Genosen', lx: 305, ly: 322, anchor: 'end' },
-  { id: 'unc', kind: 'subject', x: 350, y: 365, label: 'uncertainty', lx: 352, ly: 386, anchor: 'end' },
-  { id: 'bol', kind: 'place', x: 40, y: 230, label: 'Boleslawiec', lx: 10, ly: 215 },
-  { id: 'mi', kind: 'place', x: 45, y: 320, label: 'Michigan', lx: 45, ly: 342, anchor: 'middle' },
-  { id: 'sp', kind: 'subject', x: 80, y: 420, label: 'speech', lx: 80, ly: 442, anchor: 'middle' },
-  { id: 'lang', kind: 'subject', x: 165, y: 460, label: 'language', lx: 165, ly: 482, anchor: 'middle' },
-  { id: 'logic', kind: 'subject', x: 235, y: 410, label: 'logic', lx: 235, ly: 432, anchor: 'middle' },
-  { id: 'q', kind: 'open', x: 320, y: 455, label: '?', lx: 320, ly: 460, anchor: 'middle' },
+  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 206, ly: 232 },
+
+  { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
+  { id: 'uva', kind: 'place', x: 320, y: 110, label: 'UvA', lx: 334, ly: 114 },
+  { id: 'dist', kind: 'subject', x: 300, y: 40, label: 'distillation', lx: 300, ly: 25, anchor: 'middle' },
+  { id: 'sym', kind: 'subject', x: 355, y: 60, label: 'symmetry', lx: 362, ly: 48, anchor: 'end' },
+  { id: 'gs', kind: 'subject', x: 362, y: 150, label: '3DGS', lx: 362, ly: 170, anchor: 'middle' },
+  { id: 'snu', kind: 'place', x: 190, y: 95, label: 'SNU', lx: 176, ly: 99, anchor: 'end' },
+  { id: 'gest', kind: 'subject', x: 150, y: 40, label: 'gestures', lx: 136, ly: 44, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 235, y: 35, label: 'privacy', lx: 247, ly: 39 },
+  { id: 'vu', kind: 'place', x: 120, y: 150, label: 'VU Amsterdam', lx: 106, ly: 146, anchor: 'end' },
+  { id: 'kg', kind: 'subject', x: 40, y: 60, label: 'knowledge graphs', lx: 52, ly: 64 },
+
+  { id: 'sci', kind: 'hub', x: 95, y: 235, label: 'science', lx: 95, ly: 218, anchor: 'middle' },
+  { id: 'math', kind: 'subject', x: 30, y: 200, label: 'mathematics', lx: 30, ly: 186 },
+  { id: 'stat', kind: 'subject', x: 25, y: 250, label: 'statistics', lx: 12, ly: 270 },
+  { id: 'logic', kind: 'subject', x: 60, y: 295, label: 'logic', lx: 74, ly: 299 },
+
+  { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobby', lx: 164, ly: 346 },
+  { id: 'tr', kind: 'subject', x: 60, y: 380, label: 'trumpet', lx: 60, ly: 365, anchor: 'middle' },
+  { id: 'msch', kind: 'subject', x: 25, y: 430, label: 'music school', lx: 12, ly: 450 },
+  { id: 'orch', kind: 'subject', x: 80, y: 445, label: 'orchestra', lx: 92, ly: 449 },
+  { id: 'bands', kind: 'subject', x: 50, y: 500, label: 'bands', lx: 64, ly: 504 },
+  { id: 'chess', kind: 'subject', x: 125, y: 410, label: 'chess', lx: 125, ly: 396, anchor: 'middle' },
+  { id: 'karate', kind: 'subject', x: 170, y: 480, label: 'karate', lx: 170, ly: 500, anchor: 'middle' },
+  { id: 'travel', kind: 'subject', x: 230, y: 440, label: 'travel', lx: 242, ly: 444 },
+  { id: 'books', kind: 'subject', x: 250, y: 500, label: 'non-fiction books', lx: 240, ly: 504 },
+
+  { id: 'work', kind: 'hub', x: 290, y: 300, label: 'work', lx: 278, ly: 318, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 345, y: 235, label: 'Genosen', lx: 352, ly: 221, anchor: 'end' },
+  { id: 'unc', kind: 'subject', x: 365, y: 285, label: 'uncertainty', lx: 372, ly: 305, anchor: 'end' },
+  { id: 'inf', kind: 'place', x: 330, y: 370, label: 'Infosys', lx: 338, ly: 390, anchor: 'end' },
+  { id: 'free', kind: 'subject', x: 255, y: 395, label: 'freelance', lx: 255, ly: 415, anchor: 'middle' },
+
+  { id: 'q', kind: 'open', x: 330, y: 470, label: '?', lx: 330, ly: 475, anchor: 'middle' },
 ];
 
 const tallEdges: GEdge[] = [
-  { a: 'me', b: 'vu', label: 'BSc' },
-  { a: 'vu', b: 'kg', label: 'thesis' },
-  { a: 'me', b: 'snu', label: 'exchange' },
+  { a: 'me', b: 'study' },
+  { a: 'study', b: 'vu', label: 'BSc' },
+  { a: 'vu', b: 'kg' },
+  { a: 'study', b: 'snu' },
   { a: 'snu', b: 'gest' },
   { a: 'snu', b: 'priv' },
-  { a: 'me', b: 'bol' },
-  { a: 'me', b: 'mi' },
-  { a: 'me', b: 'sp' },
-  { a: 'me', b: 'lang' },
-  { a: 'me', b: 'logic' },
-  { a: 'me', b: 'uva', label: 'MSc' },
+  { a: 'study', b: 'uva', label: 'MSc' },
   { a: 'uva', b: 'dist' },
   { a: 'uva', b: 'sym' },
-  { a: 'uva', b: 'gs', label: 'thesis' },
-  { a: 'me', b: 'gen', label: 'R&D lead' },
+  { a: 'uva', b: 'gs' },
+  { a: 'me', b: 'sci' },
+  { a: 'sci', b: 'math' },
+  { a: 'sci', b: 'stat' },
+  { a: 'sci', b: 'logic' },
+  { a: 'me', b: 'hobby' },
+  { a: 'hobby', b: 'tr' },
+  { a: 'tr', b: 'msch' },
+  { a: 'tr', b: 'orch' },
+  { a: 'tr', b: 'bands' },
+  { a: 'hobby', b: 'chess' },
+  { a: 'hobby', b: 'karate' },
+  { a: 'hobby', b: 'travel' },
+  { a: 'hobby', b: 'books' },
+  { a: 'me', b: 'work' },
+  { a: 'work', b: 'gen' },
   { a: 'gen', b: 'unc' },
+  { a: 'work', b: 'inf' },
+  { a: 'work', b: 'free' },
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
 ];
 
@@ -137,6 +219,10 @@ function drawNode(pad: Pad, n: GNode, w: Words): void {
     case 'me':
       pad.circle(n.x, n.y, 9);
       pad.circle(n.x + j() * 0.5, n.y + j() * 0.5, r);
+      break;
+    case 'hub':
+      pad.circle(n.x, n.y, r);
+      pad.circle(n.x, n.y, 2.2, 1, 2.4);
       break;
     case 'place':
       pad.circle(n.x, n.y, r);
@@ -203,7 +289,7 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void
 
 const hero: SketchFn = (rng, variant, w) => {
   const tall = variant === 'tall';
-  const pad = new Pad(rng, tall ? 380 : 760, tall ? 520 : 600, 0.6);
+  const pad = new Pad(rng, tall ? 380 : 840, tall ? 520 : 600, 0.6);
   const nodes = tall ? tallNodes : wideNodes;
   const edges = tall ? tallEdges : wideEdges;
   const map = new Map(nodes.map((n) => [n.id, n]));

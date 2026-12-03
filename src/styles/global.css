@@ -669,9 +669,9 @@ html.js .plot:not([data-state]) .pen-head {
   font-size: 0.85rem;
 }
 
-/* commissioned work */
+/* listings: industry, teaching, commissioned work */
 
-.commercial {
+.listing {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
   gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
@@ -679,18 +679,18 @@ html.js .plot:not([data-state]) .pen-head {
   border-top: 1px solid var(--rule);
 }
 
-.commercial h2 {
+.listing h2 {
   font-weight: 400;
   grid-row: 1 / span 2;
   color: var(--muted);
 }
 
-.commercial-note {
+.listing-note {
   color: var(--muted);
   max-width: 34em;
 }
 
-.commercial-list {
+.listing-list {
   list-style: none;
   margin: 1rem 0 0;
   padding: 0;
@@ -699,42 +699,42 @@ html.js .plot:not([data-state]) .pen-head {
   gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
 }
 
-.commercial-head {
+.listing-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.2rem 0.9rem;
 }
 
-.commercial-head .mono {
+.listing-head .mono {
   color: var(--muted);
 }
 
-.commercial-name {
+.listing-name {
   font-style: italic;
   font-size: 1.35rem;
   line-height: 1.2;
 }
 
-.commercial-text {
+.listing-text {
   margin-top: 0.3rem;
   font-size: 0.98rem;
   line-height: 1.45;
   max-width: 34em;
 }
 
-.commercial .work-links {
+.listing .work-links {
   margin-top: 0.3rem;
 }
 
-.commercial-sites {
+.listing-sites {
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0;
   font-size: 0.98rem;
 }
 
-.commercial-sites li {
+.listing-sites li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -743,8 +743,63 @@ html.js .plot:not([data-state]) .pen-head {
   border-top: 1px solid var(--rule);
 }
 
-.commercial-sites .work-links {
+.listing-sites .work-links {
   margin-top: 0;
+}
+
+/* the ink band: industry, teaching and commissioned work on a dark sheet */
+
+.band {
+  --rule: rgb(239 233 220 / 0.18);
+  --muted: rgb(239 233 220 / 0.62);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgb(239 233 220 / 0.06) 27px 28px),
+    var(--ink);
+  color: var(--paper);
+  margin-block: clamp(2rem, 4vw, 3.5rem) 0;
+  padding-block: clamp(1rem, 2vw, 2rem) clamp(2rem, 4vw, 3rem);
+}
+
+.band ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.band .listing {
+  border-top-color: var(--rule);
+}
+
+.band .listing:first-child {
+  border-top: 0;
+}
+
+.band .listing h2 {
+  color: var(--red);
+}
+
+.band .listing-name {
+  color: var(--paper);
+}
+
+.band .listing-head .mono {
+  color: var(--muted);
+}
+
+.band a {
+  color: var(--paper);
+  text-decoration-color: var(--rule);
+}
+
+.band .listing-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.band .listing-text {
+  font-size: 0.95rem;
+}
+
+.band .abstract summary {
+  color: var(--paper);
 }
 
 /* in brief and contact */
@@ -1182,12 +1237,16 @@ html.js .plot:not([data-state]) .pen-head {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .commercial {
+  .listing {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem;
   }
 
-  .commercial h2 {
+  .band .listing-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .listing h2 {
     grid-row: auto;
   }
 
@@ -1269,7 +1328,8 @@ html.js .plot:not([data-state]) .pen-head {
     gap: 1.5rem 1rem;
   }
 
-  .commercial-list {
+  .listing-list,
+  .band .listing-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
