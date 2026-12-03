@@ -424,6 +424,31 @@ function setupInk(): void {
   window.addEventListener('blur', stop);
 }
 
+// Copy the e-mail address; if the clipboard is not available, select the text instead.
+function setupCopy(): void {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = btn.textContent ?? '';
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const value = btn.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = btn.dataset.done ?? label;
+        window.setTimeout(() => (btn.textContent = label), 1800);
+      } catch {
+        const target = btn.parentElement?.querySelector('.mail-address');
+        if (target) {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+      }
+    });
+  }
+}
+
 export function boot(): void {
   setSeed(session);
   setupPlots();
@@ -433,4 +458,5 @@ export function boot(): void {
   setupLang();
   setupPortrait();
   setupInk();
+  setupCopy();
 }

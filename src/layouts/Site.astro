@@ -144,7 +144,15 @@ const person = {
           <span class="sep" aria-hidden="true"></span>
           <a href={site.github} target="_blank" rel="noopener">GitHub</a>
           <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          <a href={`mailto:${site.email}`}>{ui.email}</a>
+          <span class="mail">
+            <a href={`mailto:${site.email}`}>{ui.email}</a>
+            <span class="mail-pop">
+              <span class="mail-address">{site.email}</span>
+              <button type="button" class="mail-copy" data-copy={site.email} data-done={ui.copied}>
+                {ui.copy}
+              </button>
+            </span>
+          </span>
           <span class="sep hide-narrow" aria-hidden="true"></span>
           <span class="lang hide-narrow" aria-label={ui.language}>
             {
@@ -357,6 +365,16 @@ const person = {
                     <li>{line}</li>
                   ))}
                 </ul>
+                {group.more && (
+                  <details class="abstract more">
+                    <summary class="mono">{group.more.label}</summary>
+                    <ul class="brief-list">
+                      {group.more.items.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </div>
             ))
           }

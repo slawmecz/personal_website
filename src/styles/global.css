@@ -145,6 +145,70 @@ a:hover {
   background: var(--rule);
 }
 
+/* the e-mail address under the menu link, with a copy button */
+
+.mail {
+  position: relative;
+  display: inline-flex;
+}
+
+.mail-pop {
+  position: absolute;
+  top: calc(100% - 0.35rem);
+  right: -0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px rgb(28 27 25 / 0.08);
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  /* leaving: wait, then fade, so the cursor has time to reach it */
+  transition:
+    opacity 0.3s ease 1.2s,
+    transform 0.3s ease 1.2s,
+    visibility 0s linear 1.5s;
+  z-index: 30;
+}
+
+.mail-address {
+  font-size: 0.8rem;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.mail-copy {
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.mail-copy:hover {
+  background: var(--red);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover .mail-pop,
+  .mail:focus-within .mail-pop {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
 /* page frame */
 
 .page {
@@ -845,6 +909,16 @@ html.js .plot:not([data-state]) .pen-head {
 .brief-list li {
   padding-block: 0.55rem;
   border-top: 1px solid var(--rule);
+}
+
+.brief-group .more {
+  margin-top: 0.6rem;
+}
+
+.brief-group .more .brief-list {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
 .brief-list li:first-child {
