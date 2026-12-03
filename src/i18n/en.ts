@@ -26,15 +26,7 @@ export const en: Content = {
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 to 2025, graduated with honours',
         'Fruitport High School, Michigan, 2019 to 2020, exchange year',
         'Technical School no. 4, Boleslawiec, 2018 to 2022, ranked first in the class',
-      ],
-    },
-    {
-      label: 'Experience',
-      items: [
-        'Founding R&D Lead, Genosen, since 2026',
-        'Research and teaching assistant, Vrije Universiteit Amsterdam, 2024 to 2027',
-        'Chief IT Architect at two startups, Gensy, 2022 to 2025, and Beholst, 2025',
-        'Freelance web development, since 2022',
+        'State Music School, Boleslawiec, trumpet, 2014 to 2019, finished with distinction',
       ],
     },
     {
@@ -155,17 +147,54 @@ export const en: Content = {
   heroCaption:
     'Self portrait as an evolving knowledge graph.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
-  industryNote: 'Internships and roles in companies.',
+  researchNote: 'Research projects and posts, at universities and in a lab.',
+  research: {
+    robots: {
+      name: 'Embodied AI',
+      tag: 'Research project, University of Amsterdam, since October 2026',
+      note: 'Language-model agents that write programs to control robot arms. After reproducing an existing system in simulation and testing my own extension of it, I study how such agents can learn from the tasks they solved before. I design and run the experiments on the Dutch national supercomputer, with open models of up to 32 billion parameters.',
+    },
+    scenes: {
+      name: 'Sparse-view 3D reconstruction',
+      tag: 'Research project, University of Amsterdam',
+      note: 'Rebuilding a whole indoor scene with 3D Gaussian Splatting from only a handful of photos. Generative image models fill in what no photo shows, geometric models keep the depth and the camera positions right. The work includes fine-tuning a multi-view diffusion model with 5 billion parameters, and every analysis is planned before the experiment runs.',
+    },
+    genosen: {
+      name: 'Genosen',
+      tag: 'Founding R&D Lead, since October 2026',
+      note: 'A research lab that models how people read. Its first model, P/26, builds 200 simulated readers from a description of an audience and predicts where their attention goes on a page, what they find clear and what they trust. I also run studies with real people.',
+    },
+    nebula: {
+      name: 'Vrije Universiteit Amsterdam',
+      tag: 'Research assistant, January to May 2026',
+      note: 'Nebula, the university\u2019s own platform for open language models, hosted on campus so that research data stays at the university.',
+    },
+  },
+  industryNote: 'Internships, startups and freelance work.',
   industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI research intern, InStep, India, June to August 2026',
       note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company\u2019s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
     },
+    beholst: {
+      name: 'Beholst',
+      tag: 'Chief IT Architect, startup, March to November 2025',
+    },
     ancora: {
       name: 'Ancora Health',
       tag: 'AI intern, July 2024 to February 2025',
       note: 'An application that reads a meal from text and a photo, measures its nutrition and keeps track of the daily diet.',
+    },
+    gensy: {
+      name: 'Gensy',
+      tag: 'Chief IT Architect, fintech startup, November 2022 to February 2025',
+      note: 'Fintech projects, requirements documentation and a development team.',
+    },
+    freelance: {
+      name: 'Freelance',
+      tag: 'Web and app development, since September 2022',
+      note: 'Websites and web apps for clients, built in WordPress or from scratch, and help with the IT behind them: database management, email management and everyday support.',
     },
     combit: {
       name: 'Combit',
@@ -272,6 +301,7 @@ export const en: Content = {
     start: 'Start',
     write: 'Write',
     commercial: 'Commissioned work',
+    research: 'Research experience',
     industry: 'Industry experience',
     teaching: 'Teaching',
     skills: 'Skills',

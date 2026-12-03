@@ -424,90 +424,120 @@ function setupInk(): void {
   window.addEventListener('blur', stop);
 }
 
-// The four dark sections open one at a time. Opening takes 0.45 s, closing 0.35 s,
-// and the title that was clicked stays where it is while another one closes.
+// The dark sections open one at a time. Opening takes 0.45 s, closing 0.35 s.
+// When a section above the clicked one closes, the clicked title rises with the page as it
+// would anyway; the page itself scrolls only to keep that title in sight below the top bar.
 function setupBand(): void {
   const items = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.fold-band'));
   if (!items.length) return;
   const ease = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
   const body = (d: HTMLDetailsElement) => d.querySelector<HTMLElement>('.band-body')!;
+  const closing = new Set<HTMLDetailsElement>();
 
-  const close = (d: HTMLDetailsElement) => {
-    if (reduceMotion) {
+  // halfway through one movement, the next one starts from where the text is
+  const close = (d: HTMLDetailsElement, instant = false) => {
+    const b = body(d);
+    const from = b.offsetHeight;
+    for (const a of b.getAnimations()) a.cancel();
+    if (instant || reduceMotion) {
+      closing.delete(d);
+      b.style.overflow = '';
       d.open = false;
       return;
     }
-    const b = body(d);
+    closing.add(d);
     b.style.overflow = 'hidden';
-    const a = b.animate([{ height: `${b.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: ease });
+    const a = b.animate([{ height: `${from}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: ease });
     a.onfinish = () => {
+      closing.delete(d);
       d.open = false;
       b.style.overflow = '';
     };
   };
 
   const open = (d: HTMLDetailsElement) => {
-    d.open = true;
-    if (reduceMotion) return;
     const b = body(d);
+    const from = d.open ? b.offsetHeight : 0;
+    for (const a of b.getAnimations()) a.cancel();
+    closing.delete(d);
+    d.open = true;
+    if (reduceMotion) {
+      b.style.overflow = '';
+      return;
+    }
     b.style.overflow = 'hidden';
-    const a = b.animate([{ height: '0px', opacity: 0 }, { height: `${b.scrollHeight}px`, opacity: 1 }], { duration: 450, easing: ease });
+    const a = b.animate([{ height: `${from}px`, opacity: from ? 1 : 0 }, { height: `${b.scrollHeight}px`, opacity: 1 }], { duration: 450, easing: ease });
     a.onfinish = () => (b.style.overflow = '');
   };
 
-  // keep an element at the same height on screen while the page above it changes
-  // any new move by the visitor ends a hold at once, so it never fights a jump or a scroll
+  // While the page above changes, keep a title from sliding under the top bar.
+  // These scrolls are instant: smooth ones lag behind and the page drifts after the title.
+  // Any move by the visitor ends this at once, so it never fights a jump or a scroll.
   const root = document.documentElement;
+  const bar = document.querySelector<HTMLElement>('.top');
   let holding = 0;
+  const release = () => {
+    root.style.overflowAnchor = '';
+    root.style.scrollBehavior = '';
+  };
   const stopHold = () => {
     holding++;
-    root.style.overflowAnchor = '';
+    release();
   };
   for (const type of ['wheel', 'touchstart', 'keydown']) window.addEventListener(type, stopHold, { passive: true });
-  const hold = (el: HTMLElement, ms: number) => {
+  const keepInSight = (el: HTMLElement, ms: number) => {
     const id = ++holding;
-    const y0 = el.getBoundingClientRect().top;
+    const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    const line = Math.min(el.getBoundingClientRect().top, (bar ? bar.getBoundingClientRect().bottom : 0) + rem);
     root.style.overflowAnchor = 'none';
+    root.style.scrollBehavior = 'auto';
     const t0 = performance.now();
     const step = (now: number) => {
       if (id !== holding) return;
-      const dy = el.getBoundingClientRect().top - y0;
-      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+      const top = el.getBoundingClientRect().top;
+      if (top < line - 0.5) window.scrollBy(0, top - line);
       if (now - t0 < ms) requestAnimationFrame(step);
-      else root.style.overflowAnchor = '';
+      else release();
     };
     requestAnimationFrame(step);
   };
 
   const show = (d: HTMLDetailsElement) => {
     const others = items.filter((x) => x !== d && x.open);
-    if (others.length) hold(d.querySelector('summary')!, 500);
-    others.forEach(close);
+    if (others.length) keepInSight(d.querySelector('summary')!, 500);
+    for (const x of others) if (!closing.has(x)) close(x);
     open(d);
   };
 
   for (const d of items) {
     d.querySelector('summary')!.addEventListener('click', (ev) => {
       ev.preventDefault();
-      if (d.open) close(d);
+      if (d.open && !closing.has(d)) close(d);
       else show(d);
     });
   }
 
-  // a jump from the menu, or an address with #skills, opens that section
-  const fromHash = () => {
-    const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
-    const d = target?.querySelector<HTMLDetailsElement>('details.fold-band');
-    if (d && !d.open) show(d);
+  // A jump from the menu, or an address with #skills, opens that section. The others close
+  // at once, before the browser works out where to scroll, so the jump lands on the title.
+  const foldOf = (hash: string) => (hash.length > 1 ? (document.getElementById(hash.slice(1))?.querySelector<HTMLDetailsElement>('details.fold-band') ?? null) : null);
+  const jump = (d: HTMLDetailsElement) => {
+    stopHold();
+    for (const x of items) if (x !== d && x.open) close(x, true);
+    if (!d.open || closing.has(d)) open(d);
   };
-  window.addEventListener('hashchange', fromHash);
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     a.addEventListener('click', () => {
       stopHold();
-      if (a.getAttribute('href') === location.hash) setTimeout(fromHash, 0);
+      const d = foldOf(a.getAttribute('href')!);
+      if (d) jump(d);
     });
   }
-  fromHash();
+  window.addEventListener('hashchange', () => {
+    const d = foldOf(location.hash);
+    if (d && (!d.open || closing.has(d))) jump(d);
+  });
+  const first = foldOf(location.hash);
+  if (first) jump(first);
 }
 
 // The menu of sections: opens from the button, closes on a choice, on Escape or on a click elsewhere.

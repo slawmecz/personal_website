@@ -27,8 +27,10 @@ export interface Content {
   aside: { label: string; text: string };
   heroCaption: string;
   portraitAlt: string;
+  researchNote: string;
+  research: Record<string, { name: string; tag: string; note: string }>;
   industryNote: string;
-  industry: Record<string, { name: string; tag: string; note: string }>;
+  industry: Record<string, { name: string; tag: string; note?: string }>;
   teaching: { intro: string; courses: { name: string; text: string }[] };
   skillsNote: string;
   skills: { label: string; items: string[] }[];
@@ -50,6 +52,7 @@ export interface Content {
     start: string;
     write: string;
     commercial: string;
+    research: string;
     industry: string;
     teaching: string;
     skills: string;

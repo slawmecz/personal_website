@@ -26,15 +26,7 @@ export const pl: Content = {
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, 2022 do 2025, dyplom z wyróżnieniem (Honours)',
         'Fruitport High School, Michigan, 2019 do 2020, rok wymiany',
         'Technikum nr 4, Bolesławiec, 2018 do 2022, pierwsze miejsce w roczniku',
-      ],
-    },
-    {
-      label: 'Doświadczenie',
-      items: [
-        'Founding R&D Lead, Genosen, od 2026',
-        'Asystent badawczy i dydaktyczny, Vrije Universiteit Amsterdam, 2024 do 2027',
-        'Główny architekt IT w dwóch startupach: Gensy, 2022 do 2025, i Beholst, 2025',
-        'Tworzenie stron internetowych na zlecenie, od 2022',
+        'Państwowa Szkoła Muzyczna, Bolesławiec, trąbka, 2014 do 2019, ukończona z wyróżnieniem',
       ],
     },
     {
@@ -155,17 +147,54 @@ export const pl: Content = {
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
   portraitAlt: 'Portret: Slawomir Meczynski',
-  industryNote: 'Staże i role w firmach.',
+  researchNote: 'Projekty i stanowiska badawcze, na uczelniach i w laboratorium.',
+  research: {
+    robots: {
+      name: 'Embodied AI',
+      tag: 'Projekt badawczy, Uniwersytet Amsterdamski, od października 2026',
+      note: 'Agenci oparci na modelach językowych, którzy piszą programy sterujące ramionami robotów. Najpierw odtworzyłem istniejący system w symulacji i przetestowałem własne rozszerzenie tego systemu, a teraz badam, jak tacy agenci mogą uczyć się z zadań, które już rozwiązali. Eksperymenty projektuję i prowadzę na holenderskim superkomputerze krajowym, z otwartymi modelami do 32 miliardów parametrów.',
+    },
+    scenes: {
+      name: 'Rekonstrukcja 3D z niewielu ujęć',
+      tag: 'Projekt badawczy, Uniwersytet Amsterdamski',
+      note: 'Odtwarzanie całej sceny wnętrza metodą 3D Gaussian Splatting z zaledwie kilku zdjęć. Generatywne modele obrazu uzupełniają to, czego nie pokazuje żadne zdjęcie, a modele geometryczne pilnują głębi i położenia kamer. Praca obejmuje dostrajanie wielowidokowego modelu dyfuzyjnego o 5 miliardach parametrów, a każda analiza jest zaplanowana, zanim eksperyment ruszy.',
+    },
+    genosen: {
+      name: 'Genosen',
+      tag: 'Founding R&D Lead, od października 2026',
+      note: 'Laboratorium badawcze, które modeluje, jak ludzie czytają. Jego pierwszy model, P/26, tworzy 200 symulowanych czytelników na podstawie opisu odbiorców i przewiduje, gdzie na stronie kieruje się ich uwaga, co jest dla nich jasne i czemu ufają. Prowadzę też badania z udziałem prawdziwych ludzi.',
+    },
+    nebula: {
+      name: 'Vrije Universiteit Amsterdam',
+      tag: 'Asystent badawczy, styczeń do maja 2026',
+      note: 'Nebula, własna platforma uczelni dla otwartych modeli językowych, działająca na kampusie, dzięki czemu dane badawcze zostają na uczelni.',
+    },
+  },
+  industryNote: 'Staże, startupy i praca jako freelancer.',
   industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'Stażysta badawczy AI, InStep, Indie, czerwiec do sierpnia 2026',
       note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
     },
+    beholst: {
+      name: 'Beholst',
+      tag: 'Główny architekt IT, startup, marzec do listopada 2025',
+    },
     ancora: {
       name: 'Ancora Health',
       tag: 'Stażysta AI, lipiec 2024 do lutego 2025',
       note: 'Aplikacja, która odczytuje posiłek z tekstu i zdjęcia, mierzy jego wartość odżywczą i prowadzi dziennik diety.',
+    },
+    gensy: {
+      name: 'Gensy',
+      tag: 'Główny architekt IT, startup fintech, listopad 2022 do lutego 2025',
+      note: 'Projekty fintech, dokumentacja wymagań i zespół programistów.',
+    },
+    freelance: {
+      name: 'Freelance',
+      tag: 'Tworzenie stron i aplikacji, od września 2022',
+      note: 'Strony i aplikacje internetowe dla klientów, w WordPressie albo pisane od zera, oraz pomoc przy IT, które za nimi stoi: zarządzanie bazami danych i pocztą e-mail oraz bieżące wsparcie.',
     },
     combit: {
       name: 'Combit',
@@ -272,6 +301,7 @@ export const pl: Content = {
     start: 'Początek',
     write: 'Napisz',
     commercial: 'Prace na zlecenie',
+    research: 'Doświadczenie badawcze',
     industry: 'Doświadczenie w branży',
     teaching: 'Dydaktyka',
     skills: 'Umiejętności',

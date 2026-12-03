@@ -41,7 +41,11 @@ describe('content', () => {
       const c = content[lang];
       expect(Object.keys(c.works).sort(), lang).toEqual(works.map((w) => w.slug).sort());
       for (const s of site.commercial) expect(c.commercial[s.key], `${lang} ${s.key}`).toBeDefined();
+      for (const s of site.research) expect(c.research[s.key], `${lang} ${s.key}`).toBeDefined();
       for (const s of site.industry) expect(c.industry[s.key], `${lang} ${s.key}`).toBeDefined();
+      // and nothing written that the page never shows
+      expect(Object.keys(c.research).sort(), lang).toEqual(site.research.map((s) => s.key).sort());
+      expect(Object.keys(c.industry).sort(), lang).toEqual(site.industry.map((s) => s.key).sort());
     }
   });
 

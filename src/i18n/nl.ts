@@ -26,15 +26,7 @@ export const nl: Content = {
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
         'Fruitport High School, Michigan, 2019 tot 2020, uitwisselingsjaar',
         'Technische school nr. 4, Boleslawiec, 2018 tot 2022, eerste van de lichting',
-      ],
-    },
-    {
-      label: 'Ervaring',
-      items: [
-        'Founding R&D Lead, Genosen, sinds 2026',
-        'Onderzoeks- en onderwijsassistent, Vrije Universiteit Amsterdam, 2024 tot 2027',
-        'Chief IT Architect bij twee startups, Gensy, 2022 tot 2025, en Beholst, 2025',
-        'Freelance webontwikkeling, sinds 2022',
+        'Staatsmuziekschool, Boleslawiec, trompet, 2014 tot 2019, afgerond met onderscheiding',
       ],
     },
     {
@@ -155,17 +147,54 @@ export const nl: Content = {
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
   portraitAlt: 'Portret van Slawomir Meczynski',
-  industryNote: 'Stages en functies bij bedrijven.',
+  researchNote: 'Onderzoeksprojecten en -functies, aan universiteiten en in een lab.',
+  research: {
+    robots: {
+      name: 'Embodied AI',
+      tag: 'Onderzoeksproject, Universiteit van Amsterdam, sinds oktober 2026',
+      note: 'Agents op basis van taalmodellen die programma\'s schrijven om robotarmen aan te sturen. Nadat ik een bestaand systeem in simulatie had gereproduceerd en een eigen uitbreiding ervan had getest, onderzoek ik nu hoe zulke agents kunnen leren van taken die ze eerder hebben opgelost. Ik ontwerp en draai de experimenten op de nationale supercomputer, met open modellen tot 32 miljard parameters.',
+    },
+    scenes: {
+      name: '3D-reconstructie uit weinig beelden',
+      tag: 'Onderzoeksproject, Universiteit van Amsterdam',
+      note: 'Een complete binnenruimte reconstrueren met 3D Gaussian Splatting uit maar een handvol foto\'s. Generatieve beeldmodellen vullen aan wat geen enkele foto laat zien, geometrische modellen houden de diepte en de cameraposities juist. Het werk omvat het finetunen van een multiview-diffusiemodel met 5 miljard parameters, en elke analyse ligt vast voordat het experiment draait.',
+    },
+    genosen: {
+      name: 'Genosen',
+      tag: 'Founding R&D Lead, sinds oktober 2026',
+      note: 'Een onderzoekslab dat modelleert hoe mensen lezen. Het eerste model, P/26, bouwt uit een beschrijving van een doelgroep 200 gesimuleerde lezers en voorspelt waar hun aandacht op een pagina naartoe gaat, wat ze duidelijk vinden en wat ze vertrouwen. Daarnaast doe ik onderzoek met echte mensen.',
+    },
+    nebula: {
+      name: 'Vrije Universiteit Amsterdam',
+      tag: 'Onderzoeksassistent, januari tot mei 2026',
+      note: 'Nebula, het eigen platform van de universiteit voor open taalmodellen, gehost op de campus zodat onderzoeksdata binnen de universiteit blijven.',
+    },
+  },
+  industryNote: 'Stages, startups en freelancewerk.',
   industry: {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI-onderzoeksstagiair, InStep, India, juni tot augustus 2026',
       note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
     },
+    beholst: {
+      name: 'Beholst',
+      tag: 'Chief IT Architect, startup, maart tot november 2025',
+    },
     ancora: {
       name: 'Ancora Health',
       tag: 'AI-stagiair, juli 2024 tot februari 2025',
       note: 'Een applicatie die een maaltijd uit tekst en een foto leest, de voedingswaarde bepaalt en het dagelijkse dieet bijhoudt.',
+    },
+    gensy: {
+      name: 'Gensy',
+      tag: 'Chief IT Architect, fintech-startup, november 2022 tot februari 2025',
+      note: 'Fintech-projecten, requirementsdocumentatie en een ontwikkelteam.',
+    },
+    freelance: {
+      name: 'Freelance',
+      tag: 'Web- en appontwikkeling, sinds september 2022',
+      note: 'Websites en webapps voor klanten, gebouwd in WordPress of vanaf nul, en hulp bij de IT erachter: databasebeheer, e-mailbeheer en dagelijkse ondersteuning.',
     },
     combit: {
       name: 'Combit',
@@ -272,6 +301,7 @@ export const nl: Content = {
     start: 'Begin',
     write: 'Schrijf',
     commercial: 'Werk in opdracht',
+    research: 'Onderzoekservaring',
     industry: 'Ervaring in de industrie',
     teaching: 'Onderwijs',
     skills: 'Vaardigheden',

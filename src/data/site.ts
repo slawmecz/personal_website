@@ -8,7 +8,18 @@ export const site = {
   email: 'slaw.mecz@gmail.com',
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
-  industry: [{ key: 'infosys' }, { key: 'ancora' }, { key: 'combit' }, { key: 'amma' }, { key: 'vanbelkum' }],
+  research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
+  // newest first, by the month each one started
+  industry: [
+    { key: 'infosys' },
+    { key: 'beholst' },
+    { key: 'ancora' },
+    { key: 'gensy' },
+    { key: 'freelance' },
+    { key: 'combit' },
+    { key: 'amma' },
+    { key: 'vanbelkum' },
+  ],
   commercial: [
     {
       key: 'magnes',

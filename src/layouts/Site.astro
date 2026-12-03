@@ -198,6 +198,7 @@ const profile = {
         <ul>
           <li><a href="#top">{ui.start}</a></li>
           <li><a href="#works">{ui.works}</a></li>
+          <li><a href="#research">{ui.research}</a></li>
           <li><a href="#industry">{ui.industry}</a></li>
           <li><a href="#teaching">{ui.teaching}</a></li>
           <li><a href="#skills">{ui.skills}</a></li>
@@ -287,6 +288,34 @@ const profile = {
 
       <div class="band">
         <div class="page">
+      <section class="listing" id="research">
+        <details class="fold-band">
+          <summary>
+            <h2>{ui.research}</h2>
+            <span class="fold-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="band-body">
+        <p class="listing-note">{c.researchNote}</p>
+        <ul class="listing-list">
+          {
+            site.research.map((s) => {
+              const t = c.research[s.key];
+              return (
+                <li>
+                  <p class="listing-head">
+                    <span class="listing-name">{t.name}</span>
+                    <span class="mono">{t.tag}</span>
+                  </p>
+                  <p class="listing-text">{t.note}</p>
+                </li>
+              );
+            })
+          }
+        </ul>
+          </div>
+        </details>
+      </section>
+
       <section class="listing" id="industry">
         <details class="fold-band">
           <summary>
@@ -305,7 +334,7 @@ const profile = {
                     <span class="listing-name">{t.name}</span>
                     <span class="mono">{t.tag}</span>
                   </p>
-                  <p class="listing-text">{t.note}</p>
+                  {t.note && <p class="listing-text">{t.note}</p>}
                 </li>
               );
             })

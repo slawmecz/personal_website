@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { labelProblems, plotStates, scrollThrough } from './helpers';
 
 const pages = [
@@ -94,19 +94,44 @@ test('menu links reach their sections', async ({ page }) => {
   await expect(page.locator('#contact')).toBeInViewport();
 });
 
+// wait until the page has stopped scrolling
+const settled = async (page: Page) => {
+  await expect
+    .poll(async () => {
+      const a = await page.evaluate(() => window.scrollY);
+      await page.waitForTimeout(150);
+      return a === (await page.evaluate(() => window.scrollY));
+    })
+    .toBe(true);
+};
+
 test('the menu of sections takes you anywhere', async ({ page }) => {
   await page.goto('/');
   await page.locator('#works').scrollIntoViewIfNeeded();
   const btn = page.locator('.burger');
   await expect(btn).toBeVisible();
-  for (const id of ['skills', 'teaching', 'brief', 'works']) {
+  // up and down the page, so that an open section above or below has to close on the way
+  for (const id of ['skills', 'research', 'teaching', 'industry', 'brief', 'works']) {
     await btn.click();
     await expect(page.locator('#sections')).toBeVisible();
     await page.locator(`#sections a[href="#${id}"]`).click();
     await expect(page.locator('#sections')).toBeHidden();
     await expect(page.locator(`#${id}`)).toBeInViewport();
     const fold = page.locator(`#${id} details.fold-band`);
-    if (await fold.count()) await expect(fold).toHaveAttribute('open', '');
+    const isFold = (await fold.count()) > 0;
+    if (isFold) {
+      await expect(fold).toHaveAttribute('open', '');
+      // the others closed on the way
+      await expect(page.locator('details.fold-band[open]')).toHaveCount(1);
+    }
+    // the section lands below the top bar, not under it; a dark section right below it
+    await settled(page);
+    const [top, bar] = await page.evaluate(
+      (sel) => [document.querySelector(sel)!.getBoundingClientRect().top, document.querySelector('.top')!.getBoundingClientRect().bottom],
+      `#${id}`,
+    );
+    expect(top, id).toBeGreaterThanOrEqual(bar - 1);
+    if (isFold) expect(top, id).toBeLessThan(bar + 40);
   }
   await btn.click();
   await page.keyboard.press('Escape');
@@ -215,19 +240,66 @@ test.describe('the e-mail address on a touch screen', () => {
   });
 });
 
-test('the dark sections open one at a time', async ({ page }) => {
+test('the dark sections open one at a time and move the page only as much as they must', async ({ page }) => {
   await page.goto('/');
   const folds = page.locator('details.fold-band');
-  await expect(folds).toHaveCount(4);
-  for (const i of [0, 1, 2, 3]) await expect(folds.nth(i)).not.toHaveAttribute('open', '');
-  await folds.nth(0).locator('summary').click();
-  await expect(folds.nth(0)).toHaveAttribute('open', '');
-  await expect(folds.nth(0).locator('.listing-name').first()).toBeVisible();
-  await folds.nth(2).locator('summary').click();
-  await expect(folds.nth(2)).toHaveAttribute('open', '');
-  await expect.poll(() => folds.nth(0).evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
-  // the title that was clicked is still on screen
-  await expect(folds.nth(2).locator('summary')).toBeInViewport();
-  await folds.nth(2).locator('summary').click();
-  await expect.poll(() => folds.nth(2).evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
+  await expect(folds).toHaveCount(5);
+  for (let i = 0; i < 5; i++) await expect(folds.nth(i)).not.toHaveAttribute('open', '');
+  const title = (i: number) => folds.nth(i).locator('summary');
+  const isOpen = (i: number) => folds.nth(i).evaluate((d) => (d as HTMLDetailsElement).open);
+
+  // put a title at a given height on the screen, without smooth scrolling
+  const place = (i: number, at: number) =>
+    title(i).evaluate((s, share) => {
+      const root = document.documentElement;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY - share * window.innerHeight);
+      root.style.scrollBehavior = '';
+    }, at);
+  // click a title and follow it, and the scroll position, through every painted frame for 1.5 s
+  const clickAndFollow = async (i: number) => {
+    await title(i).evaluate((s) => {
+      const w = window as unknown as { track: number[][] };
+      w.track = [[window.scrollY, s.getBoundingClientRect().top]];
+      const t0 = performance.now();
+      const frame = () => {
+        setTimeout(() => w.track.push([window.scrollY, s.getBoundingClientRect().top]), 0);
+        if (performance.now() - t0 < 1500) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await title(i).click();
+    await page.waitForTimeout(1800);
+    const track = await page.evaluate(() => (window as unknown as { track: number[][] }).track);
+    const [y0, top0] = track[0];
+    const [y1, top1] = track[track.length - 1];
+    return { scrolled: y1 - y0, top0, top1, highest: Math.min(...track.map((t) => t[1])), lowest: Math.max(...track.map((t) => t[1])) };
+  };
+  const line = await page.evaluate(() => document.querySelector('.top')!.getBoundingClientRect().bottom + parseFloat(getComputedStyle(document.documentElement).fontSize));
+
+  // with nothing else open, opening a section moves nothing
+  await place(1, 0.4);
+  const first = await clickAndFollow(1);
+  expect(await isOpen(1)).toBe(true);
+  expect(Math.abs(first.scrolled)).toBeLessThanOrEqual(1);
+  expect(first.highest).toBeGreaterThanOrEqual(first.top0 - 1);
+  expect(first.lowest).toBeLessThanOrEqual(first.top0 + 1);
+
+  // the open section above closes while the next one opens: the clicked title rises with the page,
+  // never under the top bar, and the page scrolls only as far as needed to keep it there
+  await place(2, 0.4);
+  const above = await folds.nth(1).locator('.band-body').evaluate((b) => (b as HTMLElement).offsetHeight);
+  const second = await clickAndFollow(2);
+  expect(await isOpen(2)).toBe(true);
+  expect(await isOpen(1)).toBe(false);
+  const floor = Math.min(second.top0, line);
+  expect(second.highest).toBeGreaterThanOrEqual(floor - 2);
+  expect(Math.abs(second.top1 - Math.max(floor, second.top0 - above))).toBeLessThanOrEqual(2);
+  expect(Math.abs(second.scrolled + Math.max(0, above - (second.top0 - floor)))).toBeLessThanOrEqual(2);
+
+  // closing it again leaves its title where it is
+  const third = await clickAndFollow(2);
+  expect(await isOpen(2)).toBe(false);
+  expect(Math.abs(third.scrolled)).toBeLessThanOrEqual(1);
+  expect(Math.abs(third.top1 - third.top0)).toBeLessThanOrEqual(1);
 });
