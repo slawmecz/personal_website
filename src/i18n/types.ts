@@ -25,6 +25,8 @@ export interface Content {
   industryNote: string;
   industry: Record<string, { name: string; tag: string; note: string }>;
   teaching: { intro: string; courses: { name: string; text: string }[] };
+  skillsNote: string;
+  skills: { label: string; items: string[] }[];
   commercialNote: string;
   commercial: Record<
     string,
@@ -40,6 +42,7 @@ export interface Content {
     commercial: string;
     industry: string;
     teaching: string;
+    skills: string;
     now: string;
     abstract: string;
     plotted: string;

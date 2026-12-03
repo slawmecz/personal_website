@@ -32,7 +32,7 @@ export const pl: Content = {
       label: 'Doświadczenie',
       items: [
         'Founding R&D Lead, Genosen, od 2026',
-        'Asystent badawczy i dydaktyczny, Vrije Universiteit Amsterdam, 2024 do 2026',
+        'Asystent badawczy i dydaktyczny, Vrije Universiteit Amsterdam, 2024 do 2027',
         'Główny architekt IT w dwóch startupach: Gensy, 2022 do 2025, i Beholst, 2025',
         'Tworzenie stron internetowych na zlecenie, od 2022',
       ],
@@ -75,7 +75,7 @@ export const pl: Content = {
     },
   },
   teaching: {
-    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, kwiecień 2024 do listopada 2025. W każdym kursie jedna rzecz, z którą chciałem, by studenci wyszli.',
+    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, 2024 do 2027. W każdym kursie jedna rzecz, z którą chciałem, by studenci wyszli.',
     courses: [
       { name: 'Uczenie maszynowe', text: 'Że model to zgadywanie z budżetem: co może zobaczyć, co musi zapomnieć i po czym poznać, że tylko zapamiętuje.' },
       { name: 'Struktury danych i algorytmy dla AI', text: 'Że kształt nadany danym decyduje o tym, o co można je zapytać; lista, kopiec i graf to trzy różne pytania.' },
@@ -84,6 +84,41 @@ export const pl: Content = {
       { name: 'Etyka AI', text: 'Że system żyje wśród ludzi, więc pytanie nigdy nie brzmi tylko, czy działa, ale dla kogo i czyim kosztem.' },
     ],
   },
+  skillsNote: 'To, z czego zbudowane są powyższe projekty, i to, co obejmowały kursy na VU Amsterdam i Uniwersytecie Amsterdamskim.',
+  skills: [
+    {
+      label: 'Statystyka i uczenie maszynowe',
+      items: ['wnioskowanie bayesowskie', 'estymacja największej wiarygodności i maksimum a posteriori', 'regresja liniowa i logistyczna', 'regularyzacja, wybór modelu i kompromis obciążenia i wariancji', 'metody jądrowe i maszyny wektorów nośnych', 'procesy Gaussa', 'modele mieszane i algorytm EM', 'analiza składowych głównych', 'drzewa decyzyjne, lasy losowe i boosting', 'grupowanie k-średnich', 'testy hipotez z korektą na wielokrotne porównania', 'efektywna ranga i analiza spektralna macierzy wag', 'eksperymenty w parach ziaren losowych'],
+    },
+    {
+      label: 'Uczenie głębokie',
+      items: ['propagacja wsteczna, SGD i Adam', 'sieci splotowe (ResNet, Inception, DenseNet)', 'uwaga i transformery', 'transformery wizyjne', 'grafowe sieci neuronowe', 'kontrastowe uczenie samonadzorowane', 'autoenkodery i modele generatywne', 'destylacja wiedzy', 'sieci ekwiwariantne', 'regularyzacja spektralna', 'trening w PyTorch, TensorFlow i Keras'],
+    },
+    {
+      label: 'Język',
+      items: ['n-gramowe i neuronowe modele języka', 'osadzenia słów', 'tagowanie części mowy i parsowanie', 'semantyka dystrybucyjna i kompozycyjna', 'rozpoznawanie nazw własnych i analiza wydźwięku', 'tłumaczenie maszynowe i streszczanie', 'duże modele językowe, pretrening i dostrajanie', 'interpretowalność modeli języka', 'pamięć długoterminowa agentów z bazami wektorowymi', 'moderacja treści i filtrowanie bezpieczeństwa'],
+    },
+    {
+      label: 'Widzenie',
+      items: ['filtrowanie obrazu, krawędzie i narożniki', 'przepływ optyczny', 'stereo, struktura z ruchu i kształt z X', 'detekcja i segmentacja obiektów', 'wyszukiwanie obrazów', 'śledzenie punktów dłoni', 'spektrogramy jako obrazy', '3D Gaussian splatting'],
+    },
+    {
+      label: 'Wyszukiwanie, logika i ewolucja',
+      items: ['grafy wiedzy i przewidywanie połączeń', 'wyszukiwanie informacji i systemy rekomendacji', 'rekomendacja generatywna z identyfikatorami semantycznymi', 'logika doksastyczna i modalna', 'Prolog', 'algorytmy ewolucyjne', 'struktury danych i algorytmy', 'systemy wieloagentowe'],
+    },
+    {
+      label: 'Inżynieria',
+      items: ['Python', 'C++', 'R', 'SQL i PostgreSQL z pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro i Next.js', 'systemy AI gotowe do produkcji: wdrażanie, monitorowanie, odtwarzalność'],
+    },
+    {
+      label: 'AI i społeczeństwo',
+      items: ['unijny AI Act i prawo dla AI', 'etyka i filozofia AI w społeczeństwie', 'prywatność i nadzór, badane w terenie', 'rachunek emisji eksperymentów'],
+    },
+    {
+      label: 'Języki',
+      items: ['polski, ojczysty', 'angielski, C2', 'niderlandzki, B1'],
+    },
+  ],
   commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
   commercial: {
     magnes: {
@@ -125,6 +160,7 @@ export const pl: Content = {
     commercial: 'Prace na zlecenie',
     industry: 'Doświadczenie w branży',
     teaching: 'Dydaktyka',
+    skills: 'Umiejętności',
     now: 'Teraz',
     abstract: 'Oryginalny abstrakt',
     plotted: 'Wykreślone w twojej przeglądarce dwoma pisakami: czarnym 0,3 mm i czerwonym 0,5 mm.',

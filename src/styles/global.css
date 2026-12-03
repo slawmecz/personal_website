@@ -802,6 +802,15 @@ html.js .plot:not([data-state]) .pen-head {
   color: var(--paper);
 }
 
+.skills .listing-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.skills .listing-text {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 /* in brief and contact */
 
 .brief {
@@ -1242,7 +1251,8 @@ html.js .plot:not([data-state]) .pen-head {
     gap: 0.3rem;
   }
 
-  .band .listing-list {
+  .band .listing-list,
+  .skills .listing-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1329,7 +1339,8 @@ html.js .plot:not([data-state]) .pen-head {
   }
 
   .listing-list,
-  .band .listing-list {
+  .band .listing-list,
+  .skills .listing-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }

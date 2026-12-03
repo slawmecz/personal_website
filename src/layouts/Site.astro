@@ -274,6 +274,23 @@ const person = {
         </ul>
       </section>
 
+      <section class="listing skills" id="skills">
+        <h2 class="mono">{ui.skills}</h2>
+        <p class="listing-note">{c.skillsNote}</p>
+        <ul class="listing-list">
+          {
+            c.skills.map((g) => (
+              <li>
+                <p class="listing-head">
+                  <span class="listing-name">{g.label}</span>
+                </p>
+                <p class="listing-text">{g.items.join(', ')}.</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
       <section class="listing" id="commissions">
         <h2 class="mono">{ui.commercial}</h2>
         <p class="listing-note">{c.commercialNote}</p>

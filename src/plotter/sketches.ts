@@ -27,6 +27,7 @@ interface GEdge {
   pen?: Pen;
   dashed?: boolean;
   at?: number;
+  below?: boolean;
 }
 
 const nodeRadius: Record<NodeKind, number> = { me: 15, hub: 7, place: 6, subject: 6.5, open: 11 };
@@ -36,7 +37,7 @@ const wideNodes: GNode[] = [
 
   // study
   { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 516, ly: 229 },
-  { id: 'uva', kind: 'place', x: 610, y: 140, label: 'University of Amsterdam', lx: 444, ly: 110 },
+  { id: 'uva', kind: 'place', x: 610, y: 140, label: 'University of Amsterdam', lx: 444, ly: 104 },
   { id: 'dist', kind: 'subject', x: 700, y: 25, label: 'distillation', lx: 712, ly: 29 },
   { id: 'rl', kind: 'subject', x: 690, y: 60, label: 'reinforcement learning', lx: 702, ly: 64 },
   { id: 'adl', kind: 'subject', x: 690, y: 90, label: 'advanced deep learning', lx: 702, ly: 94 },
@@ -45,10 +46,10 @@ const wideNodes: GNode[] = [
   { id: 'ir', kind: 'subject', x: 690, y: 180, label: 'information retrieval', lx: 702, ly: 184 },
   { id: 'safe', kind: 'subject', x: 690, y: 210, label: 'safe data', lx: 702, ly: 214 },
   { id: 'rec', kind: 'subject', x: 690, y: 240, label: 'recommender systems', lx: 702, ly: 244 },
-  { id: 'gs', kind: 'subject', x: 690, y: 320, label: '3DGS, thesis', lx: 704, ly: 324 },
-  { id: 'snu', kind: 'place', x: 420, y: 80, label: 'Seoul National University', lx: 438, ly: 90 },
-  { id: 'gest', kind: 'subject', x: 290, y: 15, label: 'gestures', lx: 276, ly: 19, anchor: 'end' },
-  { id: 'priv', kind: 'subject', x: 540, y: 40, label: 'privacy', lx: 554, ly: 44 },
+  { id: 'gs', kind: 'subject', x: 690, y: 270, label: '3DGS', lx: 702, ly: 274 },
+  { id: 'snu', kind: 'place', x: 410, y: 70, label: 'Seoul National University', lx: 428, ly: 88 },
+  { id: 'gest', kind: 'subject', x: 285, y: 12, label: 'gestures', lx: 271, ly: 16, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 530, y: 32, label: 'privacy', lx: 544, ly: 36 },
   { id: 'vu', kind: 'place', x: 330, y: 130, label: 'VU Amsterdam', lx: 316, ly: 146, anchor: 'end' },
   { id: 'kg', kind: 'subject', x: 205, y: 70, label: 'knowledge graphs', lx: 191, ly: 74, anchor: 'end' },
   { id: 'mi', kind: 'place', x: 600, y: 345, label: 'Fruitport, Michigan', lx: 614, ly: 349 },
@@ -81,9 +82,9 @@ const wideNodes: GNode[] = [
 
   // work
   { id: 'work', kind: 'hub', x: 545, y: 395, label: 'work', lx: 533, ly: 413, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 655, y: 395, label: 'Genosen', lx: 665, ly: 383 },
+  { id: 'gen', kind: 'place', x: 655, y: 395, label: 'Genosen', lx: 665, ly: 377 },
   { id: 'unc', kind: 'subject', x: 755, y: 435, label: 'uncertainty', lx: 769, ly: 439 },
-  { id: 'inf', kind: 'place', x: 635, y: 465, label: 'Infosys', lx: 649, ly: 466 },
+  { id: 'inf', kind: 'place', x: 635, y: 465, label: 'Infosys', lx: 649, ly: 461 },
   { id: 'mem', kind: 'subject', x: 735, y: 505, label: 'agent memory', lx: 749, ly: 509 },
   { id: 'free', kind: 'subject', x: 575, y: 485, label: 'freelance', lx: 575, ly: 507, anchor: 'middle' },
 
@@ -92,12 +93,12 @@ const wideNodes: GNode[] = [
 
 const wideEdges: GEdge[] = [
   { a: 'me', b: 'study' },
-  { a: 'study', b: 'vu', label: 'BSc' },
+  { a: 'study', b: 'vu', label: 'AI BSc' },
   { a: 'vu', b: 'kg', label: 'thesis' },
-  { a: 'study', b: 'snu', label: 'exchange' },
+  { a: 'study', b: 'snu', label: 'exchange', at: 0.4 },
   { a: 'snu', b: 'gest', label: 'robot vision' },
   { a: 'snu', b: 'priv', label: 'field study' },
-  { a: 'study', b: 'uva', label: 'MSc, now' },
+  { a: 'study', b: 'uva', label: 'AI MSc, now' },
   { a: 'uva', b: 'dist' },
   { a: 'uva', b: 'rl' },
   { a: 'uva', b: 'adl' },
@@ -106,7 +107,7 @@ const wideEdges: GEdge[] = [
   { a: 'uva', b: 'ir' },
   { a: 'uva', b: 'safe' },
   { a: 'uva', b: 'rec' },
-  { a: 'uva', b: 'gs' },
+  { a: 'uva', b: 'gs', label: 'thesis', below: true },
   { a: 'study', b: 'mi', label: 'exchange year' },
   { a: 'study', b: 'bol', label: 'high school', at: 0.52 },
 
@@ -147,8 +148,8 @@ const tallNodes: GNode[] = [
   { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 212, ly: 246 },
 
   { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
-  { id: 'uva', kind: 'place', x: 320, y: 110, label: 'UvA', lx: 334, ly: 114 },
-  { id: 'dist', kind: 'subject', x: 300, y: 40, label: 'distillation', lx: 300, ly: 20, anchor: 'middle' },
+  { id: 'uva', kind: 'place', x: 340, y: 95, label: 'UvA', lx: 354, ly: 99 },
+  { id: 'dist', kind: 'subject', x: 290, y: 40, label: 'distillation', lx: 290, ly: 20, anchor: 'middle' },
   { id: 'sym', kind: 'subject', x: 340, y: 58, label: 'symmetry', lx: 340, ly: 45, anchor: 'middle' },
   { id: 'gs', kind: 'subject', x: 362, y: 150, label: '3DGS', lx: 362, ly: 170, anchor: 'middle' },
   { id: 'snu', kind: 'place', x: 190, y: 95, label: 'SNU', lx: 176, ly: 99, anchor: 'end' },
@@ -164,7 +165,7 @@ const tallNodes: GNode[] = [
 
   { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobby', lx: 164, ly: 346 },
   { id: 'tr', kind: 'subject', x: 40, y: 400, label: 'trumpet', lx: 40, ly: 382, anchor: 'middle' },
-  { id: 'msch', kind: 'subject', x: 40, y: 445, label: 'music school', lx: 76, ly: 449 },
+  { id: 'msch', kind: 'subject', x: 40, y: 445, label: 'music school', lx: 84, ly: 449 },
   { id: 'orch', kind: 'subject', x: 85, y: 485, label: 'orchestra', lx: 104, ly: 489 },
   { id: 'bands', kind: 'subject', x: 120, y: 525, label: 'bands', lx: 134, ly: 529 },
   { id: 'chess', kind: 'subject', x: 110, y: 400, label: 'chess', lx: 110, ly: 420, anchor: 'middle' },
@@ -182,12 +183,12 @@ const tallNodes: GNode[] = [
 
 const tallEdges: GEdge[] = [
   { a: 'me', b: 'study' },
-  { a: 'study', b: 'vu', label: 'BSc' },
+  { a: 'study', b: 'vu', label: 'AI BSc' },
   { a: 'vu', b: 'kg' },
   { a: 'study', b: 'snu' },
   { a: 'snu', b: 'gest' },
   { a: 'snu', b: 'priv' },
-  { a: 'study', b: 'uva', label: 'MSc' },
+  { a: 'study', b: 'uva', label: 'AI MSc' },
   { a: 'uva', b: 'dist' },
   { a: 'uva', b: 'sym' },
   { a: 'uva', b: 'gs' },
@@ -285,16 +286,15 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void
   if (e.label) {
     let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
     if (deg > 90 || deg < -90) deg += 180;
-    // normal pointing up on screen, so the label sits above the line
-    let nx = -uy;
-    let ny = ux;
-    if (ny > 0) {
-      nx = -nx;
-      ny = -ny;
-    }
+    // move along the direction the letters grow, so they never stand on the line
+    const rad = (deg * Math.PI) / 180;
+    const nx = Math.sin(rad);
+    const ny = -Math.cos(rad);
     const f = e.at ?? 0.5;
-    const mx = x1 + (x2 - x1) * f + nx * 5;
-    const my = y1 + (y2 - y1) * f + ny * 5;
+    // above the line by default; below needs room for the letters
+    const off = e.below ? -14 : 9;
+    const mx = x1 + (x2 - x1) * f + nx * off;
+    const my = y1 + (y2 - y1) * f + ny * off;
     pad.text(mx, my, w(e.label), { kind: 'tag', anchor: 'middle', rotate: deg, pen });
   }
 }

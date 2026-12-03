@@ -32,7 +32,7 @@ export const en: Content = {
       label: 'Experience',
       items: [
         'Founding R&D Lead, Genosen, since 2026',
-        'Research and teaching assistant, Vrije Universiteit Amsterdam, 2024 to 2026',
+        'Research and teaching assistant, Vrije Universiteit Amsterdam, 2024 to 2027',
         'Chief IT Architect at two startups, Gensy, 2022 to 2025, and Beholst, 2025',
         'Freelance web development, since 2022',
       ],
@@ -75,7 +75,7 @@ export const en: Content = {
     },
   },
   teaching: {
-    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, April 2024 to November 2025. In each course, one thing I wanted the students to leave with.',
+    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, 2024 to 2027. In each course, one thing I wanted the students to leave with.',
     courses: [
       { name: 'Machine Learning', text: 'That a model is a guess with a budget: what it may see, what it must forget, and how to tell when it is only memorising.' },
       { name: 'Data Structures and Algorithms for AI', text: 'That the shape you give to data decides what you can ask of it; a list, a heap and a graph are three different questions.' },
@@ -84,6 +84,41 @@ export const en: Content = {
       { name: 'Ethical AI', text: 'That a system lives among people, so the question is never only whether it works, but for whom, and at whose cost.' },
     ],
   },
+  skillsNote: 'What the projects above were built with, and what the courses at VU Amsterdam and the University of Amsterdam covered.',
+  skills: [
+    {
+      label: 'Statistics and machine learning',
+      items: ['Bayesian inference', 'maximum likelihood and maximum a posteriori estimation', 'linear and logistic regression', 'regularisation, model selection and the bias-variance trade-off', 'kernel methods and support vector machines', 'Gaussian processes', 'mixture models and expectation maximisation', 'principal component analysis', 'decision trees, random forests and boosting', 'k-means clustering', 'hypothesis tests with correction for multiple comparisons', 'effective rank and spectral analysis of weight matrices', 'paired-seed experimental design'],
+    },
+    {
+      label: 'Deep learning',
+      items: ['backpropagation, stochastic gradient descent and Adam', 'convolutional networks (ResNet, Inception, DenseNet)', 'attention and transformers', 'vision transformers', 'graph neural networks', 'contrastive self-supervised learning', 'autoencoders and generative models', 'knowledge distillation', 'equivariant networks', 'spectral regularisation', 'training with PyTorch, TensorFlow and Keras'],
+    },
+    {
+      label: 'Language',
+      items: ['n-gram and neural language models', 'word embeddings', 'part-of-speech tagging and parsing', 'distributional and compositional semantics', 'named entity recognition and sentiment analysis', 'machine translation and summarisation', 'large language models, pretraining and alignment', 'interpretability of language models', 'long-term memory for agents with vector stores', 'content moderation and safety filtering'],
+    },
+    {
+      label: 'Vision',
+      items: ['image filtering, edges and corners', 'optical flow', 'stereo, structure from motion and shape from X', 'object detection and segmentation', 'image retrieval', 'hand landmark tracking', 'spectrograms as images', '3D Gaussian splatting'],
+    },
+    {
+      label: 'Search, logic and evolution',
+      items: ['knowledge graphs and link prediction', 'information retrieval and recommender systems', 'generative recommendation with semantic identifiers', 'doxastic and modal logic', 'Prolog', 'evolutionary algorithms', 'data structures and algorithms', 'multi-agent systems'],
+    },
+    {
+      label: 'Engineering',
+      items: ['Python', 'C++', 'R', 'SQL and PostgreSQL with pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro and Next.js', 'production-ready AI systems: deployment, monitoring, reproducibility'],
+    },
+    {
+      label: 'AI and society',
+      items: ['the EU AI Act and law for AI', 'ethics and philosophy of AI in society', 'privacy and surveillance, studied in the field', 'carbon accounting of experiments'],
+    },
+    {
+      label: 'Languages',
+      items: ['Polish, native', 'English, C2', 'Dutch, B1'],
+    },
+  ],
   commercialNote: 'A few examples of work for clients since 2022, alongside the research.',
   commercial: {
     magnes: {
@@ -125,6 +160,7 @@ export const en: Content = {
     commercial: 'Commissioned work',
     industry: 'Industry experience',
     teaching: 'Teaching',
+    skills: 'Skills',
     now: 'Now',
     abstract: 'Original abstract',
     plotted: 'Plotted in your browser with two pens: black 0.3 mm, red 0.5 mm.',

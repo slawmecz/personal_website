@@ -32,7 +32,7 @@ export const nl: Content = {
       label: 'Ervaring',
       items: [
         'Founding R&D Lead, Genosen, sinds 2026',
-        'Onderzoeks- en onderwijsassistent, Vrije Universiteit Amsterdam, 2024 tot 2026',
+        'Onderzoeks- en onderwijsassistent, Vrije Universiteit Amsterdam, 2024 tot 2027',
         'Chief IT Architect bij twee startups, Gensy, 2022 tot 2025, en Beholst, 2025',
         'Freelance webontwikkeling, sinds 2022',
       ],
@@ -75,7 +75,7 @@ export const nl: Content = {
     },
   },
   teaching: {
-    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, april 2024 tot november 2025. In elk vak één ding dat ik de studenten wilde meegeven.',
+    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, 2024 tot 2027. In elk vak één ding dat ik de studenten wilde meegeven.',
     courses: [
       { name: 'Machine Learning', text: 'Dat een model een gok met een budget is: wat het mag zien, wat het moet vergeten, en hoe je merkt dat het alleen uit het hoofd leert.' },
       { name: 'Data Structures and Algorithms for AI', text: 'Dat de vorm die je aan data geeft bepaalt wat je eraan kunt vragen; een lijst, een heap en een graaf zijn drie verschillende vragen.' },
@@ -84,6 +84,41 @@ export const nl: Content = {
       { name: 'Ethical AI', text: 'Dat een systeem tussen mensen leeft, dus de vraag is nooit alleen of het werkt, maar voor wie, en ten koste van wie.' },
     ],
   },
+  skillsNote: 'Waarmee de projecten hierboven zijn gebouwd, en wat de vakken aan de VU Amsterdam en de Universiteit van Amsterdam behandelden.',
+  skills: [
+    {
+      label: 'Statistiek en machine learning',
+      items: ['Bayesiaanse inferentie', 'maximum likelihood en maximum a posteriori schatting', 'lineaire en logistische regressie', 'regularisatie, modelselectie en de bias-variance afweging', 'kernelmethoden en support vector machines', 'Gaussische processen', 'mengmodellen en expectation maximisation', 'principale componentenanalyse', 'beslisbomen, random forests en boosting', 'k-means clustering', 'hypothesetoetsen met correctie voor meervoudige vergelijkingen', 'effectieve rang en spectrale analyse van gewichtsmatrices', 'experimenten met gepaarde seeds'],
+    },
+    {
+      label: 'Deep learning',
+      items: ['backpropagation, stochastic gradient descent en Adam', 'convolutionele netwerken (ResNet, Inception, DenseNet)', 'attention en transformers', 'vision transformers', 'graph neural networks', 'contrastief zelfgesuperviseerd leren', 'autoencoders en generatieve modellen', 'kennisdistillatie', 'equivariante netwerken', 'spectrale regularisatie', 'trainen met PyTorch, TensorFlow en Keras'],
+    },
+    {
+      label: 'Taal',
+      items: ['n-gram en neurale taalmodellen', 'woordembeddings', 'woordsoorttagging en parsing', 'distributionele en compositionele semantiek', 'herkenning van benoemde entiteiten en sentimentanalyse', 'machinevertaling en samenvatting', 'grote taalmodellen, pretraining en alignment', 'interpreteerbaarheid van taalmodellen', 'langetermijngeheugen voor agents met vectoropslag', 'contentmoderatie en veiligheidsfilters'],
+    },
+    {
+      label: 'Beeld',
+      items: ['beeldfiltering, randen en hoeken', 'optical flow', 'stereo, structure from motion en shape from X', 'objectdetectie en segmentatie', 'beeldretrieval', 'volgen van handpunten', 'spectrogrammen als beelden', '3D Gaussian splatting'],
+    },
+    {
+      label: 'Zoeken, logica en evolutie',
+      items: ['kennisgrafen en linkvoorspelling', 'information retrieval en aanbevelingssystemen', 'generatieve aanbeveling met semantische identifiers', 'doxastische en modale logica', 'Prolog', 'evolutionaire algoritmen', 'datastructuren en algoritmen', 'multi-agent systemen'],
+    },
+    {
+      label: 'Engineering',
+      items: ['Python', 'C++', 'R', 'SQL en PostgreSQL met pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro en Next.js', 'productieklare AI-systemen: deployment, monitoring, reproduceerbaarheid'],
+    },
+    {
+      label: 'AI en samenleving',
+      items: ['de Europese AI Act en recht voor AI', 'ethiek en filosofie van AI in de samenleving', 'privacy en toezicht, bestudeerd in het veld', 'CO2-boekhouding van experimenten'],
+    },
+    {
+      label: 'Talen',
+      items: ['Pools, moedertaal', 'Engels, C2', 'Nederlands, B1'],
+    },
+  ],
   commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',
   commercial: {
     magnes: {
@@ -125,6 +160,7 @@ export const nl: Content = {
     commercial: 'Werk in opdracht',
     industry: 'Ervaring in de industrie',
     teaching: 'Onderwijs',
+    skills: 'Vaardigheden',
     now: 'Nu',
     abstract: 'Oorspronkelijke samenvatting',
     plotted: 'Getekend in je browser met twee pennen: zwart 0,3 mm, rood 0,5 mm.',
