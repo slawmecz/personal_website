@@ -90,7 +90,13 @@ for (const p of pages) {
 
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.top-inner a[href="#contact"]').click();
+  const top = page.locator('.top-inner a[href="#contact"]');
+  if (await top.isVisible()) await top.click();
+  else {
+    // phones keep only Email in the top row; Contact is in the menu of sections
+    await page.locator('.burger').click();
+    await page.locator('#sections a[href="#contact"]').click();
+  }
   await expect(page.locator('#contact')).toBeInViewport();
 });
 
