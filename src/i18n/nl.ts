@@ -44,7 +44,7 @@ export const nl: Content = {
     text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin, en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
   },
   heroCaption:
-    'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is nog niet getekend.',
+    'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is een voorspelling: schrijf me en ze wordt een feit.',
   portraitAlt: 'Portret van Slawomir Meczynski',
   industryNote: 'Stages en functies bij bedrijven.',
   industry: {
@@ -75,7 +75,7 @@ export const nl: Content = {
     },
   },
   teaching: {
-    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, april 2024 tot november 2025. Vijf vakken, en in elk één ding dat ik de studenten wilde meegeven.',
+    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, april 2024 tot november 2025. In elk vak één ding dat ik de studenten wilde meegeven.',
     courses: [
       { name: 'Machine Learning', text: 'Dat een model een gok met een budget is: wat het mag zien, wat het moet vergeten, en hoe je merkt dat het alleen uit het hoofd leert.' },
       { name: 'Data Structures and Algorithms for AI', text: 'Dat de vorm die je aan data geeft bepaalt wat je eraan kunt vragen; een lijst, een heap en een graaf zijn drie verschillende vragen.' },
@@ -89,12 +89,12 @@ export const nl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Relatiebemiddelingsbureau, Polen, 2025 tot 2026',
-      note: 'Een relatiebemiddelingsbureau in Polen, al ruim twintig jaar actief. Ik bouwde zijn vier sites: een visitekaartje, de zoeker voor het aanbod, een landingspagina met de pakketten en de pagina van de discrete dienst.',
+      note: 'Een relatiebemiddelingsbureau in Polen, al ruim twintig jaar actief. Ik bouwde zijn vier sites: een visitekaartje, de zoeker voor het aanbod, een landingspagina met de pakketten en de pagina van de VIP-dienst.',
       sites: {
         search: 'Zoeker voor het aanbod van het bureau',
         card: 'Visitekaartje',
         landing: 'Landingspagina met diensten en pakketten',
-        discreet: 'Discrete dienst, met een inschrijfformulier',
+        vip: 'VIP-dienst, met een inschrijfformulier',
       },
     },
     arawashi: {

@@ -44,7 +44,7 @@ export const pl: Content = {
     text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego, a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
   },
   heroCaption:
-    'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana jeszcze nie jest narysowana.',
+    'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana to przewidywanie: napisz do mnie, a stanie się faktem.',
   portraitAlt: 'Portret: Slawomir Meczynski',
   industryNote: 'Staże i role w firmach.',
   industry: {
@@ -75,7 +75,7 @@ export const pl: Content = {
     },
   },
   teaching: {
-    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, kwiecień 2024 do listopada 2025. Pięć kursów i w każdym jedna rzecz, z którą chciałem, by studenci wyszli.',
+    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, kwiecień 2024 do listopada 2025. W każdym kursie jedna rzecz, z którą chciałem, by studenci wyszli.',
     courses: [
       { name: 'Uczenie maszynowe', text: 'Że model to zgadywanie z budżetem: co może zobaczyć, co musi zapomnieć i po czym poznać, że tylko zapamiętuje.' },
       { name: 'Struktury danych i algorytmy dla AI', text: 'Że kształt nadany danym decyduje o tym, o co można je zapytać; lista, kopiec i graf to trzy różne pytania.' },
@@ -89,12 +89,12 @@ export const pl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
-      note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego cztery strony: wizytówkę, wyszukiwarkę ofert, stronę z pakietami i stronę usługi dyskretnej.',
+      note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego cztery strony: wizytówkę, wyszukiwarkę ofert, stronę z pakietami i stronę usługi VIP.',
       sites: {
         search: 'Wyszukiwarka ofert biura',
         card: 'Wizytówka',
         landing: 'Strona z ofertą usług i pakietów',
-        discreet: 'Usługa dyskretna, z formularzem zgłoszeniowym',
+        vip: 'Usługa VIP, z formularzem zgłoszeniowym',
       },
     },
     arawashi: {

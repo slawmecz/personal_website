@@ -18,7 +18,7 @@ export const site = {
         { key: 'card', href: 'https://kojarzeniepar.pl/', code: 'https://github.com/slawmecz/perfect-match' },
         { key: 'landing', href: 'https://swatanie.pl/', code: 'https://github.com/slawmecz/interactive-matchmaking-website' },
         {
-          key: 'discreet',
+          key: 'vip',
           href: 'https://connecting-people-cyan.vercel.app',
           code: 'https://github.com/slawmecz/connecting-people',
         },

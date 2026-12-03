@@ -44,7 +44,7 @@ export const en: Content = {
     text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown, and travel keeps reminding me that every system looks different from where its people stand.',
   },
   heroCaption:
-    'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is not drawn yet.',
+    'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is a prediction: write to me and it becomes a fact.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
   industryNote: 'Internships and roles in companies.',
   industry: {
@@ -75,7 +75,7 @@ export const en: Content = {
     },
   },
   teaching: {
-    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, April 2024 to November 2025. Five courses, and in each one thing I wanted the students to leave with.',
+    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, April 2024 to November 2025. In each course, one thing I wanted the students to leave with.',
     courses: [
       { name: 'Machine Learning', text: 'That a model is a guess with a budget: what it may see, what it must forget, and how to tell when it is only memorising.' },
       { name: 'Data Structures and Algorithms for AI', text: 'That the shape you give to data decides what you can ask of it; a list, a heap and a graph are three different questions.' },
@@ -89,12 +89,12 @@ export const en: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Matchmaking agency, Poland, 2025 to 2026',
-      note: 'A matchmaking agency in Poland, in business for over twenty years. I built its four sites: a business card page, the search of its offers, a landing page with the packages, and the page of the discreet service.',
+      note: 'A matchmaking agency in Poland, in business for over twenty years. I built its four sites: a business card page, the search of its offers, a landing page with the packages, and the page of the VIP service.',
       sites: {
         search: 'Search of the agency\u2019s offers',
         card: 'Business card site',
         landing: 'Landing page with services and packages',
-        discreet: 'Discreet service, with an enrolment form',
+        vip: 'VIP service, with an enrolment form',
       },
     },
     arawashi: {
