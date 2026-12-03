@@ -44,7 +44,7 @@ export const pl: Content = {
     text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego, a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
   },
   heroCaption:
-    'Autoportret jako niekompletny graf wiedzy. Linie ciągłe to fakty. Przerywana to przewidywanie: napisz do mnie, a stanie się faktem.',
+    'Autoportret jako ewoluujący graf wiedzy.',
   portraitAlt: 'Portret: Slawomir Meczynski',
   industryNote: 'Staże i role w firmach.',
   industry: {

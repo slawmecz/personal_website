@@ -227,7 +227,6 @@ function setupPlots(): void {
         const p = plots.find((x) => x.el === en.target);
         if (!p || p.state !== 'idle') continue;
         plot(p);
-        io.unobserve(en.target);
       }
     },
     { threshold: 0.3 },

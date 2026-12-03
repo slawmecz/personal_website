@@ -44,7 +44,7 @@ export const en: Content = {
     text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown, and travel keeps reminding me that every system looks different from where its people stand.',
   },
   heroCaption:
-    'Self portrait as an incomplete knowledge graph. Solid lines are facts. The dashed one is a prediction: write to me and it becomes a fact.',
+    'Self portrait as an evolving knowledge graph.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
   industryNote: 'Internships and roles in companies.',
   industry: {

@@ -44,7 +44,7 @@ export const nl: Content = {
     text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin, en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
   },
   heroCaption:
-    'Zelfportret als onvolledige kennisgraaf. Doorgetrokken lijnen zijn feiten. De gestippelde is een voorspelling: schrijf me en ze wordt een feit.',
+    'Zelfportret als een evoluerende kennisgraaf.',
   portraitAlt: 'Portret van Slawomir Meczynski',
   industryNote: 'Stages en functies bij bedrijven.',
   industry: {
