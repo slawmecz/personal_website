@@ -26,16 +26,17 @@ interface GEdge {
   label?: string;
   pen?: Pen;
   dashed?: boolean;
+  at?: number;
 }
 
 const nodeRadius: Record<NodeKind, number> = { me: 15, hub: 7, place: 6, subject: 6.5, open: 11 };
 
 const wideNodes: GNode[] = [
-  { id: 'me', kind: 'me', x: 400, y: 300, label: 'me', lx: 423, ly: 281 },
+  { id: 'me', kind: 'me', x: 400, y: 300, label: 'me', lx: 380, ly: 305, anchor: 'end' },
 
   // study
-  { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 486, ly: 216, anchor: 'end' },
-  { id: 'uva', kind: 'place', x: 610, y: 140, label: 'University of Amsterdam', lx: 596, ly: 110, anchor: 'end' },
+  { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 516, ly: 229 },
+  { id: 'uva', kind: 'place', x: 610, y: 140, label: 'University of Amsterdam', lx: 444, ly: 110 },
   { id: 'dist', kind: 'subject', x: 700, y: 25, label: 'distillation', lx: 712, ly: 29 },
   { id: 'rl', kind: 'subject', x: 690, y: 60, label: 'reinforcement learning', lx: 702, ly: 64 },
   { id: 'adl', kind: 'subject', x: 690, y: 90, label: 'advanced deep learning', lx: 702, ly: 94 },
@@ -44,14 +45,14 @@ const wideNodes: GNode[] = [
   { id: 'ir', kind: 'subject', x: 690, y: 180, label: 'information retrieval', lx: 702, ly: 184 },
   { id: 'safe', kind: 'subject', x: 690, y: 210, label: 'safe data', lx: 702, ly: 214 },
   { id: 'rec', kind: 'subject', x: 690, y: 240, label: 'recommender systems', lx: 702, ly: 244 },
-  { id: 'gs', kind: 'subject', x: 690, y: 270, label: '3DGS', lx: 702, ly: 274 },
-  { id: 'snu', kind: 'place', x: 420, y: 80, label: 'Seoul National University', lx: 438, ly: 84 },
-  { id: 'gest', kind: 'subject', x: 330, y: 30, label: 'gestures', lx: 316, ly: 34, anchor: 'end' },
+  { id: 'gs', kind: 'subject', x: 690, y: 320, label: '3DGS, thesis', lx: 704, ly: 324 },
+  { id: 'snu', kind: 'place', x: 420, y: 80, label: 'Seoul National University', lx: 438, ly: 90 },
+  { id: 'gest', kind: 'subject', x: 290, y: 15, label: 'gestures', lx: 276, ly: 19, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 540, y: 40, label: 'privacy', lx: 554, ly: 44 },
   { id: 'vu', kind: 'place', x: 330, y: 130, label: 'VU Amsterdam', lx: 316, ly: 146, anchor: 'end' },
-  { id: 'kg', kind: 'subject', x: 240, y: 70, label: 'knowledge graphs', lx: 226, ly: 74, anchor: 'end' },
-  { id: 'mi', kind: 'place', x: 640, y: 330, label: 'Fruitport, Michigan', lx: 654, ly: 334 },
-  { id: 'bol', kind: 'place', x: 505, y: 350, label: 'Boleslawiec', lx: 519, ly: 352 },
+  { id: 'kg', kind: 'subject', x: 205, y: 70, label: 'knowledge graphs', lx: 191, ly: 74, anchor: 'end' },
+  { id: 'mi', kind: 'place', x: 600, y: 345, label: 'Fruitport, Michigan', lx: 614, ly: 349 },
+  { id: 'bol', kind: 'place', x: 500, y: 362, label: 'Boleslawiec', lx: 514, ly: 366 },
 
   // science
   { id: 'sci', kind: 'hub', x: 300, y: 200, label: 'science', lx: 314, ly: 196 },
@@ -68,7 +69,7 @@ const wideNodes: GNode[] = [
   { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestra', lx: 106, ly: 389, anchor: 'end' },
   { id: 'bands', kind: 'subject', x: 140, y: 440, label: 'bands', lx: 154, ly: 444 },
   { id: 'us', kind: 'subject', x: 60, y: 480, label: 'US', lx: 46, ly: 484, anchor: 'end' },
-  { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 100, ly: 532, anchor: 'middle' },
+  { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 92, ly: 532, anchor: 'middle' },
   { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 189, ly: 469 },
   { id: 'nld', kind: 'subject', x: 120, y: 560, label: 'Netherlands', lx: 120, ly: 582, anchor: 'middle' },
   { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 190, ly: 522, anchor: 'middle' },
@@ -76,15 +77,15 @@ const wideNodes: GNode[] = [
   { id: 'chess', kind: 'subject', x: 250, y: 525, label: 'chess', lx: 250, ly: 547, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 320, y: 550, label: 'karate', lx: 320, ly: 572, anchor: 'middle' },
   { id: 'travel', kind: 'subject', x: 390, y: 520, label: 'travel', lx: 390, ly: 542, anchor: 'middle' },
-  { id: 'pod', kind: 'subject', x: 385, y: 445, label: 'podcasts', lx: 385, ly: 467, anchor: 'middle' },
+  { id: 'pod', kind: 'subject', x: 385, y: 445, label: 'podcasts', lx: 392, ly: 467, anchor: 'middle' },
 
   // work
-  { id: 'work', kind: 'hub', x: 530, y: 380, label: 'work', lx: 518, ly: 392, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 640, y: 380, label: 'Genosen', lx: 650, ly: 368 },
-  { id: 'unc', kind: 'subject', x: 740, y: 420, label: 'uncertainty', lx: 754, ly: 424 },
-  { id: 'inf', kind: 'place', x: 620, y: 450, label: 'Infosys', lx: 634, ly: 454 },
-  { id: 'mem', kind: 'subject', x: 720, y: 490, label: 'agent memory', lx: 734, ly: 494 },
-  { id: 'free', kind: 'subject', x: 560, y: 470, label: 'freelance', lx: 560, ly: 492, anchor: 'middle' },
+  { id: 'work', kind: 'hub', x: 545, y: 395, label: 'work', lx: 533, ly: 413, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 655, y: 395, label: 'Genosen', lx: 665, ly: 383 },
+  { id: 'unc', kind: 'subject', x: 755, y: 435, label: 'uncertainty', lx: 769, ly: 439 },
+  { id: 'inf', kind: 'place', x: 635, y: 465, label: 'Infosys', lx: 649, ly: 466 },
+  { id: 'mem', kind: 'subject', x: 735, y: 505, label: 'agent memory', lx: 749, ly: 509 },
+  { id: 'free', kind: 'subject', x: 575, y: 485, label: 'freelance', lx: 575, ly: 507, anchor: 'middle' },
 
   { id: 'q', kind: 'open', x: 470, y: 565, label: 'contact me', lx: 488, ly: 570 },
 ];
@@ -105,9 +106,9 @@ const wideEdges: GEdge[] = [
   { a: 'uva', b: 'ir' },
   { a: 'uva', b: 'safe' },
   { a: 'uva', b: 'rec' },
-  { a: 'uva', b: 'gs', label: 'thesis' },
+  { a: 'uva', b: 'gs' },
   { a: 'study', b: 'mi', label: 'exchange year' },
-  { a: 'study', b: 'bol', label: 'high school' },
+  { a: 'study', b: 'bol', label: 'high school', at: 0.52 },
 
   { a: 'me', b: 'sci' },
   { a: 'sci', b: 'math' },
@@ -143,39 +144,38 @@ const wideEdges: GEdge[] = [
 ];
 
 const tallNodes: GNode[] = [
-  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 206, ly: 232 },
+  { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 212, ly: 246 },
 
   { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
   { id: 'uva', kind: 'place', x: 320, y: 110, label: 'UvA', lx: 334, ly: 114 },
-  { id: 'dist', kind: 'subject', x: 300, y: 40, label: 'distillation', lx: 300, ly: 25, anchor: 'middle' },
-  { id: 'sym', kind: 'subject', x: 355, y: 60, label: 'symmetry', lx: 362, ly: 48, anchor: 'end' },
+  { id: 'dist', kind: 'subject', x: 300, y: 40, label: 'distillation', lx: 300, ly: 20, anchor: 'middle' },
+  { id: 'sym', kind: 'subject', x: 340, y: 58, label: 'symmetry', lx: 340, ly: 45, anchor: 'middle' },
   { id: 'gs', kind: 'subject', x: 362, y: 150, label: '3DGS', lx: 362, ly: 170, anchor: 'middle' },
   { id: 'snu', kind: 'place', x: 190, y: 95, label: 'SNU', lx: 176, ly: 99, anchor: 'end' },
   { id: 'gest', kind: 'subject', x: 150, y: 40, label: 'gestures', lx: 136, ly: 44, anchor: 'end' },
-  { id: 'priv', kind: 'subject', x: 235, y: 35, label: 'privacy', lx: 223, ly: 39, anchor: 'end' },
-  { id: 'vu', kind: 'place', x: 120, y: 150, label: 'VU Amsterdam', lx: 106, ly: 146, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 245, y: 35, label: 'privacy', lx: 233, ly: 39, anchor: 'end' },
+  { id: 'vu', kind: 'place', x: 120, y: 150, label: 'VU Amsterdam', lx: 104, ly: 162, anchor: 'end' },
   { id: 'kg', kind: 'subject', x: 40, y: 60, label: 'knowledge graphs', lx: 52, ly: 64 },
 
-  { id: 'sci', kind: 'hub', x: 95, y: 235, label: 'science', lx: 95, ly: 218, anchor: 'middle' },
+  { id: 'sci', kind: 'hub', x: 95, y: 235, label: 'science', lx: 109, ly: 221 },
   { id: 'math', kind: 'subject', x: 30, y: 200, label: 'mathematics', lx: 30, ly: 186 },
   { id: 'stat', kind: 'subject', x: 25, y: 250, label: 'statistics', lx: 12, ly: 270 },
-  { id: 'logic', kind: 'subject', x: 60, y: 295, label: 'logic', lx: 74, ly: 299 },
+  { id: 'logic', kind: 'subject', x: 85, y: 300, label: 'logic', lx: 99, ly: 304 },
 
   { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobby', lx: 164, ly: 346 },
-  { id: 'tr', kind: 'subject', x: 40, y: 400, label: 'trumpet', lx: 40, ly: 386, anchor: 'middle' },
-  { id: 'msch', kind: 'subject', x: 40, y: 445, label: 'music school', lx: 70, ly: 449 },
+  { id: 'tr', kind: 'subject', x: 40, y: 400, label: 'trumpet', lx: 40, ly: 382, anchor: 'middle' },
+  { id: 'msch', kind: 'subject', x: 40, y: 445, label: 'music school', lx: 76, ly: 449 },
   { id: 'orch', kind: 'subject', x: 85, y: 485, label: 'orchestra', lx: 104, ly: 489 },
   { id: 'bands', kind: 'subject', x: 120, y: 525, label: 'bands', lx: 134, ly: 529 },
-  { id: 'chess', kind: 'subject', x: 110, y: 400, label: 'chess', lx: 110, ly: 386, anchor: 'middle' },
+  { id: 'chess', kind: 'subject', x: 110, y: 400, label: 'chess', lx: 110, ly: 420, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 215, y: 490, label: 'karate', lx: 215, ly: 510, anchor: 'middle' },
-  { id: 'travel', kind: 'subject', x: 268, y: 438, label: 'travel', lx: 280, ly: 442 },
-  { id: 'books', kind: 'subject', x: 250, y: 510, label: 'non-fiction books', lx: 240, ly: 514 },
+  { id: 'travel', kind: 'subject', x: 275, y: 455, label: 'travel', lx: 287, ly: 459 },
+  { id: 'books', kind: 'subject', x: 250, y: 510, label: 'non-fiction books', lx: 262, ly: 514 },
 
-  { id: 'work', kind: 'hub', x: 290, y: 300, label: 'work', lx: 304, ly: 296 },
+  { id: 'work', kind: 'hub', x: 295, y: 290, label: 'work', lx: 285, ly: 308, anchor: 'end' },
   { id: 'gen', kind: 'place', x: 345, y: 235, label: 'Genosen', lx: 352, ly: 221, anchor: 'end' },
-  { id: 'unc', kind: 'subject', x: 365, y: 285, label: 'uncertainty', lx: 372, ly: 316, anchor: 'end' },
-  { id: 'inf', kind: 'place', x: 330, y: 370, label: 'Infosys', lx: 338, ly: 390, anchor: 'end' },
-  { id: 'free', kind: 'subject', x: 250, y: 390, label: 'freelance', lx: 250, ly: 406, anchor: 'middle' },
+  { id: 'inf', kind: 'place', x: 320, y: 365, label: 'Infosys', lx: 334, ly: 369 },
+  { id: 'free', kind: 'subject', x: 300, y: 395, label: 'freelance', lx: 314, ly: 399 },
 
   { id: 'q', kind: 'open', x: 330, y: 470, label: 'contact me', lx: 330, ly: 494, anchor: 'middle' },
 ];
@@ -206,7 +206,6 @@ const tallEdges: GEdge[] = [
   { a: 'hobby', b: 'books' },
   { a: 'me', b: 'work' },
   { a: 'work', b: 'gen' },
-  { a: 'gen', b: 'unc' },
   { a: 'work', b: 'inf' },
   { a: 'work', b: 'free' },
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
@@ -293,8 +292,9 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void
       nx = -nx;
       ny = -ny;
     }
-    const mx = (x1 + x2) / 2 + nx * 5;
-    const my = (y1 + y2) / 2 + ny * 5;
+    const f = e.at ?? 0.5;
+    const mx = x1 + (x2 - x1) * f + nx * 5;
+    const my = y1 + (y2 - y1) * f + ny * 5;
     pad.text(mx, my, w(e.label), { kind: 'tag', anchor: 'middle', rotate: deg, pen });
   }
 }
