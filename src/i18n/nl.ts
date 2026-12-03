@@ -84,7 +84,7 @@ export const nl: Content = {
       { name: 'Ethical AI', text: 'Dat een systeem tussen mensen leeft, dus de vraag is nooit alleen of het werkt, maar voor wie, en ten koste van wie.' },
     ],
   },
-  skillsNote: 'Waarmee de projecten hierboven zijn gebouwd, en wat de vakken aan de VU Amsterdam en de Universiteit van Amsterdam behandelden.',
+  skillsNote: 'Waarmee de projecten hierboven zijn gebouwd, en wat mijn vakken aan de universiteit behandelden.',
   skills: [
     {
       label: 'Statistiek en machine learning',
@@ -116,7 +116,7 @@ export const nl: Content = {
     },
     {
       label: 'Talen',
-      items: ['Pools, moedertaal', 'Engels, C2', 'Nederlands, B1'],
+      items: ['Pools (moedertaal)', 'Engels (C2)', 'Nederlands (B1)'],
     },
   ],
   commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',

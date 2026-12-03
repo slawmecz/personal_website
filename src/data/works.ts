@@ -75,7 +75,6 @@ export const works: Work[] = [
     slug: 'gesture',
     sketch: 'gesture',
     featured: false,
-    links: [{ label: 'Code', href: 'https://github.com/slawmecz/gesture_recognition' }],
     abstract: {
       title: 'Comparative Analysis of Preprocessing Methods in Gesture Recognition',
       text: 'This project explores the impact of preprocessing methods on hand gesture recognition (HGR). The main objective is to enhance the classification of 3 gestures. The main problem is to improve feature extraction and overcome different lighting confusions, noise, occlusion, and many more. We implemented and evaluated three types of filters on a gesture dataset, as well as Support Vector Machines (SVM) measuring their effect on accuracy, precision, recall, F1-score, and learning curves. We tested different hyperparameters in order to optimize the recognition. The results show that the weighted moving average filter achieved the highest accuracy. The confusion matrix analysis resulted in the finding that each filter has a tendency to misclassify certain gestures, providing insights into areas for optimization. Also, the use of SVM increased the accuracy of all filters. The results highlight the critical role of preprocessing methods for HGR, especially the hyperparameter selection and the use of certain filters.',

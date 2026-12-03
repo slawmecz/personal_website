@@ -73,8 +73,9 @@ function plot(p: Plot): void {
     starts.push(total);
     total += l;
   }
-  const cap = p.name === 'hero' ? 6 : 5;
-  const duration = Math.min(cap, Math.max(2, total / 520)) * 1000;
+  // the portrait graph keeps its pace; the project drawings take their time
+  const hero = p.name === 'hero';
+  const duration = (hero ? Math.min(6, Math.max(2, total / 520)) : Math.min(6.5, Math.max(2.6, total / 400))) * 1000;
 
   for (const x of paths) x.style.visibility = 'hidden';
   for (const l of labels) l.style.opacity = '0';

@@ -17,7 +17,12 @@ export function sketchMarkup(s: Sketch): string {
   out += '</g><g class="labels">';
   for (const l of s.labels) {
     const tr = l.rotate ? ` transform="rotate(${f(l.rotate)} ${f(l.x)} ${f(l.y)})"` : '';
-    out += `<text class="${l.kind} p${l.pen}" x="${f(l.x)}" y="${f(l.y)}" text-anchor="${l.anchor}" data-after="${l.after}"${tr}>${esc(l.text)}</text>`;
+    const lines = l.text.split('\n');
+    const body =
+      lines.length === 1
+        ? esc(l.text)
+        : lines.map((line, k) => `<tspan x="${f(l.x)}" dy="${k ? '1.05em' : '0'}">${esc(line)}</tspan>`).join('');
+    out += `<text class="${l.kind} p${l.pen}" x="${f(l.x)}" y="${f(l.y)}" text-anchor="${l.anchor}" data-after="${l.after}"${tr}>${body}</text>`;
   }
   out += '</g>';
   out += `<g class="pen-head" style="visibility:hidden"><circle r="3.2"/><path d="M-5 0H5M0 -5V5"/></g>`;

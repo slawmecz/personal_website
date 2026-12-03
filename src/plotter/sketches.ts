@@ -37,18 +37,18 @@ const wideNodes: GNode[] = [
 
   // study
   { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 516, ly: 229 },
-  { id: 'uva', kind: 'place', x: 610, y: 140, label: 'University of Amsterdam', lx: 444, ly: 104 },
-  { id: 'dist', kind: 'subject', x: 700, y: 25, label: 'distillation', lx: 712, ly: 29 },
-  { id: 'rl', kind: 'subject', x: 690, y: 60, label: 'reinforcement learning', lx: 702, ly: 64 },
-  { id: 'adl', kind: 'subject', x: 690, y: 90, label: 'advanced deep learning', lx: 702, ly: 94 },
-  { id: 'cv', kind: 'subject', x: 690, y: 120, label: 'computer vision', lx: 702, ly: 124 },
-  { id: 'sym', kind: 'subject', x: 690, y: 150, label: 'symmetry', lx: 702, ly: 154 },
-  { id: 'ir', kind: 'subject', x: 690, y: 180, label: 'information retrieval', lx: 702, ly: 184 },
-  { id: 'safe', kind: 'subject', x: 690, y: 210, label: 'safe data', lx: 702, ly: 214 },
-  { id: 'rec', kind: 'subject', x: 690, y: 240, label: 'recommender systems', lx: 702, ly: 244 },
-  { id: 'gs', kind: 'subject', x: 690, y: 270, label: '3DGS', lx: 702, ly: 274 },
+  { id: 'uva', kind: 'place', x: 590, y: 140, label: 'University of Amsterdam', lx: 444, ly: 104 },
+  { id: 'dist', kind: 'subject', x: 670, y: 60, label: 'distillation', lx: 682, ly: 64 },
+  { id: 'rl', kind: 'subject', x: 670, y: 90, label: 'reinforcement learning', lx: 682, ly: 94 },
+  { id: 'adl', kind: 'subject', x: 670, y: 25, label: 'advanced deep learning', lx: 682, ly: 29 },
+  { id: 'cv', kind: 'subject', x: 670, y: 120, label: 'computer vision', lx: 682, ly: 124 },
+  { id: 'sym', kind: 'subject', x: 670, y: 150, label: 'symmetry', lx: 682, ly: 154 },
+  { id: 'ir', kind: 'subject', x: 670, y: 180, label: 'information retrieval', lx: 682, ly: 184 },
+  { id: 'safe', kind: 'subject', x: 670, y: 210, label: 'safe data', lx: 682, ly: 214 },
+  { id: 'rec', kind: 'subject', x: 670, y: 240, label: 'recommender systems', lx: 682, ly: 244 },
+  { id: 'gs', kind: 'subject', x: 670, y: 270, label: '3DGS', lx: 682, ly: 274 },
   { id: 'snu', kind: 'place', x: 410, y: 70, label: 'Seoul National University', lx: 428, ly: 88 },
-  { id: 'gest', kind: 'subject', x: 285, y: 12, label: 'gestures', lx: 271, ly: 16, anchor: 'end' },
+  { id: 'gest', kind: 'subject', x: 285, y: 24, label: 'gestures', lx: 271, ly: 28, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 530, y: 32, label: 'privacy', lx: 544, ly: 36 },
   { id: 'vu', kind: 'place', x: 330, y: 130, label: 'VU Amsterdam', lx: 316, ly: 146, anchor: 'end' },
   { id: 'kg', kind: 'subject', x: 205, y: 70, label: 'knowledge graphs', lx: 191, ly: 74, anchor: 'end' },
@@ -74,19 +74,24 @@ const wideNodes: GNode[] = [
   { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 189, ly: 469 },
   { id: 'nld', kind: 'subject', x: 120, y: 560, label: 'Netherlands', lx: 120, ly: 582, anchor: 'middle' },
   { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 190, ly: 522, anchor: 'middle' },
-  { id: 'art', kind: 'subject', x: 300, y: 480, label: 'art', lx: 300, ly: 502, anchor: 'middle' },
+  { id: 'art', kind: 'subject', x: 295, y: 490, label: 'art', lx: 295, ly: 512, anchor: 'middle' },
   { id: 'chess', kind: 'subject', x: 250, y: 525, label: 'chess', lx: 250, ly: 547, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 320, y: 550, label: 'karate', lx: 320, ly: 572, anchor: 'middle' },
   { id: 'travel', kind: 'subject', x: 390, y: 520, label: 'travel', lx: 390, ly: 542, anchor: 'middle' },
   { id: 'pod', kind: 'subject', x: 385, y: 445, label: 'podcasts', lx: 392, ly: 467, anchor: 'middle' },
 
   // work
-  { id: 'work', kind: 'hub', x: 545, y: 395, label: 'work', lx: 533, ly: 413, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 655, y: 395, label: 'Genosen', lx: 665, ly: 377 },
-  { id: 'unc', kind: 'subject', x: 755, y: 435, label: 'uncertainty', lx: 769, ly: 439 },
-  { id: 'inf', kind: 'place', x: 635, y: 465, label: 'Infosys', lx: 649, ly: 461 },
-  { id: 'mem', kind: 'subject', x: 735, y: 505, label: 'agent memory', lx: 749, ly: 509 },
-  { id: 'free', kind: 'subject', x: 575, y: 485, label: 'freelance', lx: 575, ly: 507, anchor: 'middle' },
+  { id: 'work', kind: 'hub', x: 520, y: 420, label: 'work', lx: 508, ly: 438, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 630, y: 420, label: 'Genosen', lx: 622, ly: 404, anchor: 'end' },
+  { id: 'unc', kind: 'subject', x: 720, y: 395, label: 'uncertainty', lx: 734, ly: 399 },
+  { id: 'intern', kind: 'place', x: 600, y: 490, label: 'internships', lx: 586, ly: 494, anchor: 'end' },
+  { id: 'asia', kind: 'place', x: 690, y: 450, label: 'Asia', lx: 690, ly: 433, anchor: 'middle' },
+  { id: 'llm', kind: 'subject', x: 780, y: 430, label: 'LLMs', lx: 792, ly: 434 },
+  { id: 'europe', kind: 'place', x: 700, y: 510, label: 'Europe', lx: 700, ly: 532, anchor: 'middle' },
+  { id: 'hw', kind: 'subject', x: 790, y: 520, label: 'hardware', lx: 790, ly: 542, anchor: 'middle' },
+  { id: 'na', kind: 'place', x: 660, y: 565, label: 'North America', lx: 674, ly: 569 },
+  { id: 'mem', kind: 'subject', x: 780, y: 465, label: 'agent memory', lx: 780, ly: 487, anchor: 'middle' },
+  { id: 'free', kind: 'subject', x: 510, y: 500, label: 'freelance', lx: 510, ly: 522, anchor: 'middle' },
 
   { id: 'q', kind: 'open', x: 470, y: 565, label: 'contact me', lx: 488, ly: 570 },
 ];
@@ -135,10 +140,15 @@ const wideEdges: GEdge[] = [
   { a: 'hobby', b: 'pod' },
 
   { a: 'me', b: 'work' },
-  { a: 'work', b: 'gen', label: 'R&D lead' },
+  { a: 'work', b: 'gen', label: 'R&D lead', below: true },
   { a: 'gen', b: 'unc', label: 'studies' },
-  { a: 'work', b: 'inf', label: 'internship' },
-  { a: 'inf', b: 'mem' },
+  { a: 'work', b: 'intern' },
+  { a: 'intern', b: 'asia' },
+  { a: 'asia', b: 'llm' },
+  { a: 'asia', b: 'mem' },
+  { a: 'intern', b: 'europe' },
+  { a: 'europe', b: 'hw' },
+  { a: 'intern', b: 'na' },
   { a: 'work', b: 'free' },
 
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
@@ -148,10 +158,10 @@ const tallNodes: GNode[] = [
   { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 212, ly: 246 },
 
   { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
-  { id: 'uva', kind: 'place', x: 340, y: 95, label: 'UvA', lx: 354, ly: 99 },
+  { id: 'uva', kind: 'place', x: 334, y: 95, label: 'UvA', lx: 348, ly: 99 },
   { id: 'dist', kind: 'subject', x: 290, y: 40, label: 'distillation', lx: 290, ly: 20, anchor: 'middle' },
   { id: 'sym', kind: 'subject', x: 340, y: 58, label: 'symmetry', lx: 340, ly: 45, anchor: 'middle' },
-  { id: 'gs', kind: 'subject', x: 362, y: 150, label: '3DGS', lx: 362, ly: 170, anchor: 'middle' },
+  { id: 'gs', kind: 'subject', x: 345, y: 152, label: '3DGS', lx: 345, ly: 172, anchor: 'middle' },
   { id: 'snu', kind: 'place', x: 190, y: 95, label: 'SNU', lx: 176, ly: 99, anchor: 'end' },
   { id: 'gest', kind: 'subject', x: 150, y: 40, label: 'gestures', lx: 136, ly: 44, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 245, y: 35, label: 'privacy', lx: 233, ly: 39, anchor: 'end' },
@@ -164,14 +174,14 @@ const tallNodes: GNode[] = [
   { id: 'logic', kind: 'subject', x: 85, y: 300, label: 'logic', lx: 99, ly: 304 },
 
   { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobby', lx: 164, ly: 346 },
-  { id: 'tr', kind: 'subject', x: 40, y: 400, label: 'trumpet', lx: 40, ly: 382, anchor: 'middle' },
-  { id: 'msch', kind: 'subject', x: 40, y: 445, label: 'music school', lx: 84, ly: 449 },
-  { id: 'orch', kind: 'subject', x: 85, y: 485, label: 'orchestra', lx: 104, ly: 489 },
-  { id: 'bands', kind: 'subject', x: 120, y: 525, label: 'bands', lx: 134, ly: 529 },
-  { id: 'chess', kind: 'subject', x: 110, y: 400, label: 'chess', lx: 110, ly: 420, anchor: 'middle' },
-  { id: 'karate', kind: 'subject', x: 215, y: 490, label: 'karate', lx: 215, ly: 510, anchor: 'middle' },
-  { id: 'travel', kind: 'subject', x: 275, y: 455, label: 'travel', lx: 287, ly: 459 },
-  { id: 'books', kind: 'subject', x: 250, y: 510, label: 'non-fiction books', lx: 262, ly: 514 },
+  { id: 'tr', kind: 'subject', x: 150, y: 445, label: 'trumpet', lx: 136, ly: 441, anchor: 'end' },
+  { id: 'msch', kind: 'subject', x: 70, y: 505, label: 'music school', lx: 70, ly: 527, anchor: 'middle' },
+  { id: 'orch', kind: 'subject', x: 160, y: 540, label: 'orchestra', lx: 160, ly: 562, anchor: 'middle' },
+  { id: 'bands', kind: 'subject', x: 250, y: 510, label: 'bands', lx: 250, ly: 532, anchor: 'middle' },
+  { id: 'chess', kind: 'subject', x: 70, y: 372, label: 'chess', lx: 70, ly: 354, anchor: 'middle' },
+  { id: 'karate', kind: 'subject', x: 235, y: 425, label: 'karate', lx: 249, ly: 429 },
+  { id: 'travel', kind: 'subject', x: 60, y: 432, label: 'travel', lx: 60, ly: 454, anchor: 'middle' },
+  { id: 'books', kind: 'subject', x: 330, y: 565, label: 'non-fiction books', lx: 316, ly: 569, anchor: 'end' },
 
   { id: 'work', kind: 'hub', x: 295, y: 290, label: 'work', lx: 285, ly: 308, anchor: 'end' },
   { id: 'gen', kind: 'place', x: 345, y: 235, label: 'Genosen', lx: 352, ly: 221, anchor: 'end' },
@@ -301,7 +311,7 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void
 
 const hero: SketchFn = (rng, variant, w) => {
   const tall = variant === 'tall';
-  const pad = new Pad(rng, tall ? 380 : 840, tall ? 520 : 600, 0.6);
+  const pad = new Pad(rng, tall ? 380 : 840, tall ? 590 : 600, 0.6);
   const nodes = tall ? tallNodes : wideNodes;
   const edges = tall ? tallEdges : wideEdges;
   const map = new Map(nodes.map((n) => [n.id, n]));

@@ -84,7 +84,7 @@ export const en: Content = {
       { name: 'Ethical AI', text: 'That a system lives among people, so the question is never only whether it works, but for whom, and at whose cost.' },
     ],
   },
-  skillsNote: 'What the projects above were built with, and what the courses at VU Amsterdam and the University of Amsterdam covered.',
+  skillsNote: 'What the projects above were built with, and what my university courses covered.',
   skills: [
     {
       label: 'Statistics and machine learning',
@@ -116,7 +116,7 @@ export const en: Content = {
     },
     {
       label: 'Languages',
-      items: ['Polish, native', 'English, C2', 'Dutch, B1'],
+      items: ['Polish (native)', 'English (C2)', 'Dutch (B1)'],
     },
   ],
   commercialNote: 'A few examples of work for clients since 2022, alongside the research.',

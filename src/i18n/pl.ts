@@ -84,7 +84,7 @@ export const pl: Content = {
       { name: 'Etyka AI', text: 'Że system żyje wśród ludzi, więc pytanie nigdy nie brzmi tylko, czy działa, ale dla kogo i czyim kosztem.' },
     ],
   },
-  skillsNote: 'To, z czego zbudowane są powyższe projekty, i to, co obejmowały kursy na VU Amsterdam i Uniwersytecie Amsterdamskim.',
+  skillsNote: 'To, z czego zbudowane są powyższe projekty, i to, co obejmowały moje kursy na studiach.',
   skills: [
     {
       label: 'Statystyka i uczenie maszynowe',
@@ -116,7 +116,7 @@ export const pl: Content = {
     },
     {
       label: 'Języki',
-      items: ['polski, ojczysty', 'angielski, C2', 'niderlandzki, B1'],
+      items: ['polski (ojczysty)', 'angielski (C2)', 'niderlandzki (B1)'],
     },
   ],
   commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
