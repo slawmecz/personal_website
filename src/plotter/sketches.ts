@@ -7,9 +7,9 @@ export type SketchFn = (rng: Rng, variant: string, w: Words) => Sketch;
 // ---------------------------------------------------------------------------
 // Hero: self portrait as an incomplete knowledge graph
 
-type NodeKind = 'me' | 'hub' | 'place' | 'subject' | 'open';
+export type NodeKind = 'me' | 'hub' | 'place' | 'subject' | 'open';
 
-interface GNode {
+export interface GNode {
   id: string;
   kind: NodeKind;
   x: number;
@@ -20,7 +20,7 @@ interface GNode {
   anchor?: 'start' | 'middle' | 'end';
 }
 
-interface GEdge {
+export interface GEdge {
   a: string;
   b: string;
   label?: string;
@@ -30,9 +30,9 @@ interface GEdge {
   below?: boolean;
 }
 
-const nodeRadius: Record<NodeKind, number> = { me: 15, hub: 7, place: 6, subject: 6.5, open: 11 };
+export const nodeRadius: Record<NodeKind, number> = { me: 15, hub: 7, place: 6, subject: 6.5, open: 11 };
 
-const wideNodes: GNode[] = [
+export const wideNodes: GNode[] = [
   { id: 'me', kind: 'me', x: 400, y: 300, label: 'me', lx: 380, ly: 305, anchor: 'end' },
 
   // study
@@ -96,7 +96,7 @@ const wideNodes: GNode[] = [
   { id: 'q', kind: 'open', x: 470, y: 565, label: 'contact me', lx: 488, ly: 570 },
 ];
 
-const wideEdges: GEdge[] = [
+export const wideEdges: GEdge[] = [
   { a: 'me', b: 'study' },
   { a: 'study', b: 'vu', label: 'AI BSc' },
   { a: 'vu', b: 'kg', label: 'thesis' },
@@ -154,7 +154,7 @@ const wideEdges: GEdge[] = [
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
 ];
 
-const tallNodes: GNode[] = [
+export const tallNodes: GNode[] = [
   { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 212, ly: 246 },
 
   { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
@@ -191,7 +191,7 @@ const tallNodes: GNode[] = [
   { id: 'q', kind: 'open', x: 330, y: 470, label: 'contact me', lx: 330, ly: 494, anchor: 'middle' },
 ];
 
-const tallEdges: GEdge[] = [
+export const tallEdges: GEdge[] = [
   { a: 'me', b: 'study' },
   { a: 'study', b: 'vu', label: 'AI BSc' },
   { a: 'vu', b: 'kg' },
@@ -309,9 +309,13 @@ function drawEdge(pad: Pad, nodes: Map<string, GNode>, e: GEdge, w: Words): void
   }
 }
 
+// sheet sizes of the portrait graph, wide for desktop and tall for phones
+export const heroSheet = { wide: { width: 840, height: 600 }, tall: { width: 380, height: 590 } };
+
 const hero: SketchFn = (rng, variant, w) => {
   const tall = variant === 'tall';
-  const pad = new Pad(rng, tall ? 380 : 840, tall ? 590 : 600, 0.6);
+  const size = tall ? heroSheet.tall : heroSheet.wide;
+  const pad = new Pad(rng, size.width, size.height, 0.6);
   const nodes = tall ? tallNodes : wideNodes;
   const edges = tall ? tallEdges : wideEdges;
   const map = new Map(nodes.map((n) => [n.id, n]));

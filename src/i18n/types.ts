@@ -17,7 +17,12 @@ export interface Content {
   role: string;
   statement: string[];
   now: string[];
-  brief: { label: string; items: string[]; more?: { label: string; items: string[] } }[];
+  brief: {
+    label: string;
+    items: string[];
+    folded?: boolean;
+    more?: { label: string; sections: { title: string; items: string[] }[] };
+  }[];
   contactNote: string;
   aside: { label: string; text: string };
   heroCaption: string;
@@ -41,6 +46,9 @@ export interface Content {
     email: string;
     copy: string;
     copied: string;
+    sections: string;
+    start: string;
+    write: string;
     commercial: string;
     industry: string;
     teaching: string;

@@ -15,6 +15,10 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en', pl: 'pl', nl: 'nl' },
       },
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
     }),
   ],
   build: {

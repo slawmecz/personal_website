@@ -1,7 +1,7 @@
 import type { Words } from './sketches';
 
 // Labels inside the drawings, per language. Anything missing stays in English.
-const dictionaries: Record<string, Record<string, string>> = {
+export const dictionaries: Record<string, Record<string, string>> = {
   pl: {
     me: 'ja',
     'knowledge graphs': 'grafy wiedzy',
@@ -99,7 +99,7 @@ const dictionaries: Record<string, Record<string, string>> = {
     'safe data': 'veilige data',
     'recommender systems': 'aanbevelingssystemen',
     'computer vision': 'computervisie',
-    'advanced deep learning': 'geavanceerd deep learning',
+    'advanced deep learning': 'geavanceerd\ndeep learning',
     mathematics: 'wiskunde',
     statistics: 'statistiek',
     art: 'kunst',

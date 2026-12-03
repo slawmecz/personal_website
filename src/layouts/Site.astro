@@ -5,6 +5,8 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 
+import newsreaderText from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import newsreaderItalic from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Plot from '../components/Plot.astro';
@@ -26,46 +28,64 @@ const ui = c.ui;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(base + langPath(lang), Astro.site);
 const urlFor = (l: Lang) => new URL(base + langPath(l), Astro.site);
-const ogImage = new URL(portrait.src, pageUrl);
+const ogImage = new URL('/og.jpg', Astro.site);
 
 const featured = works.filter((w) => w.featured);
 const earlier = works.filter((w) => !w.featured);
 
-const person = {
+const profile = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  givenName: site.first,
-  familyName: site.last,
+  '@type': 'ProfilePage',
   url: pageUrl.href,
-  image: ogImage.href,
-  email: `mailto:${site.email}`,
-  jobTitle: c.jobTitle,
-  description: c.description,
-  address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
-  sameAs: [site.github, site.linkedin],
-  affiliation: [
-    { '@type': 'Organization', name: 'University of Amsterdam' },
-    { '@type': 'Organization', name: 'Vrije Universiteit Amsterdam' },
-    { '@type': 'Organization', name: 'Genosen', url: 'https://genosen.ai' },
-  ],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Vrije Universiteit Amsterdam' },
-    { '@type': 'CollegeOrUniversity', name: 'Seoul National University' },
-  ],
-  knowsAbout: [
-    'artificial intelligence',
-    'machine learning',
-    'knowledge distillation',
-    'equivariant neural networks',
-    'generative recommendation',
-    'knowledge graphs',
-    'link prediction',
-    'computer vision',
-    'natural language processing',
-    'doxastic logic',
-    'AI ethics',
-  ],
+  name: c.title,
+  inLanguage: lang,
+  dateModified: new Date().toISOString().slice(0, 10),
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://slawek.page/#person',
+    name: site.name,
+    alternateName: ['Slawomir Andrzej Meczynski', 'Slawek Meczynski'],
+    givenName: site.first,
+    familyName: site.last,
+    url: 'https://slawek.page/',
+    image: new URL(portrait.src, Astro.site).href,
+    email: `mailto:${site.email}`,
+    jobTitle: c.jobTitle,
+    description: c.description,
+    address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
+    sameAs: [site.github, site.linkedin],
+    worksFor: { '@type': 'Organization', name: 'Genosen', url: 'https://genosen.ai' },
+    affiliation: [
+      { '@type': 'CollegeOrUniversity', name: 'University of Amsterdam', url: 'https://www.uva.nl' },
+      { '@type': 'CollegeOrUniversity', name: 'Vrije Universiteit Amsterdam', url: 'https://vu.nl' },
+    ],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Vrije Universiteit Amsterdam', url: 'https://vu.nl' },
+      { '@type': 'CollegeOrUniversity', name: 'Seoul National University', url: 'https://en.snu.ac.kr' },
+    ],
+    knowsLanguage: ['pl', 'en', 'nl'],
+    knowsAbout: [
+      'artificial intelligence',
+      'machine learning',
+      'deep learning',
+      'knowledge distillation',
+      'equivariant neural networks',
+      'generative recommendation',
+      'large language models',
+      'agent memory',
+      'knowledge graphs',
+      'link prediction',
+      'computer vision',
+      'natural language processing',
+      'doxastic logic',
+      'AI ethics',
+    ],
+    award: [
+      'Scholarship of the Prime Minister of Poland, 2019 and 2021',
+      'FLEX scholarship of the US Department of State, 2019',
+      'Finalist of the Polish Innovations Olympiad, 2022',
+    ],
+  },
 };
 ---
 
@@ -78,7 +98,12 @@ const person = {
     <meta name="description" content={c.description} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#efe9dc" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="preload" href={newsreaderText} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderItalic} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={pageUrl} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
     <link rel="alternate" hreflang="x-default" href={urlFor('en')} />
@@ -91,16 +116,16 @@ const person = {
     <meta property="og:description" content={c.description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content={portrait.width} />
-    <meta property="og:image:height" content={portrait.height} />
-    <meta property="og:image:alt" content={c.portraitAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.title} />
     <meta property="profile:first_name" content={site.first} />
     <meta property="profile:last_name" content={site.last} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={c.title} />
     <meta name="twitter:description" content={c.description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
@@ -133,17 +158,20 @@ const person = {
 
     <header class="top">
       <div class="top-inner mono">
+        <button class="burger" type="button" aria-label={ui.sections} aria-expanded="false" aria-controls="sections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2 Q12 6.6 21 7.1 M3 12.1 Q12 12.5 21 11.9 M3 16.9 Q12 17.3 21 17" /></svg>
+        </button>
         <div class="top-name">
           <span>{site.name}</span>
           <span>{site.city}</span>
         </div>
         <nav aria-label="Page">
-          <a href="#works">{ui.works}</a>
+          <a href="#works" class="hide-narrow">{ui.works}</a>
           <a href="#brief" class="hide-narrow">{ui.inBrief}</a>
           <a href="#contact">{ui.contact}</a>
           <span class="sep" aria-hidden="true"></span>
-          <a href={site.github} target="_blank" rel="noopener">GitHub</a>
-          <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={site.github} class="hide-narrow" target="_blank" rel="noopener">GitHub</a>
+          <a href={site.linkedin} class="hide-narrow" target="_blank" rel="noopener">LinkedIn</a>
           <span class="mail">
             <a href={`mailto:${site.email}`}>{ui.email}</a>
             <span class="mail-pop">
@@ -151,6 +179,7 @@ const person = {
               <button type="button" class="mail-copy" data-copy={site.email} data-done={ui.copied}>
                 {ui.copy}
               </button>
+              <a class="mail-write" href={`mailto:${site.email}`}>{ui.write}</a>
             </span>
           </span>
           <span class="sep hide-narrow" aria-hidden="true"></span>
@@ -165,6 +194,18 @@ const person = {
           </span>
         </nav>
       </div>
+      <nav class="sections mono" id="sections" aria-label={ui.sections} hidden>
+        <ul>
+          <li><a href="#top">{ui.start}</a></li>
+          <li><a href="#works">{ui.works}</a></li>
+          <li><a href="#industry">{ui.industry}</a></li>
+          <li><a href="#teaching">{ui.teaching}</a></li>
+          <li><a href="#skills">{ui.skills}</a></li>
+          <li><a href="#commissions">{ui.commercial}</a></li>
+          <li><a href="#brief">{ui.inBrief}</a></li>
+          <li><a href="#contact">{ui.contact}</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main>
@@ -199,6 +240,7 @@ const person = {
               format="webp"
               quality={90}
               loading="eager"
+              fetchpriority="high"
               draggable="false"
             />
             <svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -246,7 +288,12 @@ const person = {
       <div class="band">
         <div class="page">
       <section class="listing" id="industry">
-        <h2 class="mono">{ui.industry}</h2>
+        <details class="fold-band">
+          <summary>
+            <h2>{ui.industry}</h2>
+            <span class="fold-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="band-body">
         <p class="listing-note">{c.industryNote}</p>
         <ul class="listing-list">
           {
@@ -264,10 +311,17 @@ const person = {
             })
           }
         </ul>
+          </div>
+        </details>
       </section>
 
       <section class="listing" id="teaching">
-        <h2 class="mono">{ui.teaching}</h2>
+        <details class="fold-band">
+          <summary>
+            <h2>{ui.teaching}</h2>
+            <span class="fold-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="band-body">
         <p class="listing-note">{c.teaching.intro}</p>
         <ul class="listing-list">
           {
@@ -281,10 +335,17 @@ const person = {
             ))
           }
         </ul>
+          </div>
+        </details>
       </section>
 
       <section class="listing skills" id="skills">
-        <h2 class="mono">{ui.skills}</h2>
+        <details class="fold-band">
+          <summary>
+            <h2>{ui.skills}</h2>
+            <span class="fold-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="band-body">
         <p class="listing-note">{c.skillsNote}</p>
         <ul class="listing-list">
           {
@@ -298,10 +359,17 @@ const person = {
             ))
           }
         </ul>
+          </div>
+        </details>
       </section>
 
       <section class="listing" id="commissions">
-        <h2 class="mono">{ui.commercial}</h2>
+        <details class="fold-band">
+          <summary>
+            <h2>{ui.commercial}</h2>
+            <span class="fold-sign" aria-hidden="true"></span>
+          </summary>
+          <div class="band-body">
         <p class="listing-note">{c.commercialNote}</p>
         <ul class="listing-list">
           {
@@ -347,6 +415,8 @@ const person = {
             })
           }
         </ul>
+          </div>
+        </details>
       </section>
 
         </div>
@@ -357,7 +427,19 @@ const person = {
         <h2>{ui.inBrief}</h2>
         <div class="brief-groups">
           {
-            c.brief.map((group) => (
+            c.brief.map((group) =>
+              group.folded ? (
+                <div class="brief-group">
+                  <details class="abstract more fold">
+                    <summary class="mono">{group.label}</summary>
+                    <ul class="brief-list">
+                      {group.items.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              ) : (
               <div class="brief-group">
                 <p class="mono">{group.label}</p>
                 <ul class="brief-list">
@@ -368,22 +450,28 @@ const person = {
                 {group.more && (
                   <details class="abstract more">
                     <summary class="mono">{group.more.label}</summary>
-                    <ul class="brief-list">
-                      {group.more.items.map((line) => (
-                        <li>{line}</li>
-                      ))}
-                    </ul>
+                    {group.more.sections.map((part) => (
+                      <div class="more-part">
+                        <p class="mono">{part.title}</p>
+                        <ul class="brief-list">
+                          {part.items.map((line) => (
+                            <li>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </details>
                 )}
               </div>
-            ))
+              ),
+            )
           }
         </div>
         <div class="contact" id="contact">
           <p class="mono">{ui.contact}</p>
           <p class="contact-note">{c.contactNote}</p>
-          <a href={site.github} target="_blank" rel="noopener">github.com/slawmecz</a>
-          <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/slawomir-meczynski</a>
+          <a href={site.github} target="_blank" rel="me noopener">github.com/slawmecz</a>
+          <a href={site.linkedin} target="_blank" rel="me noopener">linkedin.com/in/slawomir-meczynski</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <div class="aside">
             <p class="mono">{c.aside.label}</p>

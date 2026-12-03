@@ -120,13 +120,13 @@ a:hover {
   color: var(--muted);
 }
 
-.top nav {
+.top-inner > nav {
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2vw, 1.6rem);
 }
 
-.top nav a {
+.top-inner > nav a {
   text-decoration: none;
   white-space: nowrap;
   padding-block: 0.9rem;
@@ -134,15 +134,103 @@ a:hover {
   background-position: left calc(100% - 0.75rem);
 }
 
-.top nav a:hover,
-.top nav a[aria-current] {
+.top-inner > nav a:hover,
+.top-inner > nav a[aria-current] {
   background-size: 100% 1px;
 }
 
-.top nav .sep {
+.top-inner > nav .sep {
   width: 1px;
   height: 0.9rem;
   background: var(--rule);
+}
+
+/* menu of sections: on phones always, on larger screens once the first screen is passed */
+
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 0;
+  height: 2.5rem;
+  margin: 0 0 0 -0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease,
+    margin 0.3s ease;
+}
+
+.burger svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+html.past-hero .burger,
+.burger[aria-expanded='true'] {
+  width: 2.5rem;
+  margin-right: 0.6rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.burger:hover,
+.burger[aria-expanded='true'] {
+  color: var(--red);
+}
+
+html:not(.js) .burger {
+  display: none;
+}
+
+.sections {
+  position: absolute;
+  top: 100%;
+  left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  min-width: 15rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 24px rgb(28 27 25 / 0.1);
+  z-index: 40;
+}
+
+.sections[hidden] {
+  display: none;
+}
+
+.sections ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sections li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.sections a {
+  display: block;
+  padding: 0.75rem 0;
+  text-decoration: none;
+  background-position: left calc(100% - 0.6rem);
+}
+
+.sections a[aria-current] {
+  color: var(--red);
+  background-size: 100% 1px;
 }
 
 /* the e-mail address under the menu link, with a copy button */
@@ -197,6 +285,29 @@ a:hover {
 
 .mail-copy:hover {
   background: var(--red);
+}
+
+.mail-write {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--ink);
+  background-image: none;
+}
+
+.mail-write:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* on touch screens the panel opens with a tap on the link */
+.mail.open .mail-pop {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -736,17 +847,76 @@ html.js .plot:not([data-state]) .pen-head {
 /* listings: industry, teaching, commissioned work */
 
 .listing {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
-  gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
-  padding-block: 2rem 2.5rem;
   border-top: 1px solid var(--rule);
 }
 
-.listing h2 {
+/* each dark section shows its title; a click opens it and closes the one that was open */
+.fold-band > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold-band > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold-band h2 {
   font-weight: 400;
-  grid-row: 1 / span 2;
-  color: var(--muted);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  font-variation-settings: 'opsz' 40;
+  transition: color 0.25s ease;
+}
+
+.fold-band > summary:hover h2,
+.fold-band > summary:focus-visible h2 {
+  color: var(--red);
+}
+
+.fold-sign {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.fold-sign::before,
+.fold-sign::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+}
+
+.fold-sign::after {
+  transform: rotate(90deg);
+}
+
+.fold-band[open] .fold-sign {
+  transform: rotate(45deg);
+  color: var(--red);
+}
+
+.band-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
+  padding-bottom: 2.5rem;
+}
+
+.band-body > * {
+  grid-column: 2;
 }
 
 .listing-note {
@@ -837,8 +1007,8 @@ html.js .plot:not([data-state]) .pen-head {
   border-top: 0;
 }
 
-.band .listing h2 {
-  color: var(--red);
+.band .fold-band h2 {
+  color: var(--paper);
 }
 
 .band .listing-name {
@@ -913,6 +1083,22 @@ html.js .plot:not([data-state]) .pen-head {
 
 .brief-group .more {
   margin-top: 0.6rem;
+}
+
+.brief-group .fold {
+  margin-top: 0;
+}
+
+.brief-group .fold summary {
+  color: var(--ink);
+}
+
+.more-part {
+  margin-top: 1.1rem;
+}
+
+.more-part .mono {
+  margin-bottom: 0.2rem;
 }
 
 .brief-group .more .brief-list {
@@ -1320,18 +1506,18 @@ html.js .plot:not([data-state]) .pen-head {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .listing {
+  .band-body {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem;
+  }
+
+  .band-body > * {
+    grid-column: 1;
   }
 
   .band .listing-list,
   .skills .listing-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .listing h2 {
-    grid-row: auto;
   }
 
   .brief h2 {
@@ -1348,7 +1534,7 @@ html.js .plot:not([data-state]) .pen-head {
     display: none;
   }
 
-  .top nav {
+  .top-inner > nav {
     width: 100%;
     justify-content: space-between;
   }
@@ -1360,15 +1546,36 @@ html.js .plot:not([data-state]) .pen-head {
     gap: 0;
   }
 
-  .top nav {
+  .top-inner > nav {
     width: 100%;
     justify-content: space-between;
     gap: 0.25rem;
   }
 
-  .top nav .sep,
-  .top nav .hide-narrow {
+  .top-inner > nav .sep,
+  .top-inner > nav .hide-narrow {
     display: none;
+  }
+
+  .burger {
+    width: 2.5rem;
+    margin-right: 0.4rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .top-inner > nav {
+    flex: 1;
+    width: auto;
+    justify-content: flex-end;
+    gap: 1.6rem;
+  }
+
+  .sections {
+    left: 0;
+    right: 0;
+    border-left: 0;
+    border-right: 0;
   }
 
   .hero-role .show-narrow {
@@ -1379,7 +1586,7 @@ html.js .plot:not([data-state]) .pen-head {
     padding: 0.5rem 0.1rem;
   }
 
-  .top nav a {
+  .top-inner > nav a {
     font-size: 0.66rem;
     letter-spacing: 0.06em;
     padding-block: 0.95rem;
@@ -1419,6 +1626,19 @@ html.js .plot:not([data-state]) .pen-head {
   }
 }
 
+/* phones: each project starts after a clear break */
+@media (max-width: 759px) {
+  .work {
+    border-top: 2px solid var(--ink);
+    padding-top: 2.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .works-list .work:first-child {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 520px) {
   .hero-text {
     grid-template-columns: minmax(0, 1fr);
@@ -1455,6 +1675,10 @@ html.js .plot:not([data-state]) .pen-head {
 
   .ruler .carriage {
     animation: none;
+  }
+
+  .fold-sign {
+    transition: none;
   }
 
   .track {

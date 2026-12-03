@@ -9,4 +9,12 @@ npm install
 npm run dev
 ```
 
+Checks:
+
+```
+npm run check      # types
+npm test           # unit tests: drawings, graph layout, the three languages
+npm run test:e2e   # browsers and devices, after npx playwright install
+```
+
 Pushing to `main` builds and deploys the site through GitHub Actions.

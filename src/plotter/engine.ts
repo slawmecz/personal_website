@@ -424,8 +424,134 @@ function setupInk(): void {
   window.addEventListener('blur', stop);
 }
 
+// The four dark sections open one at a time. Opening takes 0.45 s, closing 0.35 s,
+// and the title that was clicked stays where it is while another one closes.
+function setupBand(): void {
+  const items = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.fold-band'));
+  if (!items.length) return;
+  const ease = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
+  const body = (d: HTMLDetailsElement) => d.querySelector<HTMLElement>('.band-body')!;
+
+  const close = (d: HTMLDetailsElement) => {
+    if (reduceMotion) {
+      d.open = false;
+      return;
+    }
+    const b = body(d);
+    b.style.overflow = 'hidden';
+    const a = b.animate([{ height: `${b.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 350, easing: ease });
+    a.onfinish = () => {
+      d.open = false;
+      b.style.overflow = '';
+    };
+  };
+
+  const open = (d: HTMLDetailsElement) => {
+    d.open = true;
+    if (reduceMotion) return;
+    const b = body(d);
+    b.style.overflow = 'hidden';
+    const a = b.animate([{ height: '0px', opacity: 0 }, { height: `${b.scrollHeight}px`, opacity: 1 }], { duration: 450, easing: ease });
+    a.onfinish = () => (b.style.overflow = '');
+  };
+
+  // keep an element at the same height on screen while the page above it changes
+  const hold = (el: HTMLElement, ms: number) => {
+    const y0 = el.getBoundingClientRect().top;
+    const root = document.documentElement;
+    root.style.overflowAnchor = 'none';
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const dy = el.getBoundingClientRect().top - y0;
+      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+      if (now - t0 < ms) requestAnimationFrame(step);
+      else root.style.overflowAnchor = '';
+    };
+    requestAnimationFrame(step);
+  };
+
+  const show = (d: HTMLDetailsElement) => {
+    const others = items.filter((x) => x !== d && x.open);
+    if (others.length) hold(d.querySelector('summary')!, 500);
+    others.forEach(close);
+    open(d);
+  };
+
+  for (const d of items) {
+    d.querySelector('summary')!.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (d.open) close(d);
+      else show(d);
+    });
+  }
+
+  // a jump from the menu, or an address with #skills, opens that section
+  const fromHash = () => {
+    const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
+    const d = target?.querySelector<HTMLDetailsElement>('details.fold-band');
+    if (d && !d.open) show(d);
+  };
+  window.addEventListener('hashchange', fromHash);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+    a.addEventListener('click', () => {
+      if (a.getAttribute('href') === location.hash) setTimeout(fromHash, 0);
+    });
+  }
+  fromHash();
+}
+
+// The menu of sections: opens from the button, closes on a choice, on Escape or on a click elsewhere.
+// On larger screens the button appears once the first screen has been scrolled past.
+function setupSections(): void {
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const panel = document.querySelector<HTMLElement>('#sections');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (!btn || !panel) return;
+  const set = (open: boolean) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    set(panel.hidden !== false);
+  });
+  panel.addEventListener('click', (ev) => {
+    if ((ev.target as Element).closest('a')) set(false);
+  });
+  document.addEventListener('click', (ev) => {
+    if (!panel.hidden && !panel.contains(ev.target as Node)) set(false);
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !panel.hidden) {
+      set(false);
+      btn.focus();
+    }
+  });
+  if (hero) {
+    new IntersectionObserver(
+      ([entry]) => {
+        document.documentElement.classList.toggle('past-hero', !entry.isIntersecting);
+        if (entry.isIntersecting) set(false);
+      },
+      { rootMargin: '-40% 0px 0px 0px' },
+    ).observe(hero);
+  }
+}
+
 // Copy the e-mail address; if the clipboard is not available, select the text instead.
+// Without a mouse, a tap on the e-mail link opens the panel with the address, copy and write.
 function setupCopy(): void {
+  const mail = document.querySelector<HTMLElement>('.mail');
+  const link = mail?.querySelector<HTMLAnchorElement>(':scope > a');
+  if (mail && link && !finePointer) {
+    link.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      mail.classList.toggle('open');
+    });
+    document.addEventListener('click', (ev) => {
+      if (!mail.contains(ev.target as Node)) mail.classList.remove('open');
+    });
+  }
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     const label = btn.textContent ?? '';
     btn.addEventListener('click', async (e) => {
@@ -459,4 +585,6 @@ export function boot(): void {
   setupPortrait();
   setupInk();
   setupCopy();
+  setupSections();
+  setupBand();
 }

@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#efe9dc" />
+    <meta name="color-scheme" content="light" />
+    <title>Page not found, Slawomir Meczynski</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="page lost">
+      <p class="mono">404</p>
+      <h1>This page is not on the sheet.</h1>
+      <p>
+        <a href="/">Go to the start</a>, <a href="/pl/" lang="pl">przejdź na stronę główną</a>,
+        <a href="/nl/" lang="nl">ga naar de beginpagina</a>.
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  .lost {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+  }
+
+  .lost h1 {
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+  }
+
+  .lost .mono {
+    color: var(--red);
+  }
+</style>
