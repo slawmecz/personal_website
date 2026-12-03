@@ -127,10 +127,13 @@ test('switches language', async ({ page }) => {
 
 test('opens the folded texts', async ({ page }) => {
   await page.goto('/');
-  const more = page.locator('details.more');
-  await more.locator('summary').click();
-  await expect(more).toHaveAttribute('open', '');
-  await expect(more.locator('li').first()).toBeVisible();
+  for (const name of ['More awards and results', 'Volunteering']) {
+    const fold = page.locator('details.more', { has: page.locator('summary', { hasText: name }) });
+    await expect(fold).not.toHaveAttribute('open', '');
+    await fold.locator('summary').click();
+    await expect(fold).toHaveAttribute('open', '');
+    await expect(fold.locator('li').first()).toBeVisible();
+  }
   const abstract = page.locator('.work details.abstract').first();
   await abstract.locator('summary').click();
   await expect(abstract.locator('.abstract-body')).toBeVisible();

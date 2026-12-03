@@ -456,12 +456,21 @@ function setupBand(): void {
   };
 
   // keep an element at the same height on screen while the page above it changes
+  // any new move by the visitor ends a hold at once, so it never fights a jump or a scroll
+  const root = document.documentElement;
+  let holding = 0;
+  const stopHold = () => {
+    holding++;
+    root.style.overflowAnchor = '';
+  };
+  for (const type of ['wheel', 'touchstart', 'keydown']) window.addEventListener(type, stopHold, { passive: true });
   const hold = (el: HTMLElement, ms: number) => {
+    const id = ++holding;
     const y0 = el.getBoundingClientRect().top;
-    const root = document.documentElement;
     root.style.overflowAnchor = 'none';
     const t0 = performance.now();
     const step = (now: number) => {
+      if (id !== holding) return;
       const dy = el.getBoundingClientRect().top - y0;
       if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
       if (now - t0 < ms) requestAnimationFrame(step);
@@ -494,6 +503,7 @@ function setupBand(): void {
   window.addEventListener('hashchange', fromHash);
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     a.addEventListener('click', () => {
+      stopHold();
       if (a.getAttribute('href') === location.hash) setTimeout(fromHash, 0);
     });
   }
