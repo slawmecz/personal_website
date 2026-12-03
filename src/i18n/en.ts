@@ -216,7 +216,7 @@ export const en: Content = {
     },
     vanbelkum: {
       name: 'Vanbelkum',
-      tag: 'Intern, Michigan, February 2019',
+      tag: 'Intern, Michigan, February 2020',
       note: 'Voice and data solutions, during the exchange year in the United States.',
     },
   },

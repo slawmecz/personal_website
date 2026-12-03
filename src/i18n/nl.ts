@@ -216,7 +216,7 @@ export const nl: Content = {
     },
     vanbelkum: {
       name: 'Vanbelkum',
-      tag: 'Stagiair, Michigan, februari 2019',
+      tag: 'Stagiair, Michigan, februari 2020',
       note: 'Spraak- en dataoplossingen, tijdens het uitwisselingsjaar in de Verenigde Staten.',
     },
   },

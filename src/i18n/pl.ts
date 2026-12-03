@@ -216,7 +216,7 @@ export const pl: Content = {
     },
     vanbelkum: {
       name: 'Vanbelkum',
-      tag: 'Stażysta, Michigan, luty 2019',
+      tag: 'Stażysta, Michigan, luty 2020',
       note: 'Rozwiązania głosowe i transmisji danych, w czasie roku wymiany w Stanach Zjednoczonych.',
     },
   },
