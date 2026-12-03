@@ -233,6 +233,19 @@ html:not(.js) .burger {
   background-size: 100% 1px;
 }
 
+/* on phones the language switch sits at the bottom of this menu */
+.sections-lang {
+  margin: 0;
+  padding-bottom: 0.2rem;
+  border-top: 1px solid var(--rule);
+  gap: 1.4rem;
+}
+
+.sections .sections-lang a {
+  display: inline-block;
+  padding: 0.75rem 0.1rem;
+}
+
 /* the e-mail address under the menu link, with a copy button */
 
 .mail {
@@ -1578,12 +1591,8 @@ html.js .plot:not([data-state]) .pen-head {
     border-right: 0;
   }
 
-  .hero-role .show-narrow {
-    display: inline-flex;
-  }
-
-  .hero-role .lang a {
-    padding: 0.5rem 0.1rem;
+  .sections .show-narrow {
+    display: flex;
   }
 
   .top-inner > nav a {

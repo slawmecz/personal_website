@@ -51,6 +51,7 @@ export const en: Content = {
               'Superior rating, 98 of 100 points, for a trumpet solo at the Celebrating Life camp, 2020',
               'Qualification for the marching band state finals in Detroit, 2019',
               'Certificate of Appreciation for taking part in International Education Week, 2019',
+              'Leader of the local exchange students in the ASSE programme, 2019 to 2020: presentations in International Education Week, an exhibition at a museum in Muskegon, interviews with a Vietnam War veteran and with students from Thailand, Brazil and Norway',
             ],
           },
           {
@@ -60,6 +61,7 @@ export const en: Content = {
               'Awards of the President of Boleslawiec for achievements in education and sport, 2013 and 2018',
               'Talent of the Year, awarded by the President of Boleslawiec, 2014',
               'Best graduate and best sportsman of Primary School no. 5, 2015',
+              'Secondary School no. 4 in Boleslawiec, finished with honours, 2018',
               'Golden Feather for the best student in mathematics and music in the whole school, 2013 to 2016',
               'Diplomas of the school management and teachers council for sports results, 2014 to 2019, and for exemplary behaviour and representing the school, 2013 to 2020',
               'Recognition for a special contribution to the student council',
@@ -98,8 +100,9 @@ export const en: Content = {
           {
             title: 'Karate and sport',
             items: [
-              'Brown belt (3 kyu) after training since 2008: twelve rank certificates of the Polish Karate Federation, the Funakoshi Shotokan Karate Association and the Polish Karate Union, and eleven camps and seminars',
+              'Brown belt (1 kyu) after training since 2008: rank certificates of the Polish Karate Federation, the Funakoshi Shotokan Karate Association and the Polish Karate Union, and eleven camps and seminars',
               'Physical recreation instructor in karate, certificate of the Polish Physical Recreation Centre, 2020',
+              'Coach and camp counsellor at a karate camp of Karate Arawashi Siechnice, 2021',
               'First places in kumite: Arawashi Karate Competition, 2017; County Karate League WKF in Marcinkowice, 2016; 5th Cat Mountains Cup in Kryniczno, 2017',
               'Second places in kumite: Santa Claus Karate Competition in Siechnice, 2015; Karate Tournament in Siechnice, 2018',
               'Third places in kata: Santa Claus Karate Competition in Siechnice, 2015; Arawashi Karate Competition in Marcinkowice, 2015; 4th Open Goju Ryu Shuseikan Tournament in Winsko, 2016, where also third in kumite',
@@ -114,14 +117,18 @@ export const en: Content = {
             items: [
               'State Music School of the first and second degree in Boleslawiec, trumpet, three certificates with honours, 2014 to 2019',
               'Second place in the county Popular Music Competition with a trio, 2016',
+              'Trumpet in the Fruitport Jazz Band, in the musical The Little Mermaid and in a trumpet quartet, 2019 to 2020',
+              'Interreg Poland-Saxony project: playing with a German orchestra, 2016',
             ],
           },
           {
             title: 'Programmes and courses',
             items: [
-              'Erasmus: a three week online internship in mobile applications at Multiplicalia, Seville, 2021',
+              'Erasmus: qualified for a three week online internship in mobile applications at Multiplicalia, Seville, 2021',
               'Media and News Literacy workshops of American Councils, 2021',
               'Mindware: Critical Thinking for the Information Age, University of Michigan, 2021',
+              'English courses at the Oxpress, ProfiLingua and Expert language schools, 180 hours, 2020',
+              'Memory and concentration course of the second degree, Filipowicz method, with an excellent result, 2011',
             ],
           },
         ],
@@ -142,7 +149,7 @@ export const en: Content = {
   contactNote: 'Open to collaboration, research conversations and good questions. Write to me.',
   aside: {
     label: 'How I got here',
-    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown, and travel keeps reminding me that every system looks different from where its people stand.',
+    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown (1 kyu), and travel keeps reminding me that every system looks different from where its people stand.',
   },
   heroCaption:
     'Self portrait as an evolving knowledge graph.',
@@ -180,6 +187,7 @@ export const en: Content = {
     beholst: {
       name: 'Beholst',
       tag: 'Chief IT Architect, startup, March to November 2025',
+      note: 'A brand studio for fintech, health tech and venture-backed companies, building each brand from what the company stands for, from its message to its visual identity.',
     },
     ancora: {
       name: 'Ancora Health',
@@ -293,7 +301,7 @@ export const en: Content = {
       'Examples of recent work.',
     earlier: 'Earlier',
     inBrief: 'In brief',
-    contact: 'Contact',
+    contact: 'Where to find me',
     email: 'Email',
     copy: 'Copy',
     copied: 'Copied',
@@ -316,7 +324,7 @@ export const en: Content = {
   works: {
     distillation: {
       title: 'Room to wiggle',
-      text: 'A model trained to imitate a stronger teacher ends up better than an identical model trained on the plain answers, although both see the same data and both could represent the better solution. We asked whether the softer signal keeps the student flexible, measured as the effective rank of its weights. Distilled students do keep more of it, and the softer the teacher, the more they keep. Yet forcing that flexibility on an ordinary student does not help, while taking it away from a distilled one erases its advantage. The flexibility is the channel, not the cause.',
+      text: 'A model trained to imitate a stronger teacher ends up better than an identical model trained on the plain answers from the same data. We asked whether the softer signal keeps the student flexible, measured as the effective rank of its weights. It does, and the softer the teacher, the more flexibility remains. Yet forcing that flexibility on an ordinary student does not help, while taking it away from a distilled one erases its advantage. The flexibility is the channel, not the cause.',
       short: 'Why a student that imitates a teacher beats one that learns from plain answers.',
       catalogue:
         'Knowledge distillation. Paired language and vision students, effective rank of weights and gradients, spectral regularisation.',
@@ -324,7 +332,7 @@ export const en: Content = {
     },
     symmetry: {
       title: 'When the symmetry is not quite there',
-      text: 'Some networks are built to respect a symmetry exactly, the way a snowflake does. That is a strong advantage until the data only roughly has that symmetry, or the finite set of frames inside the network does not match it. We compared three ways of loosening the constraint on images, point clouds and molecules. Mixing several exactly symmetric templates helped most consistently. Freeing the weights after a symmetric start mostly broke the symmetry without gaining much. Loosening works when it is structured and matched to the data.',
+      text: 'Some networks are built to respect a symmetry exactly, the way a snowflake does. That helps until the data turns out to be only roughly symmetric. We compared three ways of loosening the constraint on images, point clouds and molecules. Mixing several exactly symmetric templates helped most consistently; freeing the weights after a symmetric start mostly broke the symmetry for little gain. Loosening works when it is structured and matched to the data.',
       short: 'Three ways to loosen an exactly symmetric network, and which one is worth it.',
       catalogue:
         'Equivariant networks, Platonic Transformers. Template mixing, auxiliary residuals, equivariant initialisation.',
@@ -332,7 +340,7 @@ export const en: Content = {
     },
     pretraining: {
       title: 'What a model reads before it speaks',
-      text: 'Language models learn from the open web, and the open web contains harm. We reproduced a recent method that sorts web text into safe, topical and toxic and filters it before training, checked it against two widely used moderation tools, and measured how much harm remains in three large corpora, at a reduced scale. We then stressed the classifiers with deliberately perturbed text, and counted the energy and carbon our own experiments cost.',
+      text: 'Language models learn from the open web, and the open web contains harm. We reproduced a recent method that sorts web text into safe, topical and toxic before training, checked it against two widely used moderation tools and measured the harm left in three large corpora, at a reduced scale. Then we stressed the classifiers with perturbed text and counted the energy and carbon of our own experiments.',
       short: 'Reproducing a method that filters harmful text out of web scale training data.',
       catalogue:
         'Reproduction and extension of Mendu et al. (2025). Web corpora, moderation classifiers, adversarial robustness, carbon accounting.',
@@ -340,7 +348,7 @@ export const en: Content = {
     },
     thesis: {
       title: 'Telling a model what it will be asked',
-      text: 'A knowledge graph is never finished. Models that complete it learn to guess the missing end of a link. I asked whether such a model learns faster when it is told in advance which kinds of links it will be questioned about. It does, early in training. By the end, the uninformed baseline catches up.',
+      text: 'A knowledge graph is never finished. Models that complete it guess the missing end of a link. I asked whether such a model learns faster when told in advance which kinds of links it will be asked about. It does, early in training; by the end, the uninformed baseline catches up.',
       short: 'Does a link prediction model learn faster when told what it will be asked?',
       catalogue:
         'Bachelor thesis, Vrije Universiteit Amsterdam. Supervised by Dr. Michael Cochez and Dr. Daniel Daza.',
@@ -348,7 +356,7 @@ export const en: Content = {
     },
     recommendation: {
       title: 'The items a model never recommends',
-      text: 'A newer kind of recommender does not rank items by similarity. It writes the next item as a short code, piece by piece. We reproduced a recent study claiming that such models can beat strong conventional baselines, on the two usual benchmarks and on a much larger catalogue of about ninety thousand items. The claim held only at scale, and the margin was small. Beyond accuracy, the generative model reached far fewer distinct items across all users, forty percent of the catalogue against fifty-nine. We traced that to the trained model’s own ranking, not to its search or its tokeniser, and every fix we tried bought coverage with accuracy.',
+      text: 'A newer kind of recommender writes the next item as a short code, piece by piece, instead of ranking items by similarity. We reproduced a recent study claiming that such models beat strong conventional baselines, on the two usual benchmarks and on a much larger catalogue of about ninety thousand items. The claim held only at scale, by a small margin. The generative model also reached far fewer distinct items, forty percent of the catalogue against fifty-nine. We traced that to its own ranking, not its search or tokeniser, and every fix we tried bought coverage with accuracy.',
       short: 'Reproducing a generative recommender, and finding how much of the catalogue it never shows.',
       catalogue:
         'Reproduction and extension of Lepage et al., COSETTE and MARIUS. Amazon Beauty, Sports, and Arts, Crafts and Sewing. Code and artefacts released.',

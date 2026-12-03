@@ -94,6 +94,25 @@ const profile = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ base, lang }}>
+      // Every reader gets the version in the first of their browser's languages that the site has,
+      // unless they picked one in the switch before. Other languages stay where they are.
+      // Search engines are never sent away, so each version stays in their index.
+      try {
+        if (!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
+          var want = localStorage.getItem('lang');
+          if (want !== 'en' && want !== 'pl' && want !== 'nl') {
+            want = null;
+            var list = navigator.languages || [navigator.language];
+            for (var i = 0; i < list.length && !want; i++) {
+              var code = String(list[i]).slice(0, 2).toLowerCase();
+              if (code === 'en' || code === 'pl' || code === 'nl') want = code;
+            }
+          }
+          if (want && want !== lang) location.replace(base + (want === 'en' ? '/' : '/' + want + '/') + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
     <title>{c.title}</title>
     <meta name="description" content={c.description} />
     <meta name="author" content={site.name} />
@@ -129,28 +148,6 @@ const profile = {
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    {
-      lang === 'en' && (
-        <script is:inline define:vars={{ base }}>
-          // Readers who prefer Polish or Dutch go to that version, unless they chose one before.
-          try {
-            var chosen = localStorage.getItem('lang');
-            var want = chosen;
-            if (!want) {
-              var list = navigator.languages || [navigator.language];
-              for (var i = 0; i < list.length; i++) {
-                var code = String(list[i]).slice(0, 2).toLowerCase();
-                if (code === 'pl' || code === 'nl' || code === 'en') {
-                  want = code;
-                  break;
-                }
-              }
-            }
-            if (want === 'pl' || want === 'nl') location.replace(base + '/' + want + '/');
-          } catch (e) {}
-        </script>
-      )
-    }
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -205,6 +202,15 @@ const profile = {
           <li><a href="#brief">{ui.inBrief}</a></li>
           <li><a href="#contact">{ui.contact}</a></li>
         </ul>
+        <p class="lang sections-lang show-narrow" aria-label={ui.language}>
+          {
+            langs.map((l) => (
+              <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+                {l.toUpperCase()}
+              </a>
+            ))
+          }
+        </p>
       </nav>
     </header>
 
@@ -214,15 +220,6 @@ const profile = {
         <div class="hero-text">
           <p class="hero-role mono">
             <span>{c.role}</span>
-            <span class="lang show-narrow" aria-label={ui.language}>
-              {
-                langs.map((l) => (
-                  <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
-                    {l.toUpperCase()}
-                  </a>
-                ))
-              }
-            </span>
           </p>
           <h1>
             <span>{site.first}</span>

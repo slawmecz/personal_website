@@ -51,6 +51,7 @@ export const nl: Content = {
               'Beoordeling Superior, 98 van de 100 punten, voor een trompetsolo op het kamp Celebrating Life, 2020',
               'Kwalificatie voor de staatsfinale van de marchingbands in Detroit, 2019',
               'Certificate of Appreciation voor deelname aan International Education Week, 2019',
+              'Leider van de lokale uitwisselingsstudenten in het ASSE-programma, 2019 tot 2020: presentaties tijdens International Education Week, een tentoonstelling in een museum in Muskegon, interviews met een veteraan van de Vietnamoorlog en met scholieren uit Thailand, Brazilië en Noorwegen',
             ],
           },
           {
@@ -60,6 +61,7 @@ export const nl: Content = {
               'Prijzen van de burgemeester van Boleslawiec voor prestaties in onderwijs en sport, 2013 en 2018',
               'Talent van het Jaar, toegekend door de burgemeester van Boleslawiec, 2014',
               'Beste afgestudeerde en beste sporter van basisschool nr. 5, 2015',
+              'Middelbare school nr. 4 in Boleslawiec, afgerond met onderscheiding, 2018',
               'Gouden Veer voor de beste leerling in wiskunde en muziek van de hele school, 2013 tot 2016',
               'Diploma\'s van de schoolleiding en de lerarenraad voor sportresultaten, 2014 tot 2019, en voor voorbeeldig gedrag en het vertegenwoordigen van de school, 2013 tot 2020',
               'Erkenning voor een bijzondere bijdrage aan de leerlingenraad',
@@ -98,8 +100,9 @@ export const nl: Content = {
           {
             title: 'Karate en sport',
             items: [
-              'Bruine band (3 kyu) na training sinds 2008: twaalf bandcertificaten van de Poolse Karatefederatie, de Funakoshi Shotokan Karate Association en de Poolse Karate-unie, en elf kampen en seminars',
+              'Bruine band (1 kyu) na training sinds 2008: bandcertificaten van de Poolse Karatefederatie, de Funakoshi Shotokan Karate Association en de Poolse Karate-unie, en elf kampen en seminars',
               'Instructeur bewegingsrecreatie met specialisatie karate, certificaat van het Pools Centrum voor Bewegingsrecreatie, 2020',
+              'Trainer en kampbegeleider op een karatekamp van Karate Arawashi Siechnice, 2021',
               'Eerste plaatsen in kumite: Arawashi-karatewedstrijd, 2017; districtscompetitie WKF in Marcinkowice, 2016; 5e Kattenbergenbeker in Kryniczno, 2017',
               'Tweede plaatsen in kumite: Sinterklaas-karatewedstrijd in Siechnice, 2015; karatetoernooi in Siechnice, 2018',
               'Derde plaatsen in kata: Sinterklaas-karatewedstrijd in Siechnice, 2015; Arawashi-karatewedstrijd in Marcinkowice, 2015; 4e open Goju Ryu Shuseikan-toernooi in Winsko, 2016, waar ook derde in kumite',
@@ -114,14 +117,18 @@ export const nl: Content = {
             items: [
               'Staatsmuziekschool van de eerste en tweede graad in Boleslawiec, trompet, drie diploma\'s met onderscheiding, 2014 tot 2019',
               'Tweede plaats in de districtswedstrijd populaire muziek met een trio, 2016',
+              'Trompet in de Fruitport Jazz Band, in de musical The Little Mermaid en in een trompetkwartet, 2019 tot 2020',
+              'Interreg-project Polen-Saksen: spelen met een Duits orkest, 2016',
             ],
           },
           {
             title: 'Programma\'s en cursussen',
             items: [
-              'Erasmus: een online stage van drie weken in mobiele apps bij Multiplicalia in Sevilla, 2021',
+              'Erasmus: geselecteerd voor een online stage van drie weken in mobiele apps bij Multiplicalia in Sevilla, 2021',
               'Workshops Media and News Literacy van American Councils, 2021',
               'Mindware: Critical Thinking for the Information Age, University of Michigan, 2021',
+              'Engelse cursussen bij de taalscholen Oxpress, ProfiLingua en Expert, 180 uur, 2020',
+              'Cursus geheugen en concentratie van de tweede graad volgens de methode Filipowicz, met een uitstekend resultaat, 2011',
             ],
           },
         ],
@@ -142,7 +149,7 @@ export const nl: Content = {
   contactNote: 'Open voor samenwerking, gesprekken over onderzoek en goede vragen. Schrijf me.',
   aside: {
     label: 'Hoe ik hier kwam',
-    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin, en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
+    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin (1 kyu), en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
   },
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
@@ -180,6 +187,7 @@ export const nl: Content = {
     beholst: {
       name: 'Beholst',
       tag: 'Chief IT Architect, startup, maart tot november 2025',
+      note: 'Een brandingstudio voor fintech, healthtech en door durfkapitaal gefinancierde bedrijven. Het bouwt een merk vanuit waar een bedrijf voor staat, van boodschap tot visuele identiteit.',
     },
     ancora: {
       name: 'Ancora Health',
@@ -293,7 +301,7 @@ export const nl: Content = {
       'Voorbeelden van recent werk.',
     earlier: 'Eerder',
     inBrief: 'In het kort',
-    contact: 'Contact',
+    contact: 'Waar je me vindt',
     email: 'E-mail',
     copy: 'Kopieer',
     copied: 'Gekopieerd',
@@ -316,7 +324,7 @@ export const nl: Content = {
   works: {
     distillation: {
       title: 'Speelruimte',
-      text: 'Een model dat een sterkere leraar nadoet, wordt beter dan een identiek model dat op de kale antwoorden traint, hoewel beide dezelfde data zien en beide de betere oplossing zouden kunnen voorstellen. We vroegen ons af of het zachtere signaal de leerling flexibel houdt, gemeten als de effectieve rang van zijn gewichten. Gedistilleerde leerlingen houden er inderdaad meer van over, en hoe zachter de leraar, hoe meer. Toch helpt het niet om die flexibiliteit aan een gewone leerling op te leggen, terwijl het wegnemen ervan bij een gedistilleerde leerling zijn voorsprong uitwist. De flexibiliteit is het kanaal, niet de oorzaak.',
+      text: 'Een model dat een sterkere leraar nadoet, wordt beter dan een identiek model dat op de kale antwoorden uit dezelfde data traint. We vroegen ons af of het zachtere signaal de leerling flexibel houdt, gemeten als de effectieve rang van zijn gewichten. Dat doet het, en hoe zachter de leraar, hoe meer flexibiliteit er overblijft. Toch helpt het niet om die flexibiliteit aan een gewone leerling op te leggen, terwijl het wegnemen ervan bij een gedistilleerde leerling zijn voorsprong uitwist. De flexibiliteit is het kanaal, niet de oorzaak.',
       short: 'Waarom een leerling die een leraar nadoet het wint van een die van kale antwoorden leert.',
       catalogue:
         'Kennisdistillatie. Gepaarde taal- en beeldleerlingen, effectieve rang van gewichten en gradiënten, spectrale regularisatie.',
@@ -324,7 +332,7 @@ export const nl: Content = {
     },
     symmetry: {
       title: 'Als de symmetrie er net niet is',
-      text: 'Sommige netwerken zijn gebouwd om een symmetrie exact te respecteren, zoals een sneeuwvlok dat doet. Dat is een groot voordeel, totdat de data die symmetrie maar ongeveer heeft, of de eindige set referentiekaders in het netwerk er niet bij past. We vergeleken drie manieren om de beperking te versoepelen, op beelden, puntenwolken en moleculen. Het mengen van enkele exact symmetrische sjablonen hielp het meest consequent. De gewichten vrijgeven na een symmetrische start brak vooral de symmetrie zonder veel op te leveren. Versoepelen werkt als het gestructureerd is en bij de data past.',
+      text: 'Sommige netwerken zijn gebouwd om een symmetrie exact te respecteren, zoals een sneeuwvlok dat doet. Dat helpt, totdat de data maar ongeveer symmetrisch blijkt. We vergeleken drie manieren om de beperking te versoepelen, op beelden, puntenwolken en moleculen. Het mengen van enkele exact symmetrische sjablonen hielp het meest consequent; de gewichten vrijgeven na een symmetrische start brak vooral de symmetrie, zonder veel op te leveren. Versoepelen werkt als het gestructureerd is en bij de data past.',
       short: 'Drie manieren om een exact symmetrisch netwerk te versoepelen, en welke de moeite waard is.',
       catalogue:
         'Equivariante netwerken, Platonic Transformers. Sjabloonmenging, hulpresiduen, equivariante initialisatie.',
@@ -332,7 +340,7 @@ export const nl: Content = {
     },
     pretraining: {
       title: 'Wat een model leest voordat het spreekt',
-      text: 'Taalmodellen leren van het open web, en het open web bevat schadelijke inhoud. We reproduceerden een recente methode die webtekst sorteert in veilig, gevoelig en toxisch en die filtert voor de training, toetsten haar aan twee veelgebruikte moderatietools en maten hoeveel schadelijke inhoud er in drie grote corpora overblijft, op kleinere schaal. Daarna zetten we de classificatiemodellen onder druk met opzettelijk verstoorde tekst, en telden we de energie en de CO2 die onze eigen experimenten kostten.',
+      text: 'Taalmodellen leren van het open web, en het open web bevat schadelijke inhoud. We reproduceerden een recente methode die webtekst voor de training sorteert in veilig, gevoelig en toxisch, toetsten haar aan twee veelgebruikte moderatietools en maten hoeveel schadelijke inhoud er in drie grote corpora overblijft, op kleinere schaal. Daarna zetten we de classificatiemodellen onder druk met verstoorde tekst en telden we de energie en de CO2 van onze eigen experimenten.',
       short: 'Reproductie van een methode die schadelijke tekst uit trainingsdata op webschaal filtert.',
       catalogue:
         'Reproductie en uitbreiding van Mendu et al. (2025). Webcorpora, moderatieclassificatie, robuustheid tegen verstoringen, CO2-boekhouding.',
@@ -340,14 +348,14 @@ export const nl: Content = {
     },
     thesis: {
       title: 'Een model vertellen wat het gevraagd zal worden',
-      text: 'Een kennisgraaf is nooit af. Modellen die hem aanvullen, leren het ontbrekende uiteinde van een verbinding te raden. Ik vroeg me af of zo’n model sneller leert als het vooraf te horen krijgt naar welke soorten verbindingen het gevraagd zal worden. Dat doet het, vroeg in de training. Aan het einde haalt de ongeïnformeerde basislijn het in.',
+      text: 'Een kennisgraaf is nooit af. Modellen die hem aanvullen, raden het ontbrekende uiteinde van een verbinding. Ik vroeg me af of zo’n model sneller leert als het vooraf weet naar welke soorten verbindingen het gevraagd zal worden. Dat doet het, vroeg in de training; aan het einde haalt de ongeïnformeerde basislijn het in.',
       short: 'Leert een linkvoorspellingsmodel sneller als het weet wat het gevraagd zal worden?',
       catalogue: 'Bachelorscriptie, Vrije Universiteit Amsterdam. Begeleid door dr. Michael Cochez en dr. Daniel Daza.',
       caption: 'Gegeven een kop h en een relatie r, welke staart maakt de verbinding af?',
     },
     recommendation: {
       title: 'De items die een model nooit aanbeveelt',
-      text: 'Een nieuwer soort aanbevelingssysteem rangschikt items niet op gelijkenis. Het schrijft het volgende item als een korte code, stukje voor stukje. We reproduceerden een recente studie die stelt dat zulke modellen sterke conventionele basislijnen kunnen verslaan, op de twee gebruikelijke benchmarks en op een veel grotere catalogus van ongeveer negentigduizend items. De claim hield alleen stand op grote schaal, en de marge was klein. Naast de nauwkeurigheid bereikte het generatieve model over alle gebruikers samen veel minder verschillende items, veertig procent van de catalogus tegenover negenenvijftig. We herleidden dat tot de rangschikking van het getrainde model zelf, niet tot zijn zoekprocedure of zijn tokenizer, en elke oplossing die we probeerden kocht bereik met nauwkeurigheid.',
+      text: 'Een nieuwer soort aanbevelingssysteem schrijft het volgende item als een korte code, stukje voor stukje, in plaats van items op gelijkenis te rangschikken. We reproduceerden een recente studie die stelt dat zulke modellen sterke conventionele basislijnen verslaan, op de twee gebruikelijke benchmarks en op een veel grotere catalogus van ongeveer negentigduizend items. De claim hield alleen stand op grote schaal, met een kleine marge. Het generatieve model bereikte ook veel minder verschillende items, veertig procent van de catalogus tegenover negenenvijftig. We herleidden dat tot de rangschikking van het model zelf, niet tot zijn zoekprocedure of tokenizer, en elke oplossing die we probeerden kocht bereik met nauwkeurigheid.',
       short: 'Reproductie van een generatief aanbevelingssysteem, en hoeveel van de catalogus het nooit laat zien.',
       catalogue:
         'Reproductie en uitbreiding van Lepage et al., COSETTE en MARIUS. Amazon Beauty, Sports, en Arts, Crafts and Sewing. Code en artefacten vrijgegeven.',

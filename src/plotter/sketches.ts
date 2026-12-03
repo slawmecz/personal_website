@@ -37,17 +37,17 @@ export const wideNodes: GNode[] = [
 
   // study
   { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 516, ly: 229 },
-  { id: 'uva', kind: 'place', x: 590, y: 140, label: 'University of Amsterdam', lx: 444, ly: 104 },
-  { id: 'dist', kind: 'subject', x: 670, y: 60, label: 'distillation', lx: 682, ly: 64 },
-  { id: 'rl', kind: 'subject', x: 670, y: 90, label: 'reinforcement learning', lx: 682, ly: 94 },
-  { id: 'adl', kind: 'subject', x: 670, y: 25, label: 'advanced deep learning', lx: 682, ly: 29 },
-  { id: 'cv', kind: 'subject', x: 670, y: 120, label: 'computer vision', lx: 682, ly: 124 },
-  { id: 'sym', kind: 'subject', x: 670, y: 150, label: 'symmetry', lx: 682, ly: 154 },
-  { id: 'ir', kind: 'subject', x: 670, y: 180, label: 'information retrieval', lx: 682, ly: 184 },
-  { id: 'safe', kind: 'subject', x: 670, y: 210, label: 'safe data', lx: 682, ly: 214 },
-  { id: 'rec', kind: 'subject', x: 670, y: 240, label: 'recommender systems', lx: 682, ly: 244 },
-  { id: 'gs', kind: 'subject', x: 670, y: 270, label: '3DGS', lx: 682, ly: 274 },
-  { id: 'snu', kind: 'place', x: 410, y: 70, label: 'Seoul National University', lx: 428, ly: 88 },
+  { id: 'uva', kind: 'place', x: 602, y: 148, label: 'University of Amsterdam', lx: 444, ly: 104 },
+  { id: 'dist', kind: 'subject', x: 664, y: 60, label: 'distillation', lx: 676, ly: 64 },
+  { id: 'rl', kind: 'subject', x: 664, y: 90, label: 'reinforcement learning', lx: 676, ly: 94 },
+  { id: 'adl', kind: 'subject', x: 664, y: 25, label: 'advanced deep learning', lx: 676, ly: 29 },
+  { id: 'cv', kind: 'subject', x: 664, y: 120, label: 'computer vision', lx: 676, ly: 124 },
+  { id: 'sym', kind: 'subject', x: 664, y: 150, label: 'symmetry', lx: 676, ly: 154 },
+  { id: 'ir', kind: 'subject', x: 664, y: 180, label: 'information retrieval', lx: 676, ly: 184 },
+  { id: 'safe', kind: 'subject', x: 664, y: 210, label: 'safe data', lx: 676, ly: 214 },
+  { id: 'rec', kind: 'subject', x: 664, y: 240, label: 'recommender systems', lx: 676, ly: 244 },
+  { id: 'gs', kind: 'subject', x: 664, y: 270, label: '3DGS', lx: 676, ly: 274 },
+  { id: 'snu', kind: 'place', x: 410, y: 70, label: 'Seoul National University', lx: 428, ly: 84 },
   { id: 'gest', kind: 'subject', x: 285, y: 24, label: 'gestures', lx: 271, ly: 28, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 530, y: 32, label: 'privacy', lx: 544, ly: 36 },
   { id: 'vu', kind: 'place', x: 330, y: 130, label: 'VU Amsterdam', lx: 316, ly: 146, anchor: 'end' },
@@ -70,10 +70,10 @@ export const wideNodes: GNode[] = [
   { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestra', lx: 106, ly: 389, anchor: 'end' },
   { id: 'bands', kind: 'subject', x: 140, y: 440, label: 'bands', lx: 154, ly: 444 },
   { id: 'us', kind: 'subject', x: 60, y: 480, label: 'US', lx: 46, ly: 484, anchor: 'end' },
-  { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 92, ly: 532, anchor: 'middle' },
+  { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 84, ly: 532, anchor: 'middle' },
   { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 189, ly: 469 },
   { id: 'nld', kind: 'subject', x: 120, y: 560, label: 'Netherlands', lx: 120, ly: 582, anchor: 'middle' },
-  { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 190, ly: 522, anchor: 'middle' },
+  { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 186, ly: 522, anchor: 'middle' },
   { id: 'art', kind: 'subject', x: 295, y: 490, label: 'art', lx: 295, ly: 512, anchor: 'middle' },
   { id: 'chess', kind: 'subject', x: 250, y: 525, label: 'chess', lx: 250, ly: 547, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 320, y: 550, label: 'karate', lx: 320, ly: 572, anchor: 'middle' },
@@ -91,7 +91,7 @@ export const wideNodes: GNode[] = [
   { id: 'hw', kind: 'subject', x: 790, y: 520, label: 'hardware', lx: 790, ly: 542, anchor: 'middle' },
   { id: 'na', kind: 'place', x: 660, y: 565, label: 'North America', lx: 674, ly: 569 },
   { id: 'mem', kind: 'subject', x: 780, y: 465, label: 'agent memory', lx: 780, ly: 487, anchor: 'middle' },
-  { id: 'free', kind: 'subject', x: 510, y: 500, label: 'freelance', lx: 510, ly: 522, anchor: 'middle' },
+  { id: 'free', kind: 'subject', x: 504, y: 506, label: 'freelance', lx: 504, ly: 528, anchor: 'middle' },
 
   { id: 'q', kind: 'open', x: 470, y: 565, label: 'contact me', lx: 488, ly: 570 },
 ];
@@ -100,7 +100,7 @@ export const wideEdges: GEdge[] = [
   { a: 'me', b: 'study' },
   { a: 'study', b: 'vu', label: 'AI BSc' },
   { a: 'vu', b: 'kg', label: 'thesis' },
-  { a: 'study', b: 'snu', label: 'exchange', at: 0.4 },
+  { a: 'study', b: 'snu', label: 'exchange', at: 0.3 },
   { a: 'snu', b: 'gest', label: 'robot vision' },
   { a: 'snu', b: 'priv', label: 'field study' },
   { a: 'study', b: 'uva', label: 'AI MSc, now' },
@@ -114,7 +114,7 @@ export const wideEdges: GEdge[] = [
   { a: 'uva', b: 'rec' },
   { a: 'uva', b: 'gs', label: 'thesis', below: true },
   { a: 'study', b: 'mi', label: 'exchange year' },
-  { a: 'study', b: 'bol', label: 'high school', at: 0.52 },
+  { a: 'study', b: 'bol', label: 'high school', at: 0.52, below: true },
 
   { a: 'me', b: 'sci' },
   { a: 'sci', b: 'math' },
@@ -166,7 +166,7 @@ export const tallNodes: GNode[] = [
   { id: 'gest', kind: 'subject', x: 150, y: 40, label: 'gestures', lx: 136, ly: 44, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 245, y: 35, label: 'privacy', lx: 233, ly: 39, anchor: 'end' },
   { id: 'vu', kind: 'place', x: 120, y: 150, label: 'VU Amsterdam', lx: 104, ly: 162, anchor: 'end' },
-  { id: 'kg', kind: 'subject', x: 40, y: 60, label: 'knowledge graphs', lx: 52, ly: 64 },
+  { id: 'kg', kind: 'subject', x: 36, y: 70, label: 'knowledge graphs', lx: 48, ly: 74 },
 
   { id: 'sci', kind: 'hub', x: 95, y: 235, label: 'science', lx: 109, ly: 221 },
   { id: 'math', kind: 'subject', x: 30, y: 200, label: 'mathematics', lx: 30, ly: 186 },
@@ -185,7 +185,7 @@ export const tallNodes: GNode[] = [
 
   { id: 'work', kind: 'hub', x: 295, y: 290, label: 'work', lx: 285, ly: 308, anchor: 'end' },
   { id: 'gen', kind: 'place', x: 345, y: 235, label: 'Genosen', lx: 352, ly: 221, anchor: 'end' },
-  { id: 'inf', kind: 'place', x: 320, y: 365, label: 'Infosys', lx: 334, ly: 369 },
+  { id: 'inf', kind: 'place', x: 320, y: 365, label: 'Infosys', lx: 329, ly: 369 },
   { id: 'free', kind: 'subject', x: 300, y: 395, label: 'freelance', lx: 314, ly: 399 },
 
   { id: 'q', kind: 'open', x: 330, y: 470, label: 'contact me', lx: 330, ly: 494, anchor: 'middle' },
@@ -219,7 +219,7 @@ export const tallEdges: GEdge[] = [
   { a: 'work', b: 'gen' },
   { a: 'work', b: 'inf' },
   { a: 'work', b: 'free' },
-  { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true },
+  { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true, below: true },
 ];
 
 function drawNode(pad: Pad, n: GNode, w: Words): void {

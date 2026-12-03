@@ -51,6 +51,7 @@ export const pl: Content = {
               'Ocena Superior, 98 na 100 punktów, za solo na trąbce na obozie Celebrating Life, 2020',
               'Awans do finału stanowego orkiestr marszowych w Detroit, 2019',
               'Certificate of Appreciation za udział w International Education Week, 2019',
+              'Lider lokalnej grupy uczniów z wymiany w programie ASSE, 2019 do 2020: prezentacje w ramach International Education Week, wystawa w muzeum w Muskegon, wywiady z weteranem wojny w Wietnamie oraz z uczniami z Tajlandii, Brazylii i Norwegii',
             ],
           },
           {
@@ -60,6 +61,7 @@ export const pl: Content = {
               'Nagrody Prezydenta Bolesławca za osiągnięcia w nauce i sporcie, 2013 i 2018',
               'Talent Roku, nagroda Prezydenta Bolesławca, 2014',
               'Najlepszy absolwent i najlepszy sportowiec Szkoły Podstawowej nr 5, 2015',
+              'Gimnazjum nr 4 w Bolesławcu, ukończone z wyróżnieniem, 2018',
               'Złote Pióro dla najlepszego ucznia z matematyki i muzyki w całej szkole, 2013 do 2016',
               'Dyplomy dyrekcji i rady pedagogicznej za wyniki sportowe, 2014 do 2019, oraz za wzorowe zachowanie i reprezentowanie szkoły, 2013 do 2020',
               'Wyróżnienie za szczególny wkład w działalność samorządu uczniowskiego',
@@ -98,8 +100,9 @@ export const pl: Content = {
           {
             title: 'Karate i sport',
             items: [
-              'Brązowy pas (3 kyu) po treningach od 2008 roku: dwanaście certyfikatów stopni Polskiego Związku Karate, Funakoshi Shotokan Karate Association i Polskiej Unii Karate oraz jedenaście obozów i seminariów',
+              'Brązowy pas (1 kyu) po treningach od 2008 roku: certyfikaty stopni Polskiego Związku Karate, Funakoshi Shotokan Karate Association i Polskiej Unii Karate oraz jedenaście obozów i seminariów',
               'Instruktor rekreacji ruchowej ze specjalnością karate, certyfikat Polskiego Centrum Rekreacji Ruchowej, 2020',
+              'Trener i wychowawca na obozie karate klubu Karate Arawashi Siechnice, 2021',
               'Pierwsze miejsca w kumite: Zawody Karate Arawashi, 2017; Powiatowa Liga Karate WKF w Marcinkowicach, 2016; V Turniej Karate o Puchar Gór Kocich w Kryniczne, 2017',
               'Drugie miejsca w kumite: Mikołajkowe Zawody Karate w Siechnicach, 2015; Turniej Karate w Siechnicach, 2018',
               'Trzecie miejsca w kata: Mikołajkowe Zawody Karate w Siechnicach, 2015; Zawody Karate Arawashi w Marcinkowicach, 2015; IV Otwarty Turniej Karate Goju Ryu Shuseikan w Wińsku, 2016, gdzie także trzecie w kumite',
@@ -114,14 +117,18 @@ export const pl: Content = {
             items: [
               'Państwowa Szkoła Muzyczna I i II stopnia w Bolesławcu, trąbka, trzy świadectwa z wyróżnieniem, 2014 do 2019',
               'Drugie miejsce w powiatowym Konkursie Muzyki Popularnej w trio, 2016',
+              'Trąbka w Fruitport Jazz Band, w musicalu The Little Mermaid i w kwartecie trąbkowym, 2019 do 2020',
+              'Projekt Interreg Polska-Saksonia: gra z niemiecką orkiestrą, 2016',
             ],
           },
           {
             title: 'Programy i kursy',
             items: [
-              'Erasmus: trzytygodniowy staż online z aplikacji mobilnych w firmie Multiplicalia w Sewilli, 2021',
+              'Erasmus: kwalifikacja na trzytygodniowy staż online z aplikacji mobilnych w firmie Multiplicalia w Sewilli, 2021',
               'Warsztaty Media and News Literacy organizacji American Councils, 2021',
               'Mindware: Critical Thinking for the Information Age, University of Michigan, 2021',
+              'Kursy języka angielskiego w szkołach językowych Oxpress, ProfiLingua i Expert, 180 godzin, 2020',
+              'Kurs pamięci i koncentracji II stopnia metodą Filipowicza, z wynikiem celującym, 2011',
             ],
           },
         ],
@@ -142,7 +149,7 @@ export const pl: Content = {
   contactNote: 'Chętnie podejmę współpracę i rozmowę o badaniach, dobre pytania też mile widziane. Napisz do mnie.',
   aside: {
     label: 'Jak tu trafiłem',
-    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego, a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
+    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego (1 kyu), a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
   },
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
@@ -180,6 +187,7 @@ export const pl: Content = {
     beholst: {
       name: 'Beholst',
       tag: 'Główny architekt IT, startup, marzec do listopada 2025',
+      note: 'Studio brandingowe dla firm z branży fintech i health tech oraz spółek finansowanych przez fundusze venture capital. Markę buduje od wartości, które firma reprezentuje, od przekazu po identyfikację wizualną.',
     },
     ancora: {
       name: 'Ancora Health',
@@ -293,7 +301,7 @@ export const pl: Content = {
       'Przykłady ostatnich prac.',
     earlier: 'Wcześniejsze',
     inBrief: 'W skrócie',
-    contact: 'Kontakt',
+    contact: 'Gdzie mnie znaleźć',
     email: 'E-mail',
     copy: 'Kopiuj',
     copied: 'Skopiowano',
@@ -316,7 +324,7 @@ export const pl: Content = {
   works: {
     distillation: {
       title: 'Luz na naukę',
-      text: 'Model uczony naśladowania silniejszego nauczyciela wypada lepiej niż identyczny model uczony na gołych odpowiedziach, choć oba widzą te same dane i oba mogłyby to lepsze rozwiązanie przedstawić. Zapytaliśmy, czy łagodniejszy sygnał nauczyciela utrzymuje ucznia bardziej elastycznym, mierząc to efektywną rangą jego wag. Destylowani uczniowie rzeczywiście zachowują jej więcej, a im łagodniejszy nauczyciel, tym więcej. Jednak wymuszenie tej elastyczności na zwykłym uczniu nie pomaga, a odebranie jej destylowanemu niweczy jego przewagę. Elastyczność jest kanałem, nie przyczyną.',
+      text: 'Model uczony naśladowania silniejszego nauczyciela wypada lepiej niż identyczny model uczony na gołych odpowiedziach z tych samych danych. Zapytaliśmy, czy łagodniejszy sygnał nauczyciela utrzymuje ucznia bardziej elastycznym, mierząc to efektywną rangą jego wag. Utrzymuje, a im łagodniejszy nauczyciel, tym więcej tej elastyczności zostaje. Jednak wymuszenie jej na zwykłym uczniu nie pomaga, a odebranie jej destylowanemu niweczy jego przewagę. Elastyczność jest kanałem, nie przyczyną.',
       short: 'Dlaczego uczeń naśladujący nauczyciela wygrywa z uczniem uczonym na gołych odpowiedziach.',
       catalogue:
         'Destylacja wiedzy. Pary uczniów językowych i wizyjnych, efektywna ranga wag i gradientów, regularyzacja spektralna.',
@@ -324,7 +332,7 @@ export const pl: Content = {
     },
     symmetry: {
       title: 'Gdy symetria jest tylko prawie',
-      text: 'Niektóre sieci zbudowane są tak, by zachowywać symetrię dokładnie, jak płatek śniegu. To wielka zaleta, dopóki dane mają tę symetrię tylko w przybliżeniu albo skończony zbiór układów odniesienia wewnątrz sieci do niej nie pasuje. Porównaliśmy trzy sposoby poluzowania tego ograniczenia na obrazach, chmurach punktów i cząsteczkach. Najbardziej spójnie pomagało mieszanie kilku dokładnie symetrycznych szablonów. Uwolnienie wag po symetrycznym starcie przeważnie psuło symetrię, niewiele dając w zamian. Poluzowanie działa, gdy ma strukturę i jest dopasowane do danych.',
+      text: 'Niektóre sieci zbudowane są tak, by zachowywać symetrię dokładnie, jak płatek śniegu. To zaleta, dopóki dane nie okażą się symetryczne tylko w przybliżeniu. Porównaliśmy trzy sposoby poluzowania tego ograniczenia na obrazach, chmurach punktów i cząsteczkach. Najbardziej spójnie pomagało mieszanie kilku dokładnie symetrycznych szablonów; uwolnienie wag po symetrycznym starcie przeważnie psuło symetrię, niewiele dając w zamian. Poluzowanie działa, gdy ma strukturę i jest dopasowane do danych.',
       short: 'Trzy sposoby poluzowania dokładnie symetrycznej sieci i który z nich jest tego wart.',
       catalogue:
         'Sieci ekwiwariantne, Platonic Transformers. Mieszanie szablonów, pomocnicze połączenia resztkowe, inicjalizacja ekwiwariantna.',
@@ -332,7 +340,7 @@ export const pl: Content = {
     },
     pretraining: {
       title: 'Co model czyta, zanim przemówi',
-      text: 'Modele językowe uczą się z otwartej sieci, a otwarta sieć zawiera szkodliwe treści. Odtworzyliśmy niedawną metodę, która dzieli teksty z sieci na bezpieczne, drażliwe i toksyczne i filtruje je przed treningiem, sprawdziliśmy ją wobec dwóch powszechnie używanych narzędzi moderacji i zmierzyliśmy, ile szkodliwych treści zostaje w trzech dużych korpusach, w zmniejszonej skali. Potem poddaliśmy klasyfikatory próbie celowo zniekształconym tekstem i policzyliśmy energię oraz ślad węglowy własnych eksperymentów.',
+      text: 'Modele językowe uczą się z otwartej sieci, a otwarta sieć zawiera szkodliwe treści. Odtworzyliśmy niedawną metodę, która przed treningiem dzieli teksty z sieci na bezpieczne, drażliwe i toksyczne, sprawdziliśmy ją wobec dwóch powszechnie używanych narzędzi moderacji i zmierzyliśmy, ile szkodliwych treści zostaje w trzech dużych korpusach, w zmniejszonej skali. Potem poddaliśmy klasyfikatory próbie zniekształconym tekstem i policzyliśmy energię oraz ślad węglowy własnych eksperymentów.',
       short: 'Odtworzenie metody, która odfiltrowuje szkodliwe teksty z danych treningowych w skali sieci.',
       catalogue:
         'Reprodukcja i rozszerzenie pracy Mendu i in. (2025). Korpusy sieciowe, klasyfikatory moderacji, odporność na zniekształcenia, rachunek emisji.',
@@ -340,14 +348,14 @@ export const pl: Content = {
     },
     thesis: {
       title: 'Powiedzieć modelowi, o co zostanie zapytany',
-      text: 'Graf wiedzy nigdy nie jest skończony. Modele, które go uzupełniają, uczą się zgadywać brakujący koniec połączenia. Zapytałem, czy taki model uczy się szybciej, gdy z góry wie, o jakie rodzaje połączeń będzie pytany. Uczy się, na początku treningu. Pod koniec niepoinformowany model bazowy go dogania.',
+      text: 'Graf wiedzy nigdy nie jest skończony. Modele, które go uzupełniają, zgadują brakujący koniec połączenia. Zapytałem, czy taki model uczy się szybciej, gdy z góry wie, o jakie rodzaje połączeń będzie pytany. Uczy się, na początku treningu; pod koniec niepoinformowany model bazowy go dogania.',
       short: 'Czy model przewidujący połączenia uczy się szybciej, gdy wie, o co zostanie zapytany?',
       catalogue: 'Praca licencjacka, Vrije Universiteit Amsterdam. Opiekunowie: dr Michael Cochez i dr Daniel Daza.',
       caption: 'Dany jest węzeł h i relacja r. Który węzeł t domyka połączenie?',
     },
     recommendation: {
       title: 'Produkty, których model nigdy nie poleca',
-      text: 'Nowszy rodzaj systemu rekomendacji nie szereguje produktów według podobieństwa. Zapisuje następny produkt jako krótki kod, kawałek po kawałku. Odtworzyliśmy niedawne badanie, które twierdzi, że takie modele mogą pokonać silne klasyczne modele bazowe, na dwóch zwyczajowych zbiorach i na znacznie większym katalogu około dziewięćdziesięciu tysięcy produktów. Twierdzenie utrzymało się tylko w dużej skali, a przewaga była niewielka. Poza trafnością model generatywny docierał łącznie do znacznie mniejszej liczby różnych produktów, czterdziestu procent katalogu wobec pięćdziesięciu dziewięciu. Wyśledziliśmy, że bierze się to z rankingu samego wytrenowanego modelu, nie z przeszukiwania ani tokenizatora, a każda próba naprawy kupowała pokrycie kosztem trafności.',
+      text: 'Nowszy rodzaj systemu rekomendacji zamiast szeregować produkty według podobieństwa zapisuje następny produkt jako krótki kod, kawałek po kawałku. Odtworzyliśmy niedawne badanie, według którego takie modele pokonują silne klasyczne modele bazowe, na dwóch zwyczajowych zbiorach i na znacznie większym katalogu około dziewięćdziesięciu tysięcy produktów. Twierdzenie utrzymało się tylko w dużej skali, z niewielką przewagą. Model generatywny docierał też do znacznie mniejszej liczby różnych produktów, czterdziestu procent katalogu wobec pięćdziesięciu dziewięciu. Źródłem okazał się ranking samego modelu, nie przeszukiwanie ani tokenizator, a każda próba naprawy kupowała pokrycie kosztem trafności.',
       short: 'Reprodukcja generatywnego systemu rekomendacji i tego, jak dużej części katalogu nigdy nie pokazuje.',
       catalogue:
         'Reprodukcja i rozszerzenie pracy Lepage i in., COSETTE i MARIUS. Amazon Beauty, Sports oraz Arts, Crafts and Sewing. Kod i artefakty udostępnione.',

@@ -12,6 +12,9 @@ test.use({ locale: 'en-GB' });
 
 for (const p of pages) {
   test.describe(`${p.lang} page`, () => {
+    // each version is read by a browser in its own language, so it is not sent to another one
+    test.use({ locale: { en: 'en-GB', pl: 'pl-PL', nl: 'nl-NL' }[p.lang] });
+
     test('loads without errors', async ({ page }) => {
       const errors: string[] = [];
       const failed: string[] = [];
@@ -149,11 +152,16 @@ test('the menu of sections takes you anywhere', async ({ page }) => {
 });
 
 test('switches language', async ({ page }) => {
+  // on phones the switch is inside the menu of sections, so open it first
+  const pick = async (l: string) => {
+    if (!(await page.locator(`.lang a[lang="${l}"]:visible`).count())) await page.locator('.burger').click();
+    await page.locator(`.lang a[lang="${l}"]:visible`).first().click();
+  };
   await page.goto('/');
-  await page.locator('.lang a[lang="pl"]:visible').first().click();
+  await pick('pl');
   await expect(page).toHaveURL(/\/pl\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
-  await page.locator('.lang a[lang="nl"]:visible').first().click();
+  await pick('nl');
   await expect(page).toHaveURL(/\/nl\/$/);
   // a chosen language is remembered over the browser's preference
   await page.goto('/');
@@ -193,6 +201,58 @@ test.describe('a visitor whose browser prefers Dutch', () => {
   test('lands on the Dutch page', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/nl\/$/);
+  });
+});
+
+test.describe('a reader with an English browser opening a Polish link', () => {
+  test.use({ locale: 'en-GB' });
+  test('gets the English page at the same place', async ({ page }) => {
+    await page.goto('/pl/#works');
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/#works$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+});
+
+test.describe('a reader with a Dutch browser opening a Polish link', () => {
+  test.use({ locale: 'nl-NL' });
+  test('gets the Dutch page', async ({ page }) => {
+    await page.goto('/pl/');
+    await expect(page).toHaveURL(/\/nl\/$/);
+  });
+});
+
+test.describe('a reader whose browser has none of the three languages', () => {
+  test.use({ locale: 'de-DE' });
+  test('stays on the page that was opened', async ({ page }) => {
+    await page.goto('/pl/');
+    await page.waitForLoadState('load');
+    await expect(page).toHaveURL(/\/pl\/$/);
+    await page.goto('/');
+    await page.waitForLoadState('load');
+    await expect(page).toHaveURL(/^http:\/\/[^/]+\/$/);
+  });
+});
+
+test.describe('a search engine', () => {
+  test.use({ locale: 'en-US', userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' });
+  test('is never sent to another version', async ({ page }) => {
+    for (const path of ['/pl/', '/nl/']) {
+      await page.goto(path);
+      await page.waitForLoadState('load');
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+    }
+  });
+});
+
+test.describe('a reader who picked a language in the switch', () => {
+  test.use({ locale: 'en-GB' });
+  test('keeps it on every version, over the browser language', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.setItem('lang', 'pl'));
+    await page.goto('/nl/');
+    await expect(page).toHaveURL(/\/pl\/$/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/pl\/$/);
   });
 });
 

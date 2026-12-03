@@ -520,8 +520,24 @@ function setupBand(): void {
   // A jump from the menu, or an address with #skills, opens that section. The others close
   // at once, before the browser works out where to scroll, so the jump lands on the title.
   const foldOf = (hash: string) => (hash.length > 1 ? (document.getElementById(hash.slice(1))?.querySelector<HTMLDetailsElement>('details.fold-band') ?? null) : null);
+  // While the browser scrolls there, the section opens and the page grows. Scroll anchoring would
+  // keep the old view in place and the jump would miss (seen in Safari on small phones), so it is
+  // off until the page has stopped moving.
   const jump = (d: HTMLDetailsElement) => {
     stopHold();
+    const id = ++holding;
+    root.style.overflowAnchor = 'none';
+    const t0 = performance.now();
+    let y = window.scrollY;
+    let still = 0;
+    const watch = (now: number) => {
+      if (id !== holding) return;
+      still = window.scrollY === y ? still + 1 : 0;
+      y = window.scrollY;
+      if ((now - t0 > 600 && still > 10) || now - t0 > 3000) release();
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
     for (const x of items) if (x !== d && x.open) close(x, true);
     if (!d.open || closing.has(d)) open(d);
   };
