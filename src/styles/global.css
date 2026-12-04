@@ -8,9 +8,24 @@
   --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
 
-  --gutter: clamp(1rem, 4vw, 4rem);
+  --gutter: 1rem;
   --max: 1320px;
   --top-h: 3rem;
+}
+
+/* The margin at the sides grows with the screen: max(1rem, min(4vw, 4rem)) is the same as
+   clamp(1rem, 4vw, 4rem), written so that older Safari (12 and 13) understands it too.
+   Browsers that know neither keep a fixed margin. */
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@supports (width: max(1rem, 4vw)) {
+  :root {
+    --gutter: max(1rem, min(4vw, 4rem));
+  }
 }
 
 * {
@@ -102,7 +117,8 @@ a:hover {
 .top-inner {
   max-width: var(--max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
   min-height: var(--top-h);
   display: flex;
   align-items: center;
@@ -343,10 +359,19 @@ li {
 .page {
   max-width: var(--max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-section {
+/* jumps to a section, and the keyboard moving from link to link through the page, stop below
+   the sticky top line, never under it (the top line itself has no margin, so moving through
+   its own links never scrolls the page) */
+section,
+main a,
+main button,
+main summary,
+footer a,
+footer button {
   scroll-margin-top: calc(var(--top-h) + 1rem);
 }
 
@@ -1757,4 +1782,89 @@ html.js .plot:not([data-state]) .pen-head {
 .earlier-text .abstract {
   margin-top: auto;
   padding-top: 0.4rem;
+}
+
+/* Older browsers (Safari before 14.1, from spring 2021) leave out the gap between the items
+   of a row. The same versions do not know `inset` either, so the question below picks them
+   out, and they get margins instead. Newer browsers skip this whole block. */
+@supports not (inset: 0) {
+  .top-inner > * + * {
+    margin-left: 1.5rem;
+  }
+
+  .top-inner > nav > * + * {
+    margin-left: 1.2rem;
+  }
+
+  .top-name > * + *,
+  .hero-role > * + *,
+  .fold-band > summary > * + *,
+  .listing-sites li > * + * {
+    margin-left: 1rem;
+  }
+
+  .mail-pop > * + * {
+    margin-left: 0.9rem;
+  }
+
+  .lang > * + * {
+    margin-left: 0.6rem;
+  }
+
+  .work-links > * + * {
+    margin-left: 1.2rem;
+  }
+
+  .foot-seed > * + * {
+    margin-left: 1.5rem;
+  }
+
+  .abstract summary::before {
+    margin-right: 0.5rem;
+  }
+
+  .work-meta > * + * {
+    margin-top: 0.8rem;
+  }
+
+  .contact > * + * {
+    margin-top: 0.2rem;
+  }
+
+  .hero-links > * {
+    margin: 0 1.5rem 0.4rem 0;
+  }
+
+  .listing-head > * {
+    margin: 0 0.9rem 0.2rem 0;
+  }
+
+  .foot-inner > * {
+    margin: 0 2rem 0.8rem 0;
+  }
+
+  @media (max-width: 1099px) {
+    .work-meta > *,
+    .work-meta > * + * {
+      margin: 0 1.5rem 0.4rem 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .top-inner > * + * {
+      margin-left: 0;
+    }
+
+    .top-inner > nav > * + * {
+      margin-left: 1.6rem;
+    }
+
+    .top-inner > nav .lang > * + * {
+      margin-left: 0.7rem;
+    }
+
+    .mail-pop > * + * {
+      margin: 0.7rem 0.9rem 0 0;
+    }
+  }
 }

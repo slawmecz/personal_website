@@ -549,7 +549,10 @@ function setupBand(): void {
       still = window.scrollY === y ? still + 1 : 0;
       y = window.scrollY;
       if ((now - t0 > 600 && still > 10) || now - t0 > 4000) {
-        const off = section.getBoundingClientRect().top - (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+        // where the browser aims the jump: the section's scroll margin (room for the sticky top
+        // line), plus the page's scroll padding if it ever gets one
+        const aim = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+        const off = section.getBoundingClientRect().top - aim;
         if (!corrected && Math.abs(off) > 2 && now - t0 <= 4000) {
           corrected = true;
           still = 0;
@@ -608,9 +611,18 @@ function setupSections(): void {
     }
   });
   if (hero && 'IntersectionObserver' in window) {
+    // Folded away (on larger screens, on the first screen) the button cannot be seen, so the
+    // keyboard skips it as well; on phones it is always there.
+    const narrow = window.matchMedia('(max-width: 700px)');
+    const reachable = () => {
+      btn.tabIndex = narrow.matches || document.documentElement.classList.contains('past-hero') ? 0 : -1;
+    };
+    // (Safari before 14 cannot listen here; there the next scroll past the first screen updates it)
+    if (typeof narrow.addEventListener === 'function') narrow.addEventListener('change', reachable);
     new IntersectionObserver(
       ([entry]) => {
         document.documentElement.classList.toggle('past-hero', !entry.isIntersecting);
+        reachable();
         if (entry.isIntersecting) set(false);
       },
       { rootMargin: '-40% 0px 0px 0px' },
