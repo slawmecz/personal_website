@@ -156,17 +156,17 @@ export const pl: Content = {
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
   portraitAlt: 'Portret: Slawomir Meczynski',
-  researchNote: 'Projekty i stanowiska badawcze, na uczelniach i w laboratorium.',
+  researchNote: 'Projekty i stanowiska badawcze, na uczelniach i w laboratoriach.',
   research: {
     robots: {
       name: 'Embodied AI',
       tag: 'Projekt badawczy, Uniwersytet Amsterdamski, od października 2026',
-      note: 'Agenci oparci na modelach językowych, którzy piszą programy sterujące ramionami robotów. Najpierw odtworzyłem istniejący system w symulacji i przetestowałem własne rozszerzenie tego systemu, a teraz badam, jak tacy agenci mogą uczyć się z zadań, które już rozwiązali. Eksperymenty projektuję i prowadzę na holenderskim superkomputerze krajowym, z otwartymi modelami do 32 miliardów parametrów.',
+      note: 'Agenci oparci na modelach językowych, którzy piszą programy sterujące ramionami robotów (embodied AI). Najpierw odtworzyłem istniejący system w symulatorze LIBERO i zbudowałem jego własne rozszerzenie, w którym agent przepisuje program robota w trakcie wykonywania zadania. Teraz badam, jak tacy agenci mogą uczyć się z zadań, które już rozwiązali: co powinni zapamiętywać i kiedy to doświadczenie pomaga, a kiedy szkodzi w nowym zadaniu. Zbudowałem cały pipeline (pętlę agenta, serwowanie modeli, dostrajanie i ślepą ewaluację na ukrytych scenach testowych) i uruchamiam go na holenderskim superkomputerze krajowym Snellius, z otwartymi modelami do 32 miliardów parametrów. Do tej pory przeprowadziłem ponad 400 przebiegów agenta w kilku eksperymentach, a każdy z nich był zaplanowany i spisany przed uruchomieniem, z warunkami kontrolnymi i punktami odniesienia. W kolejnym kroku rozszerzam badanie o silniejszy model z czołówki (frontier) i o uczenie ciągłe, w którym doświadczenie zapisuje się w wagach modelu.',
     },
     scenes: {
       name: 'Rekonstrukcja 3D z niewielu ujęć',
       tag: 'Projekt badawczy, Uniwersytet Amsterdamski',
-      note: 'Odtwarzanie całej sceny wnętrza metodą 3D Gaussian Splatting z zaledwie kilku zdjęć. Generatywne modele obrazu uzupełniają to, czego nie pokazuje żadne zdjęcie, a modele geometryczne pilnują głębi i położenia kamer. Praca obejmuje dostrajanie wielowidokowego modelu dyfuzyjnego o 5 miliardach parametrów, a każda analiza jest zaplanowana, zanim eksperyment ruszy.',
+      note: 'Odtwarzanie całej sceny wnętrza metodą 3D Gaussian Splatting z zaledwie kilku zdjęć. Modele generatywne uzupełniają to, czego nie pokazuje żadne zdjęcie, a priory geometryczne z modeli bazowych 3D (3D foundation models) kierują głębią i strukturą 3D. Na holenderskim superkomputerze krajowym dostroiłem wielowidokowy model dyfuzyjny o 5 miliardach parametrów i rozszerzyłem go o warunkowanie głębią, prowadzenie przekształconymi zdjęciami (warping), opisy scen z modelu wizyjno-językowego, funkcje straty dla spójności głębi i spójności między widokami oraz własne ograniczenia geometryczne wewnątrz pętli generowania. Eksperymenty przebiegają według planów analizy ustalonych przed ich uruchomieniem, z przedziałami ufności, osobną oceną obszarów widocznych i niewidocznych na zdjęciach oraz porównaniami z najnowszymi metodami z czołówki. Pierwsze wyniki są obiecujące, zwłaszcza pod względem dokładności głębi, a teraz projektuję nową architekturę, która równoważy wierną rekonstrukcję z generatywnym uzupełnianiem.',
     },
     genosen: {
       name: 'Genosen',
@@ -184,7 +184,7 @@ export const pl: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'Stażysta badawczy AI, InStep, Indie, czerwiec do sierpnia 2026',
-      note: 'Pamięć długoterminowa dla agentów budowanych w Topaz AI Next, niskokodowym narzędziu Infosys do tworzenia agentów. Fakty są zapamiętywane według znaczenia między sesjami, zostają na serwerach firmy i włącza się je jednym przełącznikiem. Na teście długich rozmów pamięć odzyskiwała około 71 procent trafności pełnego kontekstu przy około 2 procentach kosztu tokenów.',
+      note: 'Agenci budowani w Neural Connect, niskokodowym narzędziu do tworzenia agentów w Infosys Topaz AI Next, zaczynali dotąd każdą sesję od zera. Zaprojektowałem, zbudowałem i oceniłem pamięć długoterminową między sesjami jako działającą funkcję wewnątrz platformy: samodzielny silnik (Mem0 i pgvector) włączany jednym przełącznikiem w węźle Agent, z dwuwarstwowym zabezpieczeniem prywatności i pamięcią epizodyczną, działający w całości na serwerach firmy. Zamiast wklejać do promptu całe transkrypcje, agent wydobywa, scala i przywołuje tylko istotne fakty. Na benchmarku LoCoMo kontekst w chwili zapytania zmalał o 98 procent przy zachowaniu około 71 procent trafności pełnego kontekstu, a w rozumowaniu czasowym i na pytaniach podchwytliwych pamięć wypadła nawet lepiej niż pełny kontekst. Pracę opisałem w raporcie technicznym, a funkcja ma teraz zostać włączona bezpośrednio do platformy.',
     },
     beholst: {
       name: 'Beholst',

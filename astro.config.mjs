@@ -32,7 +32,9 @@ export default defineConfig({
   // images may load or run (the inline ones by their hash). GitHub Pages cannot send headers.
   security: {
     csp: {
-      // the two small scripts at the top of the body (language, plotter flag), by their exact hash
+      // the small inline scripts, by their exact hash (src/data/inline.mjs). The language script
+      // runs above the policy, at the very top of the head, so the policy does not cover it; its
+      // hash is listed anyway, so nothing breaks if it ever moves below.
       scriptDirective: { hashes: inlineScripts.map(sha256) },
       directives: [
         "default-src 'self'",

@@ -1,0 +1,33 @@
+name: Live site
+
+# Once a week the published site is opened the way a visitor opens it: every language in
+# Chrome, Firefox and an iPhone, every drawing, the console, the redirects to https, the
+# sitemap, the certificate and the date until which the domain is paid. A failure sends
+# the usual GitHub e-mail.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --config tests/live/playwright.config.ts
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-results
+          path: test-results-live/
+          retention-days: 14

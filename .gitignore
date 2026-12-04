@@ -4,4 +4,5 @@ dist/
 .DS_Store
 npm-debug.log*
 test-results/
+test-results-live/
 playwright-report/

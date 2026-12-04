@@ -156,17 +156,17 @@ export const nl: Content = {
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
   portraitAlt: 'Portret van Slawomir Meczynski',
-  researchNote: 'Onderzoeksprojecten en -functies, aan universiteiten en in een lab.',
+  researchNote: 'Onderzoeksprojecten en -functies, aan universiteiten en in labs.',
   research: {
     robots: {
       name: 'Embodied AI',
       tag: 'Onderzoeksproject, Universiteit van Amsterdam, sinds oktober 2026',
-      note: 'Agents op basis van taalmodellen die programma\'s schrijven om robotarmen aan te sturen. Nadat ik een bestaand systeem in simulatie had gereproduceerd en een eigen uitbreiding ervan had getest, onderzoek ik nu hoe zulke agents kunnen leren van taken die ze eerder hebben opgelost. Ik ontwerp en draai de experimenten op de nationale supercomputer, met open modellen tot 32 miljard parameters.',
+      note: 'Agents op basis van taalmodellen die programma\'s schrijven om robotarmen aan te sturen (embodied AI). Eerst heb ik een bestaand systeem gereproduceerd in de LIBERO-simulator en er een eigen uitbreiding op gebouwd, waarin de agent het robotprogramma herschrijft terwijl de taak loopt. Nu onderzoek ik hoe zulke agents kunnen leren van taken die ze eerder hebben opgelost: wat ze moeten onthouden, en wanneer die ervaring een nieuwe taak helpt of juist schaadt. Ik heb de volledige pipeline gebouwd (de agentlus, het serveren van de modellen, het finetunen en een blinde evaluatie op verborgen testscènes) en draai die op de nationale supercomputer Snellius, met open modellen tot 32 miljard parameters. Tot nu toe heb ik meer dan 400 agentruns gedaan in meerdere experimenten, elk vooraf gepland en vastgelegd, met controlecondities en baselines. Als volgende stap breid ik het onderzoek uit naar een sterker frontiermodel en naar continual learning, waarbij de ervaring in de gewichten van het model wordt opgeslagen.',
     },
     scenes: {
       name: '3D-reconstructie uit weinig beelden',
       tag: 'Onderzoeksproject, Universiteit van Amsterdam',
-      note: 'Een complete binnenruimte reconstrueren met 3D Gaussian Splatting uit maar een handvol foto\'s. Generatieve beeldmodellen vullen aan wat geen enkele foto laat zien, geometrische modellen houden de diepte en de cameraposities juist. Het werk omvat het finetunen van een multiview-diffusiemodel met 5 miljard parameters, en elke analyse ligt vast voordat het experiment draait.',
+      note: 'Een complete binnenruimte reconstrueren met 3D Gaussian Splatting uit maar een handvol foto\'s. Generatieve modellen vullen aan wat geen enkele foto laat zien, terwijl geometrische priors uit 3D-foundationmodellen de diepte en de 3D-structuur sturen. Op de nationale supercomputer heb ik een multiview-diffusiemodel met 5 miljard parameters gefinetuned en het uitgebreid met diepteconditionering, sturing met geprojecteerde foto\'s (warping), scènebeschrijvingen van een vision-languagemodel, verliestermen voor diepte- en multiviewconsistentie, en mijn eigen geometrische beperkingen binnen de generatielus. Experimenten volgen analyseplannen die vastliggen voordat ze draaien, met betrouwbaarheidsintervallen, aparte scores voor geziene en ongeziene gebieden, en vergelijkingen met recente state-of-the-art-methoden. De eerste resultaten zijn veelbelovend, vooral voor de nauwkeurigheid van de diepte, en nu ontwerp ik een nieuwe architectuur die getrouwe reconstructie in balans brengt met generatieve aanvulling.',
     },
     genosen: {
       name: 'Genosen',
@@ -184,7 +184,7 @@ export const nl: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI-onderzoeksstagiair, InStep, India, juni tot augustus 2026',
-      note: 'Langetermijngeheugen voor de agents die in Topaz AI Next worden gebouwd, de low-code agentbouwer van Infosys. Feiten worden op betekenis bewaard over sessies heen, blijven op de eigen servers van het bedrijf en gaan aan met één schakelaar. Op een benchmark met lange gesprekken haalde het geheugen ongeveer 71 procent van de nauwkeurigheid met volledige context, tegen ongeveer 2 procent van de tokenkosten.',
+      note: 'Agents die in Neural Connect worden gebouwd, de low-code agentbouwer in Infosys Topaz AI Next, begonnen tot dan toe elke sessie met een schone lei. Ik heb langetermijngeheugen over sessies heen ontworpen, gebouwd en geëvalueerd als werkende functie binnen het platform: een zelfstandige engine (Mem0 en pgvector) achter één schakelaar op de Agent-node, met een privacybeveiliging in twee lagen en episodisch geheugen, volledig op de eigen servers van het bedrijf. In plaats van hele transcripties in de prompt te stoppen, haalt de agent alleen de relevante feiten eruit, voegt ze samen en roept ze op wanneer dat nodig is. Op de LoCoMo-benchmark verkleinde dit de context bij een vraag met 98 procent, met behoud van ongeveer 71 procent van de nauwkeurigheid met volledige context, en bij temporeel redeneren en misleidende vragen was het zelfs beter dan volledige context. Het werk staat beschreven in een technisch rapport, en de functie staat nu gepland om rechtstreeks in het platform te worden geïntegreerd.',
     },
     beholst: {
       name: 'Beholst',

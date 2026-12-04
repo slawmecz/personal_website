@@ -156,17 +156,17 @@ export const en: Content = {
   heroCaption:
     'Self-portrait as an evolving knowledge graph.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
-  researchNote: 'Research projects and positions, at universities and in a lab.',
+  researchNote: 'Research projects and positions, at universities and in labs.',
   research: {
     robots: {
       name: 'Embodied AI',
       tag: 'Research project, University of Amsterdam, since October 2026',
-      note: 'Language-model agents that write programs to control robot arms. After reproducing an existing system in simulation and testing my own extension of it, I study how such agents can learn from the tasks they solved before. I design and run the experiments on the Dutch national supercomputer, with open models of up to 32 billion parameters.',
+      note: 'Language-model agents that write programs to control robot arms (embodied AI). I first reproduced an existing system in the LIBERO simulator and built my own extension of it, in which the agent rewrites the robot program while the task is running. Now I study how such agents can learn from the tasks they solved before: what they should remember, and when this experience helps or hurts a new task. I built the full pipeline (the agent loop, model serving, fine-tuning and a blind evaluation on hidden test scenes) and run it on the Dutch national supercomputer Snellius, with open models of up to 32 billion parameters. So far I have done more than 400 agent runs in several experiments, each planned and written down before it ran, with control conditions and baselines. Next, I am extending the study to a stronger frontier model and to continual learning, where the experience is stored in the model’s weights.',
     },
     scenes: {
       name: 'Sparse-view 3D reconstruction',
       tag: 'Research project, University of Amsterdam',
-      note: 'Rebuilding a whole indoor scene with 3D Gaussian Splatting from only a handful of photos. Generative image models fill in what no photo shows, geometric models keep the depth and the camera positions right. The work includes fine-tuning a multi-view diffusion model with 5 billion parameters, and every analysis is planned before the experiment runs.',
+      note: 'Rebuilding a whole indoor scene with 3D Gaussian Splatting from only a handful of photos. Generative models fill in what no photo shows, while geometric priors from 3D foundation models guide the depth and 3D structure. I fine-tuned a 5-billion-parameter multi-view diffusion model on the Dutch national supercomputer and extended it with depth conditioning, warped-photo guidance, scene captions from a vision-language model, depth and multi-view consistency losses, and my own geometric constraints inside the generation loop. Experiments follow analysis plans fixed before they run, with confidence intervals, separate scoring of seen and unseen regions, and comparisons against recent state-of-the-art methods. First results are promising, especially for depth accuracy, and I am now designing a new architecture that balances faithful reconstruction with generative completion.',
     },
     genosen: {
       name: 'Genosen',
@@ -184,7 +184,7 @@ export const en: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI research intern, InStep, India, June to August 2026',
-      note: 'Long-term memory for the agents built in Topaz AI Next, the Infosys low-code agent builder. Facts are kept by meaning across sessions, stay on the company\u2019s own servers, and are switched on with one toggle. On a long-conversation benchmark the memory recovered about 71 percent of full-context accuracy at about 2 percent of the token cost.',
+      note: 'Agents built in Neural Connect, the low-code agent builder in Infosys Topaz AI Next, used to start every session from a blank slate. I designed, built and evaluated long-term memory across sessions as a working feature inside the platform: a self-contained engine (Mem0 and pgvector) behind a single toggle on the Agent node, with a two-layer privacy guardrail and episodic memory, all on the company\u2019s own servers. Instead of filling the prompt with whole transcripts, the agent extracts, consolidates and recalls only the relevant facts. On the LoCoMo benchmark this cut the context at query time by 98 percent while recovering about 71 percent of full-context accuracy, and it even outperformed full context on temporal reasoning and adversarial questions. The work is written up in a technical report, and the feature is now slated to be integrated directly into the platform.',
     },
     beholst: {
       name: 'Beholst',

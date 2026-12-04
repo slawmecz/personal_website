@@ -1,6 +1,10 @@
-// The two small scripts that must run before the page is shown. They are written here, once,
-// because the content security policy (astro.config.mjs) lists the exact hash of each of them;
-// the page and the policy both take them from this file, so they cannot drift apart.
+// The two small scripts that must run before the page is shown, written here once. The page and
+// the content security policy both take them from this file (astro.config.mjs computes their
+// hashes from it), so they cannot drift apart.
+// The plotter flag script sits at the top of the body, under the policy, which allows it by its
+// hash. The language script sits at the very top of the head, above the policy: there it runs
+// before any font starts to load, so a redirect to another language never cuts a font download
+// short (Firefox reports that as an error). The policy does not cover it.
 
 // Every reader gets the version in the first of their browser's languages that the site has,
 // unless they picked one in the switch before. Other languages stay where they are.
