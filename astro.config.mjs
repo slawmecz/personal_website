@@ -47,10 +47,18 @@ export default defineConfig({
       ],
     },
   },
+  // the site has no code blocks; without this, Astro warns that its highlighter writes inline
+  // styles, which the content security policy would refuse
+  markdown: {
+    syntaxHighlight: false,
+  },
   vite: {
     build: {
       // older phones and computers still read the script: written down to 2019 syntax
       target: ['chrome70', 'edge79', 'firefox68', 'safari12'],
+      // fonts stay files: small ones would otherwise be put into the CSS as data: addresses,
+      // which the policy (font-src 'self') refuses
+      assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     },
   },
 });

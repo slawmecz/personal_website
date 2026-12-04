@@ -1,12 +1,10 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+// the fonts, trimmed to what the site uses (scripts/subset-fonts.py)
+import '../fonts/fonts.css';
 import '../styles/global.css';
 
-import newsreaderText from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
-import newsreaderItalic from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url';
+import newsreaderText from '../fonts/newsreader-latin.woff2?url';
+import newsreaderItalic from '../fonts/newsreader-latin-italic.woff2?url';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Plot from '../components/Plot.astro';
