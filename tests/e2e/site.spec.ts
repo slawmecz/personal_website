@@ -210,6 +210,36 @@ test('opens the folded texts', async ({ page }) => {
   await expect(abstract.locator('.abstract-body')).toBeVisible();
 });
 
+test('an abstract of an earlier work opens wide under its row, one at a time', async ({ page }) => {
+  await page.goto('/');
+  const folds = page.locator('.earlier details.abstract');
+  const panel = page.locator('#earlier-abstract');
+  await expect(panel).toBeHidden();
+  await folds.nth(1).locator('summary').click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.abstract-title')).toBeVisible();
+  const box = await page.evaluate(() => {
+    const card = document.querySelectorAll('.earlier')[1].getBoundingClientRect();
+    const band = document.querySelector('#earlier-abstract')!.getBoundingClientRect();
+    const row = Array.from(document.querySelectorAll('.earlier'))
+      .map((c) => c.getBoundingClientRect())
+      .filter((r) => r.top === card.top);
+    return { band: band.width, card: card.width, top: band.top, rowBottom: Math.max(...row.map((r) => r.bottom)) };
+  });
+  // much wider than its card, and under the whole row
+  expect(box.band).toBeGreaterThan(box.card * 1.5);
+  expect(box.top).toBeGreaterThanOrEqual(box.rowBottom - 1);
+  // another abstract takes its place
+  await folds.nth(0).locator('summary').click();
+  await expect(folds.nth(1)).not.toHaveAttribute('open', '');
+  await expect(folds.nth(0)).toHaveAttribute('open', '');
+  await expect(panel).toBeVisible();
+  // closed, the band goes away and the text is back in its card
+  await folds.nth(0).locator('summary').click();
+  await expect(panel).toBeHidden();
+  await expect(folds.nth(0).locator('.abstract-body')).toHaveCount(1);
+});
+
 test('the page not found offers a way back', async ({ page }) => {
   const res = await page.goto('/no-such-page/');
   expect(res?.status()).toBe(404);

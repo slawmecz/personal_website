@@ -897,6 +897,20 @@ html.js .plot:not([data-state]) .pen-head {
   font-size: 0.85rem;
 }
 
+/* with the script, an earlier work's abstract opens in a band under its row of cards */
+.earlier-list.has-panel details.abstract > .abstract-body {
+  display: none;
+}
+
+.earlier-panel {
+  grid-column: 1 / -1;
+}
+
+.earlier-panel .abstract-body {
+  max-width: 46rem;
+  margin-top: 0;
+}
+
 /* listings: industry, teaching, commissioned work */
 
 .listing {

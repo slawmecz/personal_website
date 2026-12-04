@@ -32,7 +32,8 @@ for (const p of pages) {
 
     test('meets the accessibility rules, with each section open in turn', async ({ page }, info) => {
       test.skip(!sizes.includes(info.project.name), 'the same layout is checked in the other sizes');
-      test.setTimeout(180_000);
+      // seven full audits; in the phone emulation of Safari's engine on a busy machine this is slow
+      test.setTimeout(300_000);
       await page.goto(p.path);
       const problems = await audit(page, 'first screen');
       const folds = page.locator('details:not(.fold-band)');

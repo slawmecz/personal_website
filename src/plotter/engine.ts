@@ -617,6 +617,8 @@ function setupSections(): void {
     const reachable = () => {
       btn.tabIndex = narrow.matches || document.documentElement.classList.contains('past-hero') ? 0 : -1;
     };
+    // set at once, not only when the watcher below first reports: a quick first Tab comes earlier
+    reachable();
     // (Safari before 14 cannot listen here; there the next scroll past the first screen updates it)
     if (typeof narrow.addEventListener === 'function') narrow.addEventListener('change', reachable);
     new IntersectionObserver(
@@ -670,12 +672,69 @@ function setupCopy(): void {
   }
 }
 
+// The original abstract of an earlier work does not fit its narrow card, so it opens in a band
+// under the row of cards, as wide as reading allows, one abstract at a time. Without the script
+// it simply opens inside its card.
+function setupEarlier(): void {
+  const list = document.querySelector<HTMLElement>('.earlier-list');
+  if (!list) return;
+  const bodies = new Map<HTMLDetailsElement, HTMLElement>();
+  for (const d of Array.from(list.querySelectorAll<HTMLDetailsElement>('.earlier details.abstract'))) {
+    const body = d.querySelector<HTMLElement>('.abstract-body');
+    if (body) bodies.set(d, body);
+  }
+  if (!bodies.size) return;
+  const panel = document.createElement('div');
+  panel.className = 'earlier-panel';
+  panel.id = 'earlier-abstract';
+  panel.setAttribute('role', 'region');
+  panel.hidden = true;
+  // in the page from the start, so the toggles' aria-controls always point to it
+  list.appendChild(panel);
+  list.classList.add('has-panel');
+  for (const d of bodies.keys()) d.querySelector('summary')?.setAttribute('aria-controls', panel.id);
+  let open: HTMLDetailsElement | null = null;
+  // the band goes after the last card in the row of the open one
+  const place = () => {
+    if (!open) return;
+    const card = open.closest<HTMLElement>('.earlier');
+    if (!card) return;
+    let last = card;
+    for (const c of Array.from(list.querySelectorAll<HTMLElement>('.earlier'))) if (c.offsetTop === card.offsetTop) last = c;
+    if (last.nextElementSibling !== panel) last.after(panel);
+  };
+  const shut = (d: HTMLDetailsElement) => {
+    const body = bodies.get(d)!;
+    if (body.parentElement === panel) d.appendChild(body);
+    if (open === d) {
+      open = null;
+      panel.hidden = true;
+    }
+  };
+  for (const [d, body] of bodies) {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return shut(d);
+      if (open && open !== d) {
+        const before = open;
+        before.open = false;
+        shut(before);
+      }
+      open = d;
+      panel.setAttribute('aria-label', (d.querySelector('summary')?.textContent ?? '').trim());
+      panel.appendChild(body);
+      panel.hidden = false;
+      place();
+    });
+  }
+  window.addEventListener('resize', place);
+}
+
 // Each part starts on its own: one that fails in an unusual browser must not take the others
 // down. The error is not hidden, it still reaches the console. Once the drawings are set up,
 // the page says so, otherwise a small script in the head shows them finished instead.
 export function boot(): void {
   setSeed(session);
-  const parts = [setupPlots, setupReplotAll, setupReadout, setupNav, setupLang, setupPortrait, setupInk, setupCopy, setupSections, setupBand];
+  const parts = [setupPlots, setupReplotAll, setupReadout, setupNav, setupLang, setupPortrait, setupInk, setupCopy, setupSections, setupBand, setupEarlier];
   for (const part of parts) {
     try {
       part();
