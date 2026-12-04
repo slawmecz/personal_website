@@ -9,7 +9,7 @@
   --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
 
   --gutter: clamp(1rem, 4vw, 4rem);
-  --max: 1500px;
+  --max: 1320px;
   --top-h: 3rem;
 }
 
@@ -233,19 +233,6 @@ html:not(.js) .burger {
   background-size: 100% 1px;
 }
 
-/* on phones the language switch sits at the bottom of this menu */
-.sections-lang {
-  margin: 0;
-  padding-bottom: 0.2rem;
-  border-top: 1px solid var(--rule);
-  gap: 1.4rem;
-}
-
-.sections .sections-lang a {
-  display: inline-block;
-  padding: 0.75rem 0.1rem;
-}
-
 /* the e-mail address under the menu link, with a copy button */
 
 .mail {
@@ -284,29 +271,32 @@ html:not(.js) .burger {
   -webkit-user-select: all;
 }
 
-.mail-copy {
+/* the two buttons are the same size; the panel sits inside the top row, so its link
+   must not take the tall padding of the menu links */
+.mail-copy,
+.mail-pop .mail-write {
   font: inherit;
   font-size: 0.72rem;
+  line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--ink);
+}
+
+.mail-copy {
   color: var(--paper);
   background: var(--ink);
-  border: 0;
-  padding: 0.35rem 0.6rem;
   cursor: pointer;
 }
 
 .mail-copy:hover {
   background: var(--red);
+  border-color: var(--red);
 }
 
-.mail-write {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.mail-pop .mail-write {
   text-decoration: none;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--ink);
   background-image: none;
 }
 
@@ -331,6 +321,21 @@ html:not(.js) .burger {
     transform: none;
     transition-delay: 0s;
   }
+}
+
+/* line breaks: balanced titles, no single word alone on the last line (where supported) */
+
+h1,
+h2,
+h3,
+.listing-name,
+figcaption {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* page frame */
@@ -496,6 +501,11 @@ html.js .portrait {
   margin-top: 0.35rem;
 }
 
+.hero-links a[href^='mailto:'] {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 .hero-links {
   grid-area: links;
   margin-top: 1.4rem;
@@ -574,6 +584,12 @@ html.js .portrait {
   stroke: var(--ink);
   stroke-width: 1.1;
   transition: transform 1s cubic-bezier(0.3, 0, 0.2, 1);
+  visibility: hidden;
+}
+
+/* the pen appears once its drawing is being plotted, and stays parked in the corner after */
+.plot[data-state] .pen-head {
+  visibility: visible;
 }
 
 .plot .pen-head.p2 {
@@ -614,10 +630,11 @@ html.js .plot:not([data-state]) .pen-head {
   padding-block: clamp(2.5rem, 5vw, 4rem) 0;
 }
 
+/* the same three columns as the works below, so the note starts on the drawings' line */
 .works-head {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
   align-items: baseline;
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
@@ -633,6 +650,7 @@ html.js .plot:not([data-state]) .pen-head {
 }
 
 .works-head p {
+  grid-column: 2 / -1;
   color: var(--muted);
   max-width: 34em;
 }
@@ -798,10 +816,6 @@ html.js .plot:not([data-state]) .pen-head {
   background-size: 100% 1px;
 }
 
-.show-narrow {
-  display: none;
-}
-
 /* earlier work, compact */
 
 .earlier-list {
@@ -827,6 +841,7 @@ html.js .plot:not([data-state]) .pen-head {
 }
 
 .earlier-text h3 {
+  min-height: 2.3em;
   font-weight: 400;
   font-style: italic;
   font-size: 1.3rem;
@@ -921,15 +936,16 @@ html.js .plot:not([data-state]) .pen-head {
   color: var(--red);
 }
 
+/* the works' three columns, the text spanning the last two: it starts on the same line */
 .band-body {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
   gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
   padding-bottom: 2.5rem;
 }
 
 .band-body > * {
-  grid-column: 2;
+  grid-column: 2 / -1;
 }
 
 .listing-note {
@@ -983,7 +999,8 @@ html.js .plot:not([data-state]) .pen-head {
 
 .listing-sites li {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  justify-content: space-between;
   align-items: baseline;
   gap: 0.2rem 1rem;
   padding-block: 0.3rem;
@@ -992,6 +1009,8 @@ html.js .plot:not([data-state]) .pen-head {
 
 .listing-sites .work-links {
   margin-top: 0;
+  flex: none;
+  white-space: nowrap;
 }
 
 /* the ink band: industry, teaching and commissioned work on a dark sheet */
@@ -1045,12 +1064,16 @@ html.js .plot:not([data-state]) .pen-head {
   font-size: 0.95rem;
 }
 
+.band .band-body {
+  background-color: var(--ink);
+}
+
 .band .abstract summary {
   color: var(--paper);
 }
 
-.skills .listing-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.skills .listing-text::first-letter {
+  text-transform: uppercase;
 }
 
 .skills .listing-text {
@@ -1197,6 +1220,8 @@ html.js .plot:not([data-state]) .pen-head {
 
 .foot button {
   font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
   color: var(--ink);
   background: none;
   border: 0;
@@ -1515,6 +1540,10 @@ html.js .plot:not([data-state]) .pen-head {
     gap: 1.5rem;
   }
 
+  .works-head p {
+    grid-column: 1;
+  }
+
   .earlier-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1591,8 +1620,26 @@ html.js .plot:not([data-state]) .pen-head {
     border-right: 0;
   }
 
-  .sections .show-narrow {
-    display: flex;
+  /* on phones the top row is: menu button, Email, EN PL NL */
+  .top-inner > nav .lang {
+    gap: 0.7rem;
+  }
+
+  /* the e-mail panel hangs from the whole top row: address first, the two buttons under it */
+  .mail {
+    position: static;
+  }
+
+  .mail-pop {
+    top: 100%;
+    left: var(--gutter);
+    right: var(--gutter);
+    flex-wrap: wrap;
+    row-gap: 0.7rem;
+  }
+
+  .mail-address {
+    flex-basis: 100%;
   }
 
   .top-inner > nav a {
@@ -1693,4 +1740,21 @@ html.js .plot:not([data-state]) .pen-head {
   .track {
     display: none;
   }
+}
+
+/* earlier works: each card a column, so the abstract toggles line up at the bottom */
+.earlier {
+  display: flex;
+  flex-direction: column;
+}
+
+.earlier-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.earlier-text .abstract {
+  margin-top: auto;
+  padding-top: 0.4rem;
 }

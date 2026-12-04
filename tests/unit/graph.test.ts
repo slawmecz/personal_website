@@ -39,7 +39,6 @@ const trimmed = (e: GEdge, byId: Map<string, GNode>) => {
 // names that stay the same in every language
 const properNames = new Set([
   'VU Amsterdam',
-  'University of Amsterdam',
   'Seoul National University',
   'UvA',
   'SNU',
@@ -48,7 +47,6 @@ const properNames = new Set([
   'Michigan',
   'Boleslawiec',
   '3DGS',
-  'hobby',
   'karate',
   'freelance',
   'podcasts',

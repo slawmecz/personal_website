@@ -25,7 +25,8 @@ export function sketchMarkup(s: Sketch): string {
     out += `<text class="${l.kind} p${l.pen}" x="${f(l.x)}" y="${f(l.y)}" text-anchor="${l.anchor}" data-after="${l.after}"${tr}>${body}</text>`;
   }
   out += '</g>';
-  out += `<g class="pen-head" style="visibility:hidden"><circle r="3.2"/><path d="M-5 0H5M0 -5V5"/></g>`;
+  // hidden by the stylesheet until the drawing is plotted (no inline style, so the page can run a strict security policy)
+  out += `<g class="pen-head"><circle r="3.2"/><path d="M-5 0H5M0 -5V5"/></g>`;
   return out;
 }
 

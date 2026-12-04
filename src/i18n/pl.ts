@@ -5,7 +5,7 @@ export const pl: Content = {
   langName: 'Polski',
   title: 'Slawomir Meczynski, badacz sztucznej inteligencji',
   description:
-    'Slawomir Meczynski pracuje ze sztuczną inteligencją tak, jak inni pracują z tuszem albo gliną. Badania nad grafami wiedzy, percepcją maszyn, logiką i ludźmi, którzy żyją obok tych systemów.',
+    'Slawomir Meczynski prowadzi badania nad sztuczną inteligencją na Uniwersytecie Amsterdamskim: destylacja wiedzy, symetria w sieciach neuronowych, agenci sterujący robotami, rekonstrukcja 3D i bezpieczniejsze dane treningowe.',
   jobTitle: 'Badacz sztucznej inteligencji',
   role: 'Badacz, sztuczna inteligencja',
   statement: [
@@ -14,7 +14,7 @@ export const pl: Content = {
   ],
   now: [
     'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski',
-    'Asystent badawczy i dydaktyczny, program Honours, VU Amsterdam i UvA',
+    'Asystent badawczy i dydaktyczny, program Honours, VU\u00a0Amsterdam i UvA',
     'Founding R&D Lead, Genosen',
   ],
   brief: [
@@ -26,6 +26,8 @@ export const pl: Content = {
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, 2022 do 2025, dyplom z wyróżnieniem (Honours)',
         'Fruitport High School, Michigan, 2019 do 2020, rok wymiany',
         'Technikum nr 4, Bolesławiec, 2018 do 2022, pierwsze miejsce w roczniku',
+        'Certyfikat kwalifikacji EE.08, technik informatyk: montaż i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci',
+        'Certyfikat kwalifikacji EE.09, technik informatyk: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych',
         'Państwowa Szkoła Muzyczna, Bolesławiec, trąbka, 2014 do 2019, ukończona z wyróżnieniem',
       ],
     },
@@ -92,7 +94,7 @@ export const pl: Content = {
               'Pierwsze miejsca: powiatowe drużynowe mistrzostwa szkół ponadgimnazjalnych, 2018; Otwarte Mistrzostwa Miasta w szkole Oxpress, 2018; turniej juniorów Festiwalu Szachowego w Żarowie, 2014',
               'Drugie miejsca: turniej szachowy w szkole Oxpress, 2017; Otwarte Mistrzostwa Gminy Nowogrodziec, 2016; XXV Międzynarodowy Festiwal Szachowy w Marzeninie, 2015; turniej rodzinny XXII Międzynarodowego Festiwalu Szachowego w Dobczycach, 2014',
               'Trzecie miejsce i trzecia kategoria szachowa na II Festiwalu Szachowym w Żarowie, 2014',
-              'Ranking ELO z turnieju szachów błyskawicznych i półfinału Mistrzostw Polski Juniorów w Szklarskiej Porębie, 2015',
+              'Ranking Elo z turnieju szachów błyskawicznych i półfinału Mistrzostw Polski Juniorów w Szklarskiej Porębie, 2015',
               'XI, XX i XXXI miejsce w Ogólnopolskim Rodzinnym Turnieju Szachowym w Kaliszu, 2013 do 2015',
               'XXIV Międzynarodowy Festiwal Szachowy na Uniwersytecie Ekonomicznym w Poznaniu, 2016',
             ],
@@ -100,7 +102,7 @@ export const pl: Content = {
           {
             title: 'Karate i sport',
             items: [
-              'Brązowy pas (1 kyu) po treningach od 2008 roku: certyfikaty stopni Polskiego Związku Karate, Funakoshi Shotokan Karate Association i Polskiej Unii Karate oraz jedenaście obozów i seminariów',
+              'Brązowy pas (1\u00a0kyu) po treningach od 2008 roku: certyfikaty stopni Polskiego Związku Karate, Funakoshi Shotokan Karate Association i Polskiej Unii Karate oraz jedenaście obozów i seminariów',
               'Instruktor rekreacji ruchowej ze specjalnością karate, certyfikat Polskiego Centrum Rekreacji Ruchowej, 2020',
               'Trener i wychowawca na obozie karate klubu Karate Arawashi Siechnice, 2021',
               'Pierwsze miejsca w kumite: Zawody Karate Arawashi, 2017; Powiatowa Liga Karate WKF w Marcinkowicach, 2016; V Turniej Karate o Puchar Gór Kocich w Kryniczne, 2017',
@@ -138,7 +140,7 @@ export const pl: Content = {
       label: 'Wolontariat',
       folded: true,
       items: [
-        'Wolontariusz parkrun, cotygodniowych bezpłatnych biegów na 5 km',
+        'Wolontariusz parkrun, cotygodniowych bezpłatnych biegów na 5\u00a0km',
         'Ponad 100 godzin pracy społecznej w USA, 2019 do 2020, z certyfikatem Departamentu Stanu USA',
         'Wielka Orkiestra Świątecznej Pomocy, 2015 do 2021: coroczny koncert charytatywny z moim zespołem',
         'Podziel się posiłkiem, 2017 do 2018: zbiórka żywności dla dzieci w potrzebie',
@@ -149,7 +151,7 @@ export const pl: Content = {
   contactNote: 'Chętnie podejmę współpracę i rozmowę o badaniach, dobre pytania też mile widziane. Napisz do mnie.',
   aside: {
     label: 'Jak tu trafiłem',
-    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego (1 kyu), a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
+    text: 'Zacząłem od szachów, od lat uczenia się, jak czytać pozycję, zanim dotknie się figury. Potem przyszła trąbka: szkoła muzyczna, skończona z wyróżnieniem, nauczyła mnie, że metody się nie zna, metodę się ćwiczy. Komputery pojawiły się jeszcze przed szkołą średnią, na tyle wcześnie, że wybrałem dla nich technikum i skończyłem je jako pierwszy w roczniku, ze średnią bez skazy. Resztę zdecydowały książki: literatura faktu, między innymi Taleb i Harari, sprawiła, że wybrałem sztuczną inteligencję, zanim stała się modna, jesienią tuż przed tym, jak ChatGPT pojawił się w sieci. Karate dodało cierpliwość, pas po pasie, aż do brązowego (1\u00a0kyu), a podróże wciąż przypominają, że każdy system wygląda inaczej z miejsca, w którym stoją jego ludzie.',
   },
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
@@ -174,7 +176,7 @@ export const pl: Content = {
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
       tag: 'Asystent badawczy, styczeń do maja 2026',
-      note: 'Nebula, własna platforma uczelni dla otwartych modeli językowych, działająca na kampusie, dzięki czemu dane badawcze zostają na uczelni.',
+      note: 'Praca z Nebulą, własną platformą uczelni dla otwartych modeli językowych, działającą na kampusie, dzięki czemu dane badawcze zostają na uczelni.',
     },
   },
   industryNote: 'Staże, startupy i praca jako freelancer.',
@@ -241,7 +243,7 @@ export const pl: Content = {
       items: ['propagacja wsteczna, SGD i Adam', 'sieci splotowe (ResNet, Inception, DenseNet)', 'uwaga i transformery', 'transformery wizyjne', 'grafowe sieci neuronowe', 'kontrastowe uczenie samonadzorowane', 'autoenkodery i modele generatywne', 'destylacja wiedzy', 'sieci ekwiwariantne', 'regularyzacja spektralna', 'trening w PyTorch, TensorFlow i Keras'],
     },
     {
-      label: 'Język',
+      label: 'Przetwarzanie języka naturalnego',
       items: ['n-gramowe i neuronowe modele języka', 'osadzenia słów', 'tagowanie części mowy i parsowanie', 'semantyka dystrybucyjna i kompozycyjna', 'rozpoznawanie nazw własnych i analiza wydźwięku', 'tłumaczenie maszynowe i streszczanie', 'duże modele językowe, pretrening i dostrajanie', 'interpretowalność modeli języka', 'pamięć długoterminowa agentów z bazami wektorowymi', 'moderacja treści i filtrowanie bezpieczeństwa'],
     },
     {
@@ -254,14 +256,18 @@ export const pl: Content = {
     },
     {
       label: 'Inżynieria',
-      items: ['Python', 'C++', 'R', 'SQL i PostgreSQL z pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro i Next.js', 'systemy AI gotowe do produkcji: wdrażanie, monitorowanie, odtwarzalność'],
+      items: ['Python', 'C++', 'R', 'SQL i PostgreSQL z pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro i Next.js'],
+    },
+    {
+      label: 'MLOps',
+      items: ['Docker i Docker Compose', 'Kubernetes (kind)', 'Airflow', 'PySpark, Polars i multiprocessing', 'Flask i FastAPI', 'MLflow', 'Prometheus, Alertmanager i Grafana', 'pytest, testy jednostkowe i integracyjne', 'systemy AI gotowe do produkcji: wdrażanie, monitorowanie, wykrywanie dryfu, odtwarzalność'],
     },
     {
       label: 'AI i społeczeństwo',
       items: ['unijny AI Act i prawo dla AI', 'etyka i filozofia AI w społeczeństwie', 'prywatność i nadzór, badane w terenie', 'rachunek emisji eksperymentów'],
     },
     {
-      label: 'Języki',
+      label: 'Języki, którymi mówię',
       items: ['polski (ojczysty)', 'angielski (C2)', 'niderlandzki (B1)'],
     },
   ],
@@ -270,7 +276,7 @@ export const pl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Biuro matrymonialne, Polska, 2025 do 2026',
-      note: 'Biuro matrymonialne z ponad dwudziestoletnią praktyką. Zbudowałem jego cztery strony: wizytówkę, wyszukiwarkę ofert, stronę z pakietami i stronę usługi VIP.',
+      note: 'Działa od ponad dwudziestu lat. Zbudowałem jego cztery strony.',
       sites: {
         search: 'Wyszukiwarka ofert biura',
         card: 'Wizytówka',
@@ -287,7 +293,7 @@ export const pl: Content = {
     kraina: {
       name: 'Sportowa Kraina',
       tag: 'Przedszkole publiczne, Siechnice',
-      note: 'Strona sportowego przedszkola publicznego: grupy, kadra, godziny otwarcia, dokumenty rekrutacyjne i kontakt dla rodziców.',
+      note: 'Przedszkole o sportowym profilu. Strona obejmuje grupy, kadrę, godziny otwarcia, dokumenty rekrutacyjne i kontakt dla rodziców.',
     },
     dbl: {
       name: 'DBL 59-700',
@@ -332,7 +338,7 @@ export const pl: Content = {
     },
     symmetry: {
       title: 'Gdy symetria jest tylko prawie',
-      text: 'Niektóre sieci zbudowane są tak, by zachowywać symetrię dokładnie, jak płatek śniegu. To zaleta, dopóki dane nie okażą się symetryczne tylko w przybliżeniu. Porównaliśmy trzy sposoby poluzowania tego ograniczenia na obrazach, chmurach punktów i cząsteczkach. Najbardziej spójnie pomagało mieszanie kilku dokładnie symetrycznych szablonów; uwolnienie wag po symetrycznym starcie przeważnie psuło symetrię, niewiele dając w zamian. Poluzowanie działa, gdy ma strukturę i jest dopasowane do danych.',
+      text: 'Niektóre sieci zbudowane są tak, by zachowywać symetrię dokładnie, jak płatek śniegu. To zaleta, dopóki dane nie okażą się symetryczne tylko w przybliżeniu. Porównaliśmy trzy sposoby poluzowania tego ograniczenia na obrazach, chmurach punktów i cząsteczkach. Najbardziej spójnie pomagało mieszanie kilku dokładnie symetrycznych szablonów, choć wyraźnie tylko na obrazach; uwolnienie wag po symetrycznym starcie przeważnie psuło symetrię, niewiele dając w zamian. Poluzowanie może pomóc, ale tylko wtedy, gdy ma strukturę i jest dopasowane do danych.',
       short: 'Trzy sposoby poluzowania dokładnie symetrycznej sieci i który z nich jest tego wart.',
       catalogue:
         'Sieci ekwiwariantne, Platonic Transformers. Mieszanie szablonów, pomocnicze połączenia resztkowe, inicjalizacja ekwiwariantna.',
@@ -344,7 +350,7 @@ export const pl: Content = {
       short: 'Odtworzenie metody, która odfiltrowuje szkodliwe teksty z danych treningowych w skali sieci.',
       catalogue:
         'Reprodukcja i rozszerzenie pracy Mendu i in. (2025). Korpusy sieciowe, klasyfikatory moderacji, odporność na zniekształcenia, rachunek emisji.',
-      caption: 'Korpus z sieci, posortowany. Czerwone jest to, co filtr usuwa.',
+      caption: 'Korpus z sieci, posortowany. Czerwone jest to, co filtr usuwa; teksty drażliwe zostają.',
     },
     thesis: {
       title: 'Powiedzieć modelowi, o co zostanie zapytany',
@@ -355,7 +361,7 @@ export const pl: Content = {
     },
     recommendation: {
       title: 'Produkty, których model nigdy nie poleca',
-      text: 'Nowszy rodzaj systemu rekomendacji zamiast szeregować produkty według podobieństwa zapisuje następny produkt jako krótki kod, kawałek po kawałku. Odtworzyliśmy niedawne badanie, według którego takie modele pokonują silne klasyczne modele bazowe, na dwóch zwyczajowych zbiorach i na znacznie większym katalogu około dziewięćdziesięciu tysięcy produktów. Twierdzenie utrzymało się tylko w dużej skali, z niewielką przewagą. Model generatywny docierał też do znacznie mniejszej liczby różnych produktów, czterdziestu procent katalogu wobec pięćdziesięciu dziewięciu. Źródłem okazał się ranking samego modelu, nie przeszukiwanie ani tokenizator, a każda próba naprawy kupowała pokrycie kosztem trafności.',
+      text: 'Nowszy rodzaj systemu rekomendacji zamiast szeregować produkty według podobieństwa zapisuje następny produkt jako krótki kod, kawałek po kawałku. Odtworzyliśmy niedawne badanie, według którego takie modele pokonują silne klasyczne modele bazowe, na dwóch zwyczajowych zbiorach i na znacznie większym katalogu około dziewięćdziesięciu tysięcy produktów. Twierdzenie utrzymało się tylko w dużej skali, z niewielką przewagą. Model generatywny docierał też do znacznie mniejszej liczby różnych produktów, 40 procent katalogu wobec 59. Źródłem okazał się ranking samego modelu, nie przeszukiwanie ani tokenizator, a każda próba naprawy kupowała pokrycie kosztem trafności.',
       short: 'Reprodukcja generatywnego systemu rekomendacji i tego, jak dużej części katalogu nigdy nie pokazuje.',
       catalogue:
         'Reprodukcja i rozszerzenie pracy Lepage i in., COSETTE i MARIUS. Amazon Beauty, Sports oraz Arts, Crafts and Sewing. Kod i artefakty udostępnione.',
@@ -380,7 +386,7 @@ export const pl: Content = {
       text: 'W standardowej logice przekonań idealny agent wierzy we wszystkie konsekwencje wszystkiego, w co wierzy, naraz. Żaden prawdziwy umysł tak nie działa. Ta praca porównuje dwie naprawy: pozwolenie agentowi dochodzić do przekonań przez dociekanie oraz udynamicznienie logiki, tak by przekonania zmieniały się krok po kroku.',
       short: 'Dwie naprawy problemu wszechwiedzy w logice przekonań.',
       catalogue: 'Logika doksastyczna. Racjonalne dociekanie i dynamizacja.',
-      caption: 'Cztery możliwe światy. Poznanie p usuwa jeden.',
+      caption: 'Cztery możliwe światy. Poznanie p usuwa oba, w których p jest fałszywe.',
     },
     voice: {
       title: 'Czy ten głos to człowiek?',

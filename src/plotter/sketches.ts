@@ -37,17 +37,17 @@ export const wideNodes: GNode[] = [
 
   // study
   { id: 'study', kind: 'hub', x: 500, y: 225, label: 'study', lx: 516, ly: 229 },
-  { id: 'uva', kind: 'place', x: 602, y: 148, label: 'University of Amsterdam', lx: 444, ly: 104 },
-  { id: 'dist', kind: 'subject', x: 664, y: 60, label: 'distillation', lx: 676, ly: 64 },
-  { id: 'rl', kind: 'subject', x: 664, y: 90, label: 'reinforcement learning', lx: 676, ly: 94 },
-  { id: 'adl', kind: 'subject', x: 664, y: 25, label: 'advanced deep learning', lx: 676, ly: 29 },
-  { id: 'cv', kind: 'subject', x: 664, y: 120, label: 'computer vision', lx: 676, ly: 124 },
-  { id: 'sym', kind: 'subject', x: 664, y: 150, label: 'symmetry', lx: 676, ly: 154 },
-  { id: 'ir', kind: 'subject', x: 664, y: 180, label: 'information retrieval', lx: 676, ly: 184 },
-  { id: 'safe', kind: 'subject', x: 664, y: 210, label: 'safe data', lx: 676, ly: 214 },
-  { id: 'rec', kind: 'subject', x: 664, y: 240, label: 'recommender systems', lx: 676, ly: 244 },
-  { id: 'gs', kind: 'subject', x: 664, y: 270, label: '3DGS', lx: 676, ly: 274 },
-  { id: 'snu', kind: 'place', x: 410, y: 70, label: 'Seoul National University', lx: 428, ly: 84 },
+  { id: 'uva', kind: 'place', x: 602, y: 148, label: 'University\nof Amsterdam', lx: 590, ly: 126, anchor: 'end' },
+  { id: 'dist', kind: 'subject', x: 658, y: 60, label: 'distillation', lx: 670, ly: 64 },
+  { id: 'rl', kind: 'subject', x: 658, y: 90, label: 'reinforcement learning', lx: 670, ly: 94 },
+  { id: 'adl', kind: 'subject', x: 658, y: 25, label: 'advanced deep learning', lx: 670, ly: 29 },
+  { id: 'cv', kind: 'subject', x: 658, y: 120, label: 'computer vision', lx: 670, ly: 124 },
+  { id: 'sym', kind: 'subject', x: 658, y: 150, label: 'symmetry', lx: 670, ly: 154 },
+  { id: 'ir', kind: 'subject', x: 658, y: 180, label: 'information retrieval', lx: 670, ly: 184 },
+  { id: 'safe', kind: 'subject', x: 658, y: 210, label: 'safe data', lx: 670, ly: 214 },
+  { id: 'rec', kind: 'subject', x: 658, y: 240, label: 'recommender systems', lx: 670, ly: 244 },
+  { id: 'gs', kind: 'subject', x: 658, y: 276, label: '3DGS', lx: 670, ly: 280 },
+  { id: 'snu', kind: 'place', x: 402, y: 68, label: 'Seoul National University', lx: 420, ly: 82 },
   { id: 'gest', kind: 'subject', x: 285, y: 24, label: 'gestures', lx: 271, ly: 28, anchor: 'end' },
   { id: 'priv', kind: 'subject', x: 530, y: 32, label: 'privacy', lx: 544, ly: 36 },
   { id: 'vu', kind: 'place', x: 330, y: 130, label: 'VU Amsterdam', lx: 316, ly: 146, anchor: 'end' },
@@ -64,21 +64,21 @@ export const wideNodes: GNode[] = [
   { id: 'sp', kind: 'subject', x: 200, y: 325, label: 'speech', lx: 186, ly: 329, anchor: 'end' },
 
   // hobby
-  { id: 'hobby', kind: 'hub', x: 330, y: 420, label: 'hobby', lx: 344, ly: 414 },
+  { id: 'hobby', kind: 'hub', x: 330, y: 420, label: 'hobbies', lx: 344, ly: 414 },
   { id: 'tr', kind: 'subject', x: 230, y: 380, label: 'trumpet', lx: 240, ly: 371 },
   { id: 'msch', kind: 'subject', x: 130, y: 330, label: 'music school', lx: 116, ly: 334, anchor: 'end' },
   { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestra', lx: 106, ly: 389, anchor: 'end' },
   { id: 'bands', kind: 'subject', x: 140, y: 440, label: 'bands', lx: 154, ly: 444 },
   { id: 'us', kind: 'subject', x: 60, y: 480, label: 'US', lx: 46, ly: 484, anchor: 'end' },
   { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 84, ly: 532, anchor: 'middle' },
-  { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 189, ly: 469 },
+  { id: 'plc', kind: 'subject', x: 175, y: 465, label: 'Poland', lx: 188, ly: 466 },
   { id: 'nld', kind: 'subject', x: 120, y: 560, label: 'Netherlands', lx: 120, ly: 582, anchor: 'middle' },
   { id: 'books', kind: 'subject', x: 190, y: 500, label: 'non-fiction books', lx: 186, ly: 522, anchor: 'middle' },
   { id: 'art', kind: 'subject', x: 295, y: 490, label: 'art', lx: 295, ly: 512, anchor: 'middle' },
   { id: 'chess', kind: 'subject', x: 250, y: 525, label: 'chess', lx: 250, ly: 547, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 320, y: 550, label: 'karate', lx: 320, ly: 572, anchor: 'middle' },
   { id: 'travel', kind: 'subject', x: 390, y: 520, label: 'travel', lx: 390, ly: 542, anchor: 'middle' },
-  { id: 'pod', kind: 'subject', x: 385, y: 445, label: 'podcasts', lx: 392, ly: 467, anchor: 'middle' },
+  { id: 'pod', kind: 'subject', x: 385, y: 445, label: 'podcasts', lx: 396, ly: 467, anchor: 'middle' },
 
   // work
   { id: 'work', kind: 'hub', x: 520, y: 420, label: 'work', lx: 508, ly: 438, anchor: 'end' },
@@ -113,7 +113,7 @@ export const wideEdges: GEdge[] = [
   { a: 'uva', b: 'safe' },
   { a: 'uva', b: 'rec' },
   { a: 'uva', b: 'gs', label: 'thesis', below: true },
-  { a: 'study', b: 'mi', label: 'exchange year' },
+  { a: 'study', b: 'mi', label: 'exchange year', at: 0.56 },
   { a: 'study', b: 'bol', label: 'high school', at: 0.52, below: true },
 
   { a: 'me', b: 'sci' },
@@ -158,13 +158,13 @@ export const tallNodes: GNode[] = [
   { id: 'me', kind: 'me', x: 190, y: 250, label: 'me', lx: 212, ly: 246 },
 
   { id: 'study', kind: 'hub', x: 250, y: 160, label: 'study', lx: 262, ly: 174 },
-  { id: 'uva', kind: 'place', x: 334, y: 95, label: 'UvA', lx: 348, ly: 99 },
+  { id: 'uva', kind: 'place', x: 334, y: 95, label: 'UvA', lx: 346, ly: 99 },
   { id: 'dist', kind: 'subject', x: 290, y: 40, label: 'distillation', lx: 290, ly: 20, anchor: 'middle' },
   { id: 'sym', kind: 'subject', x: 340, y: 58, label: 'symmetry', lx: 340, ly: 45, anchor: 'middle' },
   { id: 'gs', kind: 'subject', x: 345, y: 152, label: '3DGS', lx: 345, ly: 172, anchor: 'middle' },
   { id: 'snu', kind: 'place', x: 190, y: 95, label: 'SNU', lx: 176, ly: 99, anchor: 'end' },
   { id: 'gest', kind: 'subject', x: 150, y: 40, label: 'gestures', lx: 136, ly: 44, anchor: 'end' },
-  { id: 'priv', kind: 'subject', x: 245, y: 35, label: 'privacy', lx: 233, ly: 39, anchor: 'end' },
+  { id: 'priv', kind: 'subject', x: 245, y: 35, label: 'privacy', lx: 231, ly: 27, anchor: 'end' },
   { id: 'vu', kind: 'place', x: 120, y: 150, label: 'VU Amsterdam', lx: 104, ly: 162, anchor: 'end' },
   { id: 'kg', kind: 'subject', x: 36, y: 70, label: 'knowledge graphs', lx: 48, ly: 74 },
 
@@ -173,7 +173,7 @@ export const tallNodes: GNode[] = [
   { id: 'stat', kind: 'subject', x: 25, y: 250, label: 'statistics', lx: 12, ly: 270 },
   { id: 'logic', kind: 'subject', x: 85, y: 300, label: 'logic', lx: 99, ly: 304 },
 
-  { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobby', lx: 164, ly: 346 },
+  { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobbies', lx: 164, ly: 346 },
   { id: 'tr', kind: 'subject', x: 150, y: 445, label: 'trumpet', lx: 136, ly: 441, anchor: 'end' },
   { id: 'msch', kind: 'subject', x: 70, y: 505, label: 'music school', lx: 70, ly: 527, anchor: 'middle' },
   { id: 'orch', kind: 'subject', x: 160, y: 540, label: 'orchestra', lx: 160, ly: 562, anchor: 'middle' },
@@ -376,7 +376,16 @@ const thesis: SketchFn = (rng, _variant, w) => {
   const dy = ty - h.y;
   const l = Math.hypot(dx, dy);
   pad.arrow(h.x + (dx / l) * 13, h.y + (dy / l) * 13, col - (dx / l) * 14, ty - (dy / l) * 14, 2);
-  pad.text((h.x + col) / 2, (h.y + ty) / 2 - 7, w('r'), { kind: 'tag', anchor: 'middle', pen: 2, rotate: (Math.atan2(dy, dx) * 180) / Math.PI });
+  // the relation is named near the tails, where the candidate lines are furthest apart,
+  // and lifted off its arrow at a right angle
+  const ang = Math.atan2(dy, dx);
+  const along = 0.72;
+  pad.text(h.x + dx * along + Math.sin(ang) * 6.5, h.y + dy * along - Math.cos(ang) * 6.5, w('r'), {
+    kind: 'tag',
+    anchor: 'middle',
+    pen: 2,
+    rotate: (ang * 180) / Math.PI,
+  });
   pad.circle(col, ty, 11, 2);
   pad.crops();
   return pad.sketch();
@@ -436,7 +445,7 @@ const gesture: SketchFn = (rng, _variant, w) => {
   pad.path(raw.map(toPt), 1, 1.1);
   pad.text(x0, 52, w('raw'), { kind: 'tag' });
   pad.path(wma.map(toPt), 2, 1.8);
-  pad.text(x0 + 34, 52, w('wma'), { kind: 'tag', pen: 2 });
+  pad.text(x0 + 50, 52, w('wma'), { kind: 'tag', pen: 2 });
   pad.text((x0 + x1) / 2, 232, w('index fingertip, x over time'), { kind: 'tag', anchor: 'middle' });
   pad.crops();
   return pad.sketch();
@@ -484,7 +493,7 @@ const voice: SketchFn = (rng, _variant, w) => {
   return pad.sketch();
 };
 
-const sentence: SketchFn = (rng, _variant, w) => {
+const sentence: SketchFn = (rng, _variant, _w) => {
   const pad = new Pad(rng, 360, 260, 0.3);
   const tags = ['PER', 'ORG', 'LOC', 'DATE'];
   const left = 36;
@@ -504,13 +513,19 @@ const sentence: SketchFn = (rng, _variant, w) => {
       words.push({ x, w: width });
       x += width + int(rng, 7, 11);
     }
-    const n = words.length > 3 && rng() < 0.4 ? 2 : 1;
-    const marked = new Set<number>();
-    for (let k = 0; k < n; k++) marked.add(int(rng, 0, words.length - 1));
+    // a tag sits above and after its word; two marked words are never neighbours, and no tag
+    // runs into the plus and minus marks at the end of the line
+    const fits = words.map((_, i) => i).filter((i) => words[i].x + words[i].w + 40 < 328);
+    const n = fits.length > 3 && rng() < 0.4 ? 2 : 1;
+    const marked: number[] = [];
+    for (let tries = 0; fits.length && marked.length < n && tries < 40; tries++) {
+      const i = fits[int(rng, 0, fits.length - 1)];
+      if (marked.every((j) => Math.abs(i - j) >= 2)) marked.push(i);
+    }
     for (const i of marked) {
       const wd = words[i];
       pad.rect(wd.x - 3, y - 8, wd.w + 6, 16, 2, 1.4);
-      pad.text(wd.x + wd.w + 4, y - 10, pick(rng, tags), { kind: 'tag', pen: 2 });
+      pad.text(wd.x + wd.w + 6, y - 12, pick(rng, tags), { kind: 'tag', pen: 2 });
     }
     const plus = rng() < 0.55;
     const mx = 338;
@@ -523,12 +538,13 @@ const sentence: SketchFn = (rng, _variant, w) => {
 
 const logic: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.5);
-  const r = 22;
+  const r = 25;
+  // each world says what is true and false in it
   const worlds: { x: number; y: number; t: string }[] = [
-    { x: 95, y: 78, t: 'p, q' },
-    { x: 265, y: 78, t: 'p' },
-    { x: 95, y: 190, t: '¬p' },
-    { x: 265, y: 190, t: 'q' },
+    { x: 95, y: 74, t: 'p, q' },
+    { x: 265, y: 74, t: 'p, ¬q' },
+    { x: 95, y: 180, t: '¬p, q' },
+    { x: 265, y: 180, t: '¬p, ¬q' },
   ];
   const ws = worlds.map((o) => ({ ...o, x: o.x + spread(rng, 4), y: o.y + spread(rng, 4) }));
   for (const o of ws) {
@@ -550,15 +566,21 @@ const logic: SketchFn = (rng, _variant, w) => {
   pad.circle(lp.x + r * 0.78, lp.y - r * 0.78, 8.5);
   pad.text(lp.x + r * 0.78 + 12, lp.y - r * 0.78 - 8, w('R'), { kind: 'tag' });
 
-  // the agent learns p, so the world without p is gone
-  const g = ws[2];
+  // the agent learns p, so both worlds where p is false are gone, with the arrows into them
   const k = r * 0.8;
-  pad.line(g.x - k, g.y - k, g.x + k, g.y + k, 2);
-  pad.line(g.x + k, g.y - k, g.x - k, g.y + k, 2);
-  const sx = (ws[0].x + ws[2].x) / 2;
-  const sy = (ws[0].y + ws[2].y) / 2;
-  pad.line(sx - 8, sy - 5, sx + 8, sy + 5, 2);
-  pad.text(g.x + r + 8, g.y + 4, w('learn p'), { kind: 'tag', pen: 2 });
+  for (const g of [ws[2], ws[3]]) {
+    pad.line(g.x - k, g.y - k, g.x + k, g.y + k, 2);
+    pad.line(g.x + k, g.y - k, g.x - k, g.y + k, 2);
+  }
+  for (const [a, b] of [
+    [0, 2],
+    [1, 3],
+  ]) {
+    const sx = (ws[a].x + ws[b].x) / 2;
+    const sy = (ws[a].y + ws[b].y) / 2;
+    pad.line(sx - 8, sy - 5, sx + 8, sy + 5, 2);
+  }
+  pad.text((ws[2].x + ws[3].x) / 2, Math.max(ws[2].y, ws[3].y) + r + 22, w('learn p'), { kind: 'tag', pen: 2, anchor: 'middle' });
   pad.crops();
   return pad.sketch();
 };
@@ -646,11 +668,22 @@ const distill: SketchFn = (rng, _variant, w) => {
   pad.line(ox + 70, top + 22, ox + 84, top + 22, 2, 1.8);
   pad.text(ox + 90, top + 25, w('distilled'), { kind: 'tag', pen: 2 });
 
-  // the slack between the two
-  for (let i = 8; i <= 26; i += 3) {
+  // the slack between the two: hatched where it is widest, and named along the gap after it,
+  // the word laid on the line halfway between the curves
+  for (let i = 5; i <= 11; i += 3) {
     pad.line(ce[i].x, ce[i].y - 2, kd[i].x, kd[i].y + 2, 2, 0.8);
   }
-  pad.text(kd[18].x + 4, (kd[18].y + ce[18].y) / 2 - 8, w('wiggle room'), { kind: 'tag', pen: 2 });
+  const midAt = (i: number): Pt => ({ x: kd[i].x, y: (kd[i].y + ce[i].y) / 2 });
+  const m0 = midAt(13);
+  const m1 = midAt(23);
+  const tilt = Math.atan2(m1.y - m0.y, m1.x - m0.x);
+  const mc = midAt(18);
+  pad.text(mc.x - Math.sin(tilt) * 3, mc.y + Math.cos(tilt) * 3, w('wiggle room'), {
+    kind: 'tag',
+    pen: 2,
+    anchor: 'middle',
+    rotate: (tilt * 180) / Math.PI,
+  });
 
   // teacher and student, top right
   const tx = 262;
@@ -692,8 +725,8 @@ const platonic: SketchFn = (rng, _variant, w) => {
   };
   frames(100, 128, 58, 1, 0, 1.3);
   pad.text(100, 220, w('exact'), { kind: 'tag', anchor: 'middle' });
+  // the arrow alone says it: the two shapes are named exact and relaxed below
   pad.arrow(168, 128, 196, 128, 1, 1, 5);
-  pad.text(182, 118, w('relax'), { kind: 'tag', anchor: 'middle' });
   frames(262, 128, 58, 1, 0, 0.7);
   frames(262, 128, 58, 2, 1, 1.6);
   pad.text(262, 220, w('relaxed'), { kind: 'tag', anchor: 'middle', pen: 2 });
@@ -724,20 +757,21 @@ const filter: SketchFn = (rng, _variant, w) => {
   pad.text(fx, 246, w('filter'), { kind: 'tag', anchor: 'middle' });
   pad.text(rightX + 30, 24, w('training data'), { kind: 'tag', anchor: 'end' });
 
+  // as in the paper: toxic text is removed, topical text (harm discussed, not done) is kept
   const removed = new Set<number>();
   while (removed.size < 3) removed.add(int(rng, 0, n - 1));
-  const tags = ['toxic', 'topical', 'toxic'];
   let keptRow = 0;
-  let tagI = 0;
   for (let i = 0; i < n; i++) {
     const y = ys[i];
+    // each document's class is written above its own line, before the filter, where no line crosses
     if (removed.has(i)) {
       pad.line(leftX + 30, y + 11, fx - 6, y + 11, 1, 0.9);
       pad.line(fx - 14, y + 3, fx + 2, y + 19, 2);
       pad.line(fx + 2, y + 3, fx - 14, y + 19, 2);
-      pad.text(fx + 10, y + 15, w(tags[tagI++ % tags.length]), { kind: 'tag', pen: 2 });
+      pad.text(leftX + 40, y + 5, w('toxic'), { kind: 'tag', pen: 2 });
     } else {
       const ty = 50 + keptRow * 34 + spread(rng, 1.5);
+      if (keptRow === 0) pad.text(leftX + 40, y + 5, w('topical'), { kind: 'tag' });
       keptRow++;
       pad.line(leftX + 30, y + 11, fx - 4, y + 11, 1, 0.9);
       pad.line(fx + 4, y + 11, rightX - 6, ty + 11, 1, 0.9);

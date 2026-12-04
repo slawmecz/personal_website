@@ -14,6 +14,7 @@ import Work from '../components/Work.astro';
 import EarlierWork from '../components/EarlierWork.astro';
 import { site } from '../data/site';
 import { works } from '../data/works';
+import { languageScript, plotterFlagScript } from '../data/inline.mjs';
 import { content, langs, langPath } from '../i18n';
 import type { Lang } from '../i18n/types';
 
@@ -94,25 +95,8 @@ const profile = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline define:vars={{ base, lang }}>
-      // Every reader gets the version in the first of their browser's languages that the site has,
-      // unless they picked one in the switch before. Other languages stay where they are.
-      // Search engines are never sent away, so each version stays in their index.
-      try {
-        if (!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) {
-          var want = localStorage.getItem('lang');
-          if (want !== 'en' && want !== 'pl' && want !== 'nl') {
-            want = null;
-            var list = navigator.languages || [navigator.language];
-            for (var i = 0; i < list.length && !want; i++) {
-              var code = String(list[i]).slice(0, 2).toLowerCase();
-              if (code === 'en' || code === 'pl' || code === 'nl') want = code;
-            }
-          }
-          if (want && want !== lang) location.replace(base + (want === 'en' ? '/' : '/' + want + '/') + location.search + location.hash);
-        }
-      } catch (e) {}
-    </script>
+    {/* first of all, before any font or image starts loading, so a redirect wastes nothing */}
+    <script is:inline set:html={languageScript(lang)} />
     <title>{c.title}</title>
     <meta name="description" content={c.description} />
     <meta name="author" content={site.name} />
@@ -145,11 +129,10 @@ const profile = {
     <meta name="twitter:description" content={c.description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(profile)} />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
   </head>
   <body>
+    {/* first in the body, after the security policy in the head, which lists its hash (src/data/inline.mjs) */}
+    <script is:inline set:html={plotterFlagScript} />
     <div class="grain" aria-hidden="true"></div>
     <aside class="ruler" aria-hidden="true"><span class="carriage"></span></aside>
 
@@ -179,7 +162,7 @@ const profile = {
             </span>
           </span>
           <span class="sep hide-narrow" aria-hidden="true"></span>
-          <span class="lang hide-narrow" aria-label={ui.language}>
+          <span class="lang" role="group" aria-label={ui.language}>
             {
               langs.map((l) => (
                 <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
@@ -202,15 +185,6 @@ const profile = {
           <li><a href="#brief">{ui.inBrief}</a></li>
           <li><a href="#contact">{ui.contact}</a></li>
         </ul>
-        <p class="lang sections-lang show-narrow" aria-label={ui.language}>
-          {
-            langs.map((l) => (
-              <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
-                {l.toUpperCase()}
-              </a>
-            ))
-          }
-        </p>
       </nav>
     </header>
 

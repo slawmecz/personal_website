@@ -5,7 +5,7 @@ export const nl: Content = {
   langName: 'Nederlands',
   title: 'Slawomir Meczynski, onderzoeker in kunstmatige intelligentie',
   description:
-    'Slawomir Meczynski werkt met kunstmatige intelligentie zoals anderen met inkt of klei werken. Onderzoek naar kennisgrafen, machinale waarneming, logica en de mensen die naast deze systemen leven.',
+    'Slawomir Meczynski doet onderzoek naar kunstmatige intelligentie aan de Universiteit van Amsterdam: kennisdistillatie, symmetrie in neurale netwerken, embodied agents, 3D-reconstructie en veiligere trainingsdata.',
   jobTitle: 'Onderzoeker in kunstmatige intelligentie',
   role: 'Onderzoeker, kunstmatige intelligentie',
   statement: [
@@ -14,7 +14,7 @@ export const nl: Content = {
   ],
   now: [
     'MSc Artificial Intelligence, Universiteit van Amsterdam',
-    'Onderzoeks- en onderwijsassistent, honoursprogramma, VU Amsterdam en UvA',
+    'Onderzoeks- en onderwijsassistent, honoursprogramma, VU\u00a0Amsterdam en UvA',
     'Founding R&D Lead, Genosen',
   ],
   brief: [
@@ -26,6 +26,8 @@ export const nl: Content = {
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
         'Fruitport High School, Michigan, 2019 tot 2020, uitwisselingsjaar',
         'Technische school nr. 4, Boleslawiec, 2018 tot 2022, eerste van de lichting',
+        'Certificaat EE.08, IT-technicus: montage en onderhoud van computersystemen, randapparatuur en netwerken',
+        'Certificaat EE.09, IT-technicus: programmeren, bouwen en beheren van websites en databases',
         'Staatsmuziekschool, Boleslawiec, trompet, 2014 tot 2019, afgerond met onderscheiding',
       ],
     },
@@ -92,7 +94,7 @@ export const nl: Content = {
               'Eerste plaatsen: districtskampioenschap voor teams van middelbare scholen, 2018; open stadskampioenschap op de Oxpress-school, 2018; juniortoernooi van het schaakfestival in Zarow, 2014',
               'Tweede plaatsen: schaaktoernooi op de Oxpress-school, 2017; open schaakkampioenschap van de gemeente Nowogrodziec, 2016; 25e internationale schaakfestival in Marzenin, 2015; familietoernooi van het 22e internationale schaakfestival in Dobczyce, 2014',
               'Derde plaats en de derde schaakcategorie op het 2e schaakfestival in Zarow, 2014',
-              'Een ELO-rating op het snelschaaktoernooi en de halve finale van het Poolse jeugdkampioenschap in Szklarska Poreba, 2015',
+              'Een Elo-rating op het snelschaaktoernooi en de halve finale van het Poolse jeugdkampioenschap in Szklarska Poreba, 2015',
               '11e, 20e en 31e plaats op het landelijke familieschaaktoernooi in Kalisz, 2013 tot 2015',
               'Het 24e internationale schaakfestival aan de Economische Universiteit van Poznan, 2016',
             ],
@@ -100,7 +102,7 @@ export const nl: Content = {
           {
             title: 'Karate en sport',
             items: [
-              'Bruine band (1 kyu) na training sinds 2008: bandcertificaten van de Poolse Karatefederatie, de Funakoshi Shotokan Karate Association en de Poolse Karate-unie, en elf kampen en seminars',
+              'Bruine band (1\u00a0kyu) na training sinds 2008: bandcertificaten van de Poolse Karatefederatie, de Funakoshi Shotokan Karate Association en de Poolse Karate-unie, en elf kampen en seminars',
               'Instructeur bewegingsrecreatie met specialisatie karate, certificaat van het Pools Centrum voor Bewegingsrecreatie, 2020',
               'Trainer en kampbegeleider op een karatekamp van Karate Arawashi Siechnice, 2021',
               'Eerste plaatsen in kumite: Arawashi-karatewedstrijd, 2017; districtscompetitie WKF in Marcinkowice, 2016; 5e Kattenbergenbeker in Kryniczno, 2017',
@@ -138,7 +140,7 @@ export const nl: Content = {
       label: 'Vrijwilligerswerk',
       folded: true,
       items: [
-        'Vrijwilliger bij parkrun, de gratis wekelijkse 5 km-loop',
+        'Vrijwilliger bij parkrun, de gratis wekelijkse 5\u00a0km-loop',
         'Meer dan 100 uur vrijwilligerswerk in de VS, 2019 tot 2020, met een certificaat van het Amerikaanse ministerie van Buitenlandse Zaken',
         'Het Grote Orkest van de Kersthulp (WOSP), 2015 tot 2021: elk jaar een benefietconcert met mijn band',
         'Deel je maaltijd, 2017 tot 2018: voedselinzameling voor kinderen in nood',
@@ -149,7 +151,7 @@ export const nl: Content = {
   contactNote: 'Open voor samenwerking, gesprekken over onderzoek en goede vragen. Schrijf me.',
   aside: {
     label: 'Hoe ik hier kwam',
-    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin (1 kyu), en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
+    text: 'Ik begon met schaken, jaren leren een stelling te lezen voor je een stuk aanraakt. Daarna kwam de trompet: de muziekschool, afgerond met onderscheiding, leerde me dat een methode niet iets is wat je weet, maar iets wat je oefent. Computers kwamen al voor de middelbare school, vroeg genoeg om er een technische school voor te kiezen, die ik als eerste van mijn jaar afrondde, met een vlekkeloos gemiddelde. De boeken beslisten de rest: non-fictie, onder anderen Taleb en Harari, deed me voor kunstmatige intelligentie kiezen voordat het een mode was, in de herfst vlak voordat ChatGPT online kwam. Karate voegde geduld toe, band na band, tot bruin (1\u00a0kyu), en reizen blijft me eraan herinneren dat elk systeem er anders uitziet vanaf de plek waar zijn mensen staan.',
   },
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
@@ -174,7 +176,7 @@ export const nl: Content = {
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
       tag: 'Onderzoeksassistent, januari tot mei 2026',
-      note: 'Nebula, het eigen platform van de universiteit voor open taalmodellen, gehost op de campus zodat onderzoeksdata binnen de universiteit blijven.',
+      note: 'Werk met Nebula, het eigen platform van de universiteit voor open taalmodellen, gehost op de campus zodat onderzoeksdata binnen de universiteit blijven.',
     },
   },
   industryNote: 'Stages, startups en freelancewerk.',
@@ -241,7 +243,7 @@ export const nl: Content = {
       items: ['backpropagation, stochastic gradient descent en Adam', 'convolutionele netwerken (ResNet, Inception, DenseNet)', 'attention en transformers', 'vision transformers', 'graph neural networks', 'contrastief zelfgesuperviseerd leren', 'autoencoders en generatieve modellen', 'kennisdistillatie', 'equivariante netwerken', 'spectrale regularisatie', 'trainen met PyTorch, TensorFlow en Keras'],
     },
     {
-      label: 'Taal',
+      label: 'Natuurlijke taalverwerking',
       items: ['n-gram en neurale taalmodellen', 'woordembeddings', 'woordsoorttagging en parsing', 'distributionele en compositionele semantiek', 'herkenning van benoemde entiteiten en sentimentanalyse', 'machinevertaling en samenvatting', 'grote taalmodellen, pretraining en alignment', 'interpreteerbaarheid van taalmodellen', 'langetermijngeheugen voor agents met vectoropslag', 'contentmoderatie en veiligheidsfilters'],
     },
     {
@@ -254,14 +256,18 @@ export const nl: Content = {
     },
     {
       label: 'Engineering',
-      items: ['Python', 'C++', 'R', 'SQL en PostgreSQL met pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro en Next.js', 'productieklare AI-systemen: deployment, monitoring, reproduceerbaarheid'],
+      items: ['Python', 'C++', 'R', 'SQL en PostgreSQL met pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro en Next.js'],
+    },
+    {
+      label: 'MLOps',
+      items: ['Docker en Docker Compose', 'Kubernetes (kind)', 'Airflow', 'PySpark, Polars en multiprocessing', 'Flask en FastAPI', 'MLflow', 'Prometheus, Alertmanager en Grafana', 'pytest, unit- en integratietests', 'productieklare AI-systemen: deployment, monitoring, driftdetectie, reproduceerbaarheid'],
     },
     {
       label: 'AI en samenleving',
       items: ['de Europese AI Act en recht voor AI', 'ethiek en filosofie van AI in de samenleving', 'privacy en toezicht, bestudeerd in het veld', 'CO2-boekhouding van experimenten'],
     },
     {
-      label: 'Talen',
+      label: 'Gesproken talen',
       items: ['Pools (moedertaal)', 'Engels (C2)', 'Nederlands (B1)'],
     },
   ],
@@ -270,7 +276,7 @@ export const nl: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Relatiebemiddelingsbureau, Polen, 2025 tot 2026',
-      note: 'Een relatiebemiddelingsbureau in Polen, al ruim twintig jaar actief. Ik bouwde zijn vier sites: een visitekaartje, de zoeker voor het aanbod, een landingspagina met de pakketten en de pagina van de VIP-dienst.',
+      note: 'Al ruim twintig jaar actief. Ik bouwde de vier sites van het bureau.',
       sites: {
         search: 'Zoeker voor het aanbod van het bureau',
         card: 'Visitekaartje',
@@ -287,7 +293,7 @@ export const nl: Content = {
     kraina: {
       name: 'Sportowa Kraina',
       tag: 'Openbare kleuterschool, Siechnice, Polen',
-      note: 'Site van een sportieve openbare kleuterschool: groepen, team, openingstijden, inschrijfdocumenten en contact voor ouders.',
+      note: 'Een sportieve kleuterschool. De site toont groepen, team, openingstijden, inschrijfdocumenten en contact voor ouders.',
     },
     dbl: {
       name: 'DBL 59-700',
@@ -332,7 +338,7 @@ export const nl: Content = {
     },
     symmetry: {
       title: 'Als de symmetrie er net niet is',
-      text: 'Sommige netwerken zijn gebouwd om een symmetrie exact te respecteren, zoals een sneeuwvlok dat doet. Dat helpt, totdat de data maar ongeveer symmetrisch blijkt. We vergeleken drie manieren om de beperking te versoepelen, op beelden, puntenwolken en moleculen. Het mengen van enkele exact symmetrische sjablonen hielp het meest consequent; de gewichten vrijgeven na een symmetrische start brak vooral de symmetrie, zonder veel op te leveren. Versoepelen werkt als het gestructureerd is en bij de data past.',
+      text: 'Sommige netwerken zijn gebouwd om een symmetrie exact te respecteren, zoals een sneeuwvlok dat doet. Dat helpt, totdat de data maar ongeveer symmetrisch blijkt. We vergeleken drie manieren om de beperking te versoepelen, op beelden, puntenwolken en moleculen. Het mengen van enkele exact symmetrische sjablonen hielp het meest consequent, al alleen duidelijk op beelden; de gewichten vrijgeven na een symmetrische start brak vooral de symmetrie, zonder veel op te leveren. Versoepelen kan helpen, maar alleen als het gestructureerd is en bij de data past.',
       short: 'Drie manieren om een exact symmetrisch netwerk te versoepelen, en welke de moeite waard is.',
       catalogue:
         'Equivariante netwerken, Platonic Transformers. Sjabloonmenging, hulpresiduen, equivariante initialisatie.',
@@ -344,7 +350,7 @@ export const nl: Content = {
       short: 'Reproductie van een methode die schadelijke tekst uit trainingsdata op webschaal filtert.',
       catalogue:
         'Reproductie en uitbreiding van Mendu et al. (2025). Webcorpora, moderatieclassificatie, robuustheid tegen verstoringen, CO2-boekhouding.',
-      caption: 'Een webcorpus, gesorteerd. Rood is wat het filter verwijdert.',
+      caption: 'Een webcorpus, gesorteerd. Rood is wat het filter verwijdert; gevoelige tekst blijft.',
     },
     thesis: {
       title: 'Een model vertellen wat het gevraagd zal worden',
@@ -355,7 +361,7 @@ export const nl: Content = {
     },
     recommendation: {
       title: 'De items die een model nooit aanbeveelt',
-      text: 'Een nieuwer soort aanbevelingssysteem schrijft het volgende item als een korte code, stukje voor stukje, in plaats van items op gelijkenis te rangschikken. We reproduceerden een recente studie die stelt dat zulke modellen sterke conventionele basislijnen verslaan, op de twee gebruikelijke benchmarks en op een veel grotere catalogus van ongeveer negentigduizend items. De claim hield alleen stand op grote schaal, met een kleine marge. Het generatieve model bereikte ook veel minder verschillende items, veertig procent van de catalogus tegenover negenenvijftig. We herleidden dat tot de rangschikking van het model zelf, niet tot zijn zoekprocedure of tokenizer, en elke oplossing die we probeerden kocht bereik met nauwkeurigheid.',
+      text: 'Een nieuwer soort aanbevelingssysteem schrijft het volgende item als een korte code, stukje voor stukje, in plaats van items op gelijkenis te rangschikken. We reproduceerden een recente studie die stelt dat zulke modellen sterke conventionele basislijnen verslaan, op de twee gebruikelijke benchmarks en op een veel grotere catalogus van ongeveer negentigduizend items. De claim hield alleen stand op grote schaal, met een kleine marge. Het generatieve model bereikte ook veel minder verschillende items, 40 procent van de catalogus tegenover 59. We herleidden dat tot de rangschikking van het model zelf, niet tot zijn zoekprocedure of tokenizer, en elke oplossing die we probeerden kocht bereik met nauwkeurigheid.',
       short: 'Reproductie van een generatief aanbevelingssysteem, en hoeveel van de catalogus het nooit laat zien.',
       catalogue:
         'Reproductie en uitbreiding van Lepage et al., COSETTE en MARIUS. Amazon Beauty, Sports, en Arts, Crafts and Sewing. Code en artefacten vrijgegeven.',
@@ -380,7 +386,7 @@ export const nl: Content = {
       text: 'In de standaardlogica van overtuigingen gelooft een ideale agent elk gevolg van alles wat hij gelooft, in één keer. Geen echte geest werkt zo. Dit artikel vergelijkt twee reparaties: de agent zijn overtuigingen laten bereiken door onderzoek, en de logica dynamisch maken, zodat overtuiging stap voor stap verandert.',
       short: 'Twee reparaties voor het alwetendheidsprobleem in de logica van overtuigingen.',
       catalogue: 'Doxastische logica. Rationeel onderzoek en dynamisering.',
-      caption: 'Vier mogelijke werelden. Het leren van p verwijdert er een.',
+      caption: 'Vier mogelijke werelden. Het leren van p verwijdert de twee waarin p onwaar is.',
     },
     voice: {
       title: 'Is deze stem een mens?',

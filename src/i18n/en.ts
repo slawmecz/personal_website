@@ -5,7 +5,7 @@ export const en: Content = {
   langName: 'English',
   title: 'Slawomir Meczynski, researcher in artificial intelligence',
   description:
-    'Slawomir Meczynski works with artificial intelligence the way others work with ink or clay. Research on knowledge graphs, machine perception, logic and the people who live next to these systems.',
+    'Slawomir Meczynski does research in artificial intelligence at the University of Amsterdam: knowledge distillation, symmetry in neural networks, embodied agents, 3D reconstruction and safer training data.',
   jobTitle: 'Researcher in artificial intelligence',
   role: 'Researcher, artificial intelligence',
   statement: [
@@ -14,7 +14,7 @@ export const en: Content = {
   ],
   now: [
     'MSc Artificial Intelligence, University of Amsterdam',
-    'Research and teaching assistant, honours programme, VU Amsterdam and UvA',
+    'Research and teaching assistant, Honours Programme, VU\u00a0Amsterdam and UvA',
     'Founding R&D Lead, Genosen',
   ],
   brief: [
@@ -22,10 +22,12 @@ export const en: Content = {
       label: 'Study',
       items: [
         'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027',
-        'Exchange semester, Seoul National University, 2024 to 2025: conducted Honours Programme research project',
+        'Exchange semester, Seoul National University, 2024 to 2025: conducted an Honours Programme research project',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 to 2025, graduated with honours',
         'Fruitport High School, Michigan, 2019 to 2020, exchange year',
-        'Technical School no. 4, Boleslawiec, 2018 to 2022, ranked first in the class',
+        'Technical School no. 4, Boleslawiec, 2018 to 2022, ranked first in the year',
+        'Certificate EE.08, IT technician: assembly and maintenance of computer systems, peripheral devices and networks',
+        'Certificate EE.09, IT technician: programming, creating and administering websites and databases',
         'State Music School, Boleslawiec, trumpet, 2014 to 2019, finished with distinction',
       ],
     },
@@ -36,7 +38,7 @@ export const en: Content = {
         'FLEX scholarship of the US Department of State for a school year in the US, 2019 to 2020 (2.5% acceptance)',
         'Civic Education Workshop in Washington, DC, 2020: a selective week for students from around the world, funded by the US Department of State',
         'Finalist of the Polish Innovations Olympiad, 2022',
-        'Scholarships of the Executive of Boleslawiec County for achievement in education, 2019 and 2020, and of the President of Boleslawiec for sport, 2015',
+        'Scholarships of the Executive of Boleslawiec County for achievement in education, 2019 and 2020, and of the Mayor of Boleslawiec for sport, 2015',
       ],
       more: {
         label: 'More awards and results',
@@ -58,12 +60,12 @@ export const en: Content = {
             title: 'Awards in Poland',
             items: [
               'Award of the Executive of Boleslawiec County for excellent achievements, 2020',
-              'Awards of the President of Boleslawiec for achievements in education and sport, 2013 and 2018',
-              'Talent of the Year, awarded by the President of Boleslawiec, 2014',
+              'Awards of the Mayor of Boleslawiec for achievements in education and sport, 2013 and 2018',
+              'Talent of the Year, awarded by the Mayor of Boleslawiec, 2014',
               'Best graduate and best sportsman of Primary School no. 5, 2015',
-              'Secondary School no. 4 in Boleslawiec, finished with honours, 2018',
+              'Lower Secondary School no. 4 in Boleslawiec, finished with honours, 2018',
               'Golden Feather for the best student in mathematics and music in the whole school, 2013 to 2016',
-              'Diplomas of the school management and teachers council for sports results, 2014 to 2019, and for exemplary behaviour and representing the school, 2013 to 2020',
+              'Diplomas of the school management and teachers\u2019 council for sports results, 2014 to 2019, and for exemplary behaviour and representing the school, 2013 to 2020',
               'Recognition for a special contribution to the student council',
             ],
           },
@@ -92,7 +94,7 @@ export const en: Content = {
               'First places: county team championship of upper secondary schools, 2018; Open City Championship at the Oxpress school, 2018; junior tournament of the Chess Festival in Zarow, 2014',
               'Second places: chess tournament at the Oxpress school, 2017; Open Chess Championship of the Nowogrodziec commune, 2016; 25th International Chess Festival in Marzenin, 2015; family tournament of the 22nd International Chess Festival in Dobczyce, 2014',
               'Third place and the third chess category at the 2nd Chess Festival in Zarow, 2014',
-              'An ELO rating from the blitz tournament and the semi-finals of the Polish Junior Championships in Szklarska Poreba, 2015',
+              'An Elo rating from the blitz tournament and the semi-finals of the Polish Junior Championships in Szklarska Poreba, 2015',
               '11th, 20th and 31st places at the National Family Chess Tournament in Kalisz, 2013 to 2015',
               'The 24th International Chess Festival at the Poznan University of Economics, 2016',
             ],
@@ -100,7 +102,7 @@ export const en: Content = {
           {
             title: 'Karate and sport',
             items: [
-              'Brown belt (1 kyu) after training since 2008: rank certificates of the Polish Karate Federation, the Funakoshi Shotokan Karate Association and the Polish Karate Union, and eleven camps and seminars',
+              'Brown belt (1\u00a0kyu) after training since 2008: rank certificates of the Polish Karate Federation, the Funakoshi Shotokan Karate Association and the Polish Karate Union, and eleven camps and seminars',
               'Physical recreation instructor in karate, certificate of the Polish Physical Recreation Centre, 2020',
               'Coach and camp counsellor at a karate camp of Karate Arawashi Siechnice, 2021',
               'First places in kumite: Arawashi Karate Competition, 2017; County Karate League WKF in Marcinkowice, 2016; 5th Cat Mountains Cup in Kryniczno, 2017',
@@ -124,7 +126,7 @@ export const en: Content = {
           {
             title: 'Programmes and courses',
             items: [
-              'Erasmus: qualified for a three week online internship in mobile applications at Multiplicalia, Seville, 2021',
+              'Erasmus: qualified for a three-week online internship in mobile applications at Multiplicalia, Seville, 2021',
               'Media and News Literacy workshops of American Councils, 2021',
               'Mindware: Critical Thinking for the Information Age, University of Michigan, 2021',
               'English courses at the Oxpress, ProfiLingua and Expert language schools, 180 hours, 2020',
@@ -138,7 +140,7 @@ export const en: Content = {
       label: 'Volunteering',
       folded: true,
       items: [
-        'Volunteer at parkrun, the free weekly 5 km community runs',
+        'Volunteer at parkrun, the free weekly 5\u00a0km community runs',
         'More than 100 hours of community service in the US, 2019 to 2020, with a certificate of the US Department of State',
         'The Great Orchestra of Christmas Aid (WOSP), 2015 to 2021: a yearly charity concert with my band',
         'Share your meal, 2017 to 2018: collecting food for children in need',
@@ -149,12 +151,12 @@ export const en: Content = {
   contactNote: 'Open to collaboration, research conversations and good questions. Write to me.',
   aside: {
     label: 'How I got here',
-    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown (1 kyu), and travel keeps reminding me that every system looks different from where its people stand.',
+    text: 'I started with chess, years of learning to read a position before touching a piece. Then came the trumpet: music school, finished with distinction, taught me that you do not know a method, you practise it. Computers came before high school, early enough that I chose a technical school for them and finished it first in my year, with a perfect grade average. The books decided the rest: non-fiction, Taleb and Harari among others, made me choose artificial intelligence before it was a fashion, in the autumn just before ChatGPT went online. Karate added patience, one belt at a time, up to brown (1\u00a0kyu), and travel keeps reminding me that every system looks different from where its people stand.',
   },
   heroCaption:
-    'Self portrait as an evolving knowledge graph.',
+    'Self-portrait as an evolving knowledge graph.',
   portraitAlt: 'Portrait of Slawomir Meczynski',
-  researchNote: 'Research projects and posts, at universities and in a lab.',
+  researchNote: 'Research projects and positions, at universities and in a lab.',
   research: {
     robots: {
       name: 'Embodied AI',
@@ -174,7 +176,7 @@ export const en: Content = {
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
       tag: 'Research assistant, January to May 2026',
-      note: 'Nebula, the university\u2019s own platform for open language models, hosted on campus so that research data stays at the university.',
+      note: 'Worked with Nebula, the university\u2019s own platform for open language models, hosted on campus so that research data stays at the university.',
     },
   },
   industryNote: 'Internships, startups and freelance work.',
@@ -182,7 +184,7 @@ export const en: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI research intern, InStep, India, June to August 2026',
-      note: 'Long term memory for the agents built in Topaz AI Next, the Infosys low code agent builder. Facts are kept by meaning across sessions, stay on the company\u2019s own servers, and are switched on with one toggle. On a long conversation benchmark the memory recovered about 71 percent of full context accuracy at about 2 percent of the token cost.',
+      note: 'Long-term memory for the agents built in Topaz AI Next, the Infosys low-code agent builder. Facts are kept by meaning across sessions, stay on the company\u2019s own servers, and are switched on with one toggle. On a long-conversation benchmark the memory recovered about 71 percent of full-context accuracy at about 2 percent of the token cost.',
     },
     beholst: {
       name: 'Beholst',
@@ -241,7 +243,7 @@ export const en: Content = {
       items: ['backpropagation, stochastic gradient descent and Adam', 'convolutional networks (ResNet, Inception, DenseNet)', 'attention and transformers', 'vision transformers', 'graph neural networks', 'contrastive self-supervised learning', 'autoencoders and generative models', 'knowledge distillation', 'equivariant networks', 'spectral regularisation', 'training with PyTorch, TensorFlow and Keras'],
     },
     {
-      label: 'Language',
+      label: 'Natural language processing',
       items: ['n-gram and neural language models', 'word embeddings', 'part-of-speech tagging and parsing', 'distributional and compositional semantics', 'named entity recognition and sentiment analysis', 'machine translation and summarisation', 'large language models, pretraining and alignment', 'interpretability of language models', 'long-term memory for agents with vector stores', 'content moderation and safety filtering'],
     },
     {
@@ -254,14 +256,18 @@ export const en: Content = {
     },
     {
       label: 'Engineering',
-      items: ['Python', 'C++', 'R', 'SQL and PostgreSQL with pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro and Next.js', 'production-ready AI systems: deployment, monitoring, reproducibility'],
+      items: ['Python', 'C++', 'R', 'SQL and PostgreSQL with pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro and Next.js'],
+    },
+    {
+      label: 'MLOps',
+      items: ['Docker and Docker Compose', 'Kubernetes (kind)', 'Airflow', 'PySpark, Polars and multiprocessing', 'Flask and FastAPI', 'MLflow', 'Prometheus, Alertmanager and Grafana', 'pytest, unit and integration tests', 'production-ready AI systems: deployment, monitoring, drift detection, reproducibility'],
     },
     {
       label: 'AI and society',
       items: ['the EU AI Act and law for AI', 'ethics and philosophy of AI in society', 'privacy and surveillance, studied in the field', 'carbon accounting of experiments'],
     },
     {
-      label: 'Languages',
+      label: 'Spoken languages',
       items: ['Polish (native)', 'English (C2)', 'Dutch (B1)'],
     },
   ],
@@ -270,9 +276,9 @@ export const en: Content = {
     magnes: {
       name: 'Magnes',
       tag: 'Matchmaking agency, Poland, 2025 to 2026',
-      note: 'A matchmaking agency in Poland, in business for over twenty years. I built its four sites: a business card page, the search of its offers, a landing page with the packages, and the page of the VIP service.',
+      note: 'In business for over twenty years. I built its four sites.',
       sites: {
-        search: 'Search of the agency\u2019s offers',
+        search: 'The agency\u2019s offer search',
         card: 'Business card site',
         landing: 'Landing page with services and packages',
         vip: 'VIP service, with an enrolment form',
@@ -281,13 +287,13 @@ export const en: Content = {
     arawashi: {
       name: 'Arawashi',
       tag: 'Karate club, Poland, in preparation',
-      note: 'A club site the club edits itself through a content system. Sign-ups go straight to the club and nothing is stored. Checked for accessibility on every build.',
+      note: 'A club site the club edits itself through a content management system. Sign-ups go straight to the club and nothing is stored. Checked for accessibility on every build.',
       linkLabels: { preview: 'preview' },
     },
     kraina: {
       name: 'Sportowa Kraina',
       tag: 'Public kindergarten, Siechnice, Poland',
-      note: 'Site of a sports minded public kindergarten: groups, staff, opening hours, enrolment documents and contact for parents.',
+      note: 'A sports-minded kindergarten. The site covers groups, staff, opening hours, enrolment documents and contact for parents.',
     },
     dbl: {
       name: 'DBL 59-700',
@@ -332,7 +338,7 @@ export const en: Content = {
     },
     symmetry: {
       title: 'When the symmetry is not quite there',
-      text: 'Some networks are built to respect a symmetry exactly, the way a snowflake does. That helps until the data turns out to be only roughly symmetric. We compared three ways of loosening the constraint on images, point clouds and molecules. Mixing several exactly symmetric templates helped most consistently; freeing the weights after a symmetric start mostly broke the symmetry for little gain. Loosening works when it is structured and matched to the data.',
+      text: 'Some networks are built to respect a symmetry exactly, the way a snowflake does. That helps until the data turns out to be only roughly symmetric. We compared three ways of loosening the constraint on images, point clouds and molecules. Mixing several exactly symmetric templates helped most consistently, though clearly only on images; freeing the weights after a symmetric start mostly broke the symmetry for little gain. Loosening can help, but only when it is structured and matched to the data.',
       short: 'Three ways to loosen an exactly symmetric network, and which one is worth it.',
       catalogue:
         'Equivariant networks, Platonic Transformers. Template mixing, auxiliary residuals, equivariant initialisation.',
@@ -341,10 +347,10 @@ export const en: Content = {
     pretraining: {
       title: 'What a model reads before it speaks',
       text: 'Language models learn from the open web, and the open web contains harm. We reproduced a recent method that sorts web text into safe, topical and toxic before training, checked it against two widely used moderation tools and measured the harm left in three large corpora, at a reduced scale. Then we stressed the classifiers with perturbed text and counted the energy and carbon of our own experiments.',
-      short: 'Reproducing a method that filters harmful text out of web scale training data.',
+      short: 'Reproducing a method that filters harmful text out of web-scale training data.',
       catalogue:
         'Reproduction and extension of Mendu et al. (2025). Web corpora, moderation classifiers, adversarial robustness, carbon accounting.',
-      caption: 'A web corpus, sorted. Red is what the filter removes.',
+      caption: 'A web corpus, sorted. Red is what the filter removes; topical text stays.',
     },
     thesis: {
       title: 'Telling a model what it will be asked',
@@ -356,7 +362,7 @@ export const en: Content = {
     },
     recommendation: {
       title: 'The items a model never recommends',
-      text: 'A newer kind of recommender writes the next item as a short code, piece by piece, instead of ranking items by similarity. We reproduced a recent study claiming that such models beat strong conventional baselines, on the two usual benchmarks and on a much larger catalogue of about ninety thousand items. The claim held only at scale, by a small margin. The generative model also reached far fewer distinct items, forty percent of the catalogue against fifty-nine. We traced that to its own ranking, not its search or tokeniser, and every fix we tried bought coverage with accuracy.',
+      text: 'A newer kind of recommender writes the next item as a short code, piece by piece, instead of ranking items by similarity. We reproduced a recent study claiming that such models beat strong conventional baselines, on the two usual benchmarks and on a much larger catalogue of about ninety thousand items. The claim held only at scale, by a small margin. The generative model also reached far fewer distinct items, 40 percent of the catalogue against 59. We traced that to its own ranking, not its search or tokeniser, and every fix we tried bought coverage with accuracy.',
       short: 'Reproducing a generative recommender, and finding how much of the catalogue it never shows.',
       catalogue:
         'Reproduction and extension of Lepage et al., COSETTE and MARIUS. Amazon Beauty, Sports, and Arts, Crafts and Sewing. Code and artefacts released.',
@@ -364,9 +370,9 @@ export const en: Content = {
     },
     sentence: {
       title: 'One sentence, three questions',
-      text: 'Who is mentioned, what is it about, and is the author pleased? We put learned models and hand written rules side by side on all three questions. Learned models do well when the test resembles what they trained on. Rules travel better, but struggle inside specialised domains.',
-      short: 'Learned models against hand written rules for entities, topic and sentiment.',
-      catalogue: 'Sentence level analysis of named entities, topic and sentiment.',
+      text: 'Who is mentioned, what is it about, and is the author pleased? We put learned models and handwritten rules side by side on all three questions. Learned models do well when the test resembles what they trained on. Rules travel better, but struggle inside specialised domains.',
+      short: 'Learned models against handwritten rules for entities, topic and sentiment.',
+      catalogue: 'Sentence-level analysis of named entities, topic and sentiment.',
       caption: 'Entities boxed, sentiment in the margin.',
     },
     gesture: {
@@ -382,7 +388,7 @@ export const en: Content = {
       text: 'In the standard logic of belief, an ideal agent believes every consequence of everything it believes, at once. No real mind works that way. This paper compares two repairs: letting the agent reach its beliefs through inquiry, and making the logic dynamic, so that belief changes step by step.',
       short: 'Two repairs for the omniscience problem in the logic of belief.',
       catalogue: 'Doxastic logic. Rational inquiry and dynamization.',
-      caption: 'Four possible worlds. Learning p removes one.',
+      caption: 'Four possible worlds. Learning p removes the two where p is false.',
     },
     voice: {
       title: 'Is this voice a person?',

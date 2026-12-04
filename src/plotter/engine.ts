@@ -221,18 +221,23 @@ function setupPlots(): void {
     draw(p, session + i * 7919);
   });
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue;
-        const p = plots.find((x) => x.el === en.target);
-        if (!p || p.state !== 'idle') continue;
-        plot(p);
-      }
-    },
-    { threshold: 0.3 },
-  );
-  for (const p of plots) io.observe(p.el);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          const p = plots.find((x) => x.el === en.target);
+          if (!p || p.state !== 'idle') continue;
+          plot(p);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    for (const p of plots) io.observe(p.el);
+  } else {
+    // an old browser that cannot tell what is on screen: everything plots at once
+    for (const p of plots) plot(p);
+  }
 
   for (const p of plots) {
     if (!p.el.hasAttribute('data-replot')) continue;
@@ -285,7 +290,7 @@ function setupNav(): void {
   const sections = links
     .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') ?? ''))
     .filter((s): s is HTMLElement => !!s);
-  if (!sections.length) return;
+  if (!sections.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(
     (entries) => {
       for (const en of entries) {
@@ -433,13 +438,18 @@ function setupBand(): void {
   const ease = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
   const body = (d: HTMLDetailsElement) => d.querySelector<HTMLElement>('.band-body')!;
   const closing = new Set<HTMLDetailsElement>();
+  // older browsers without web animations open and close the sections at once
+  const still = reduceMotion || typeof document.body.animate !== 'function';
+  const stop = (b: HTMLElement) => {
+    if (typeof b.getAnimations === 'function') for (const a of b.getAnimations()) a.cancel();
+  };
 
   // halfway through one movement, the next one starts from where the text is
   const close = (d: HTMLDetailsElement, instant = false) => {
     const b = body(d);
     const from = b.offsetHeight;
-    for (const a of b.getAnimations()) a.cancel();
-    if (instant || reduceMotion) {
+    stop(b);
+    if (instant || still) {
       closing.delete(d);
       b.style.overflow = '';
       d.open = false;
@@ -458,10 +468,10 @@ function setupBand(): void {
   const open = (d: HTMLDetailsElement) => {
     const b = body(d);
     const from = d.open ? b.offsetHeight : 0;
-    for (const a of b.getAnimations()) a.cancel();
+    stop(b);
     closing.delete(d);
     d.open = true;
-    if (reduceMotion) {
+    if (still) {
       b.style.overflow = '';
       return;
     }
@@ -522,20 +532,34 @@ function setupBand(): void {
   const foldOf = (hash: string) => (hash.length > 1 ? (document.getElementById(hash.slice(1))?.querySelector<HTMLDetailsElement>('details.fold-band') ?? null) : null);
   // While the browser scrolls there, the section opens and the page grows. Scroll anchoring would
   // keep the old view in place and the jump would miss (seen in Safari on small phones), so it is
-  // off until the page has stopped moving.
+  // off until the page has stopped moving. If the page above changed during the jump (fonts
+  // arriving late on a slow line), the section is not where the browser aimed: one short scroll
+  // puts its title back under the top bar.
   const jump = (d: HTMLDetailsElement) => {
     stopHold();
     const id = ++holding;
     root.style.overflowAnchor = 'none';
+    const section = d.closest('section') ?? d;
     const t0 = performance.now();
     let y = window.scrollY;
     let still = 0;
+    let corrected = false;
     const watch = (now: number) => {
       if (id !== holding) return;
       still = window.scrollY === y ? still + 1 : 0;
       y = window.scrollY;
-      if ((now - t0 > 600 && still > 10) || now - t0 > 3000) release();
-      else requestAnimationFrame(watch);
+      if ((now - t0 > 600 && still > 10) || now - t0 > 4000) {
+        const off = section.getBoundingClientRect().top - (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+        if (!corrected && Math.abs(off) > 2 && now - t0 <= 4000) {
+          corrected = true;
+          still = 0;
+          window.scrollBy(0, off);
+        } else {
+          release();
+          return;
+        }
+      }
+      requestAnimationFrame(watch);
     };
     requestAnimationFrame(watch);
     for (const x of items) if (x !== d && x.open) close(x, true);
@@ -583,7 +607,7 @@ function setupSections(): void {
       btn.focus();
     }
   });
-  if (hero) {
+  if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(
       ([entry]) => {
         document.documentElement.classList.toggle('past-hero', !entry.isIntersecting);
@@ -591,6 +615,9 @@ function setupSections(): void {
       },
       { rootMargin: '-40% 0px 0px 0px' },
     ).observe(hero);
+  } else {
+    // without a way to watch the first screen, the button simply stays visible
+    document.documentElement.classList.add('past-hero');
   }
 }
 
@@ -631,16 +658,20 @@ function setupCopy(): void {
   }
 }
 
+// Each part starts on its own: one that fails in an unusual browser must not take the others
+// down. The error is not hidden, it still reaches the console. Once the drawings are set up,
+// the page says so, otherwise a small script in the head shows them finished instead.
 export function boot(): void {
   setSeed(session);
-  setupPlots();
-  setupReplotAll();
-  setupReadout();
-  setupNav();
-  setupLang();
-  setupPortrait();
-  setupInk();
-  setupCopy();
-  setupSections();
-  setupBand();
+  const parts = [setupPlots, setupReplotAll, setupReadout, setupNav, setupLang, setupPortrait, setupInk, setupCopy, setupSections, setupBand];
+  for (const part of parts) {
+    try {
+      part();
+      if (part === setupPlots) document.documentElement.setAttribute('data-plotter', 'on');
+    } catch (error) {
+      setTimeout(() => {
+        throw error;
+      });
+    }
+  }
 }

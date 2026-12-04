@@ -107,18 +107,25 @@ test('menu links reach their sections', async ({ page }) => {
   }
 });
 
-// wait until the page has stopped scrolling
+// wait until the page has stopped scrolling: the same position three times in a row, 150 ms apart
+// (a busy machine can pause a smooth scroll for one of those intervals)
 const settled = async (page: Page) => {
   await expect
     .poll(async () => {
-      const a = await page.evaluate(() => window.scrollY);
-      await page.waitForTimeout(150);
-      return a === (await page.evaluate(() => window.scrollY));
+      const seen: number[] = [];
+      for (let i = 0; i < 3; i++) {
+        seen.push(await page.evaluate(() => window.scrollY));
+        await page.waitForTimeout(150);
+      }
+      seen.push(await page.evaluate(() => window.scrollY));
+      return seen.every((y) => y === seen[0]);
     })
     .toBe(true);
 };
 
 test('the menu of sections takes you anywhere', async ({ page }) => {
+  // six full jumps, each waited out until the page stands still: on a loaded machine this is slow
+  test.setTimeout(180_000);
   await page.goto('/');
   await page.locator('#works').scrollIntoViewIfNeeded();
   const btn = page.locator('.burger');
@@ -149,6 +156,27 @@ test('the menu of sections takes you anywhere', async ({ page }) => {
   await btn.click();
   await page.keyboard.press('Escape');
   await expect(page.locator('#sections')).toBeHidden();
+});
+
+test('a jump from the menu lands on its section even when the fonts arrive late', async ({ page }) => {
+  // on a slow line the text above grows while the page is scrolling there
+  await page.route(/\.woff2$/, async (route) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#works').scrollIntoViewIfNeeded();
+  await page.locator('.burger').click();
+  await page.locator('#sections a[href="#skills"]').click();
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
+  await settled(page);
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.querySelector('#skills')!.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().bottom),
+    )
+    .toBeGreaterThanOrEqual(-1);
+  const gap = await page.evaluate(() => document.querySelector('#skills')!.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().bottom);
+  expect(gap).toBeLessThan(40);
 });
 
 test('switches language', async ({ page }) => {
@@ -254,6 +282,43 @@ test.describe('a reader who picked a language in the switch', () => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/pl\/$/);
   });
+});
+
+// what a reader sees when the drawings cannot be animated: every line is there, finished
+// (the pen head is only shown while a drawing is being plotted, so it is left out)
+const drawingsShown = (page: Page) =>
+  page.evaluate(() => {
+    const paths = Array.from(document.querySelectorAll('.plot g.strokes path'));
+    const texts = Array.from(document.querySelectorAll('.plot text'));
+    return (
+      paths.length > 50 &&
+      paths.every((p) => getComputedStyle(p).visibility === 'visible') &&
+      texts.every((t) => getComputedStyle(t).opacity === '1')
+    );
+  });
+
+test.describe('a browser with JavaScript switched off', () => {
+  test.use({ javaScriptEnabled: false });
+  test('still shows every drawing, opens the sections and has no broken controls', async ({ page }) => {
+    await page.goto('/');
+    expect(await drawingsShown(page)).toBe(true);
+    await expect(page.locator('.burger')).toBeHidden();
+    const fold = page.locator('details.fold-band').first();
+    await fold.locator('summary').click();
+    await expect(fold).toHaveAttribute('open', '');
+    await expect(fold.locator('.listing-name').first()).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+});
+
+test('an old browser that cannot run the page script still sees every drawing', async ({ page }) => {
+  // the script is blocked, as in a browser too old to read it
+  await page.route(/\/_astro\/.*\.js$/, (route) => route.abort());
+  await page.goto('/', { waitUntil: 'load' });
+  await expect(page.locator('html')).not.toHaveClass(/\bjs\b/);
+  // the labels fade in over 0.6 s
+  await expect.poll(() => drawingsShown(page)).toBe(true);
 });
 
 test.describe('a visitor who prefers less motion', () => {
