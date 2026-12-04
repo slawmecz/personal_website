@@ -26,9 +26,15 @@ export const nl: Content = {
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
         'Fruitport High School, Michigan, 2019 tot 2020, uitwisselingsjaar',
         'Technische school nr. 4, Boleslawiec, 2018 tot 2022, eerste van de lichting',
-        'Certificaat EE.08, IT-technicus: montage en onderhoud van computersystemen, randapparatuur en netwerken',
-        'Certificaat EE.09, IT-technicus: programmeren, bouwen en beheren van websites en databases',
         'Staatsmuziekschool, Boleslawiec, trompet, 2014 tot 2019, afgerond met onderscheiding',
+      ],
+    },
+    {
+      label: 'Certificaten',
+      items: [
+        'Kwalificatie EE.08, IT-technicus: montage en onderhoud van computersystemen, randapparatuur en netwerken',
+        'Kwalificatie EE.09, IT-technicus: programmeren, bouwen en beheren van websites en databases',
+        'Instructeur bewegingsrecreatie met specialisatie karate, Pools Centrum voor Bewegingsrecreatie, 2020',
       ],
     },
     {
@@ -103,7 +109,6 @@ export const nl: Content = {
             title: 'Karate en sport',
             items: [
               'Bruine band (1\u00a0kyu) na training sinds 2008: bandcertificaten van de Poolse Karatefederatie, de Funakoshi Shotokan Karate Association en de Poolse Karate-unie, en elf kampen en seminars',
-              'Instructeur bewegingsrecreatie met specialisatie karate, certificaat van het Pools Centrum voor Bewegingsrecreatie, 2020',
               'Trainer en kampbegeleider op een karatekamp van Karate Arawashi Siechnice, 2021',
               'Eerste plaatsen in kumite: Arawashi-karatewedstrijd, 2017; districtscompetitie WKF in Marcinkowice, 2016; 5e Kattenbergenbeker in Kryniczno, 2017',
               'Tweede plaatsen in kumite: Sinterklaas-karatewedstrijd in Siechnice, 2015; karatetoernooi in Siechnice, 2018',

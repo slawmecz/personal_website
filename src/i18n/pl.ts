@@ -26,9 +26,15 @@ export const pl: Content = {
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, 2022 do 2025, dyplom z wyróżnieniem (Honours)',
         'Fruitport High School, Michigan, 2019 do 2020, rok wymiany',
         'Technikum nr 4, Bolesławiec, 2018 do 2022, pierwsze miejsce w roczniku',
-        'Certyfikat kwalifikacji EE.08, technik informatyk: montaż i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci',
-        'Certyfikat kwalifikacji EE.09, technik informatyk: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych',
         'Państwowa Szkoła Muzyczna, Bolesławiec, trąbka, 2014 do 2019, ukończona z wyróżnieniem',
+      ],
+    },
+    {
+      label: 'Certyfikaty',
+      items: [
+        'Kwalifikacja EE.08, technik informatyk: montaż i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci',
+        'Kwalifikacja EE.09, technik informatyk: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych',
+        'Instruktor rekreacji ruchowej ze specjalnością karate, Polskie Centrum Rekreacji Ruchowej, 2020',
       ],
     },
     {
@@ -103,7 +109,6 @@ export const pl: Content = {
             title: 'Karate i sport',
             items: [
               'Brązowy pas (1\u00a0kyu) po treningach od 2008 roku: certyfikaty stopni Polskiego Związku Karate, Funakoshi Shotokan Karate Association i Polskiej Unii Karate oraz jedenaście obozów i seminariów',
-              'Instruktor rekreacji ruchowej ze specjalnością karate, certyfikat Polskiego Centrum Rekreacji Ruchowej, 2020',
               'Trener i wychowawca na obozie karate klubu Karate Arawashi Siechnice, 2021',
               'Pierwsze miejsca w kumite: Zawody Karate Arawashi, 2017; Powiatowa Liga Karate WKF w Marcinkowicach, 2016; V Turniej Karate o Puchar Gór Kocich w Kryniczne, 2017',
               'Drugie miejsca w kumite: Mikołajkowe Zawody Karate w Siechnicach, 2015; Turniej Karate w Siechnicach, 2018',

@@ -184,9 +184,10 @@ export const tallNodes: GNode[] = [
   { id: 'books', kind: 'subject', x: 330, y: 565, label: 'non-fiction books', lx: 316, ly: 569, anchor: 'end' },
 
   { id: 'work', kind: 'hub', x: 295, y: 290, label: 'work', lx: 285, ly: 308, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 345, y: 235, label: 'Genosen', lx: 352, ly: 221, anchor: 'end' },
-  { id: 'inf', kind: 'place', x: 320, y: 365, label: 'Infosys', lx: 329, ly: 369 },
-  { id: 'free', kind: 'subject', x: 300, y: 395, label: 'freelance', lx: 314, ly: 399 },
+  { id: 'start', kind: 'place', x: 330, y: 235, label: 'startups', lx: 318, ly: 239, anchor: 'end' },
+  { id: 'gen', kind: 'place', x: 360, y: 195, label: 'Genosen', lx: 348, ly: 199, anchor: 'end' },
+  { id: 'free', kind: 'subject', x: 355, y: 320, label: 'freelance', lx: 374, ly: 342, anchor: 'end' },
+  { id: 'eng', kind: 'subject', x: 316, y: 380, label: 'engineering', lx: 298, ly: 402 },
 
   { id: 'q', kind: 'open', x: 330, y: 470, label: 'contact me', lx: 330, ly: 494, anchor: 'middle' },
 ];
@@ -216,9 +217,10 @@ export const tallEdges: GEdge[] = [
   { a: 'hobby', b: 'travel' },
   { a: 'hobby', b: 'books' },
   { a: 'me', b: 'work' },
-  { a: 'work', b: 'gen' },
-  { a: 'work', b: 'inf' },
+  { a: 'work', b: 'start' },
+  { a: 'start', b: 'gen' },
   { a: 'work', b: 'free' },
+  { a: 'work', b: 'eng' },
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true, below: true },
 ];
 

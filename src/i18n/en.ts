@@ -26,9 +26,15 @@ export const en: Content = {
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 to 2025, graduated with honours',
         'Fruitport High School, Michigan, 2019 to 2020, exchange year',
         'Technical School no. 4, Boleslawiec, 2018 to 2022, ranked first in the year',
-        'Certificate EE.08, IT technician: assembly and maintenance of computer systems, peripheral devices and networks',
-        'Certificate EE.09, IT technician: programming, creating and administering websites and databases',
         'State Music School, Boleslawiec, trumpet, 2014 to 2019, finished with distinction',
+      ],
+    },
+    {
+      label: 'Certificates',
+      items: [
+        'Qualification EE.08, IT technician: assembly and maintenance of computer systems, peripheral devices and networks',
+        'Qualification EE.09, IT technician: programming, creating and administering websites and databases',
+        'Physical recreation instructor in karate, Polish Physical Recreation Centre, 2020',
       ],
     },
     {
@@ -103,7 +109,6 @@ export const en: Content = {
             title: 'Karate and sport',
             items: [
               'Brown belt (1\u00a0kyu) after training since 2008: rank certificates of the Polish Karate Federation, the Funakoshi Shotokan Karate Association and the Polish Karate Union, and eleven camps and seminars',
-              'Physical recreation instructor in karate, certificate of the Polish Physical Recreation Centre, 2020',
               'Coach and camp counsellor at a karate camp of Karate Arawashi Siechnice, 2021',
               'First places in kumite: Arawashi Karate Competition, 2017; County Karate League WKF in Marcinkowice, 2016; 5th Cat Mountains Cup in Kryniczno, 2017',
               'Second places in kumite: Santa Claus Karate Competition in Siechnice, 2015; Karate Tournament in Siechnice, 2018',
