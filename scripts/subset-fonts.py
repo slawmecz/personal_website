@@ -129,13 +129,15 @@ def exact_variations(font, source, limit):
 
 
 def trim(source, target, wanted, axes=None, flavors=('woff2',)):
-    font = TTFont(source)
+    # the original's timestamp is kept, so the same sources always give the same files
+    font = TTFont(source, recalcTimestamp=False)
     if axes:
         # no new overlap flags; the outline variations that stay are then copied back exactly
         font = instancer.instantiateVariableFont(
             font, axes, optimize=False, overlap=instancer.OverlapMode.KEEP_AND_DONT_SET_FLAGS
         )
         exact_variations(font, source, axes['wght'])
+    font.recalcTimestamp = False
     options = subset.Options()
     options.layout_features = ['*']
     options.name_IDs = ['*']
@@ -213,7 +215,7 @@ def main():
             for p in written:
                 report.append(f'{p.name}: {src.stat().st_size if p.suffix == ".woff2" else "-"} -> {p.stat().st_size} bytes')
     header = '/* Made by scripts/subset-fonts.py from the Fontsource files; do not edit by hand. */\n\n'
-    (OUT / 'fonts.css').write_text(header + '\n'.join(faces), encoding='utf-8')
+    (OUT / 'fonts.css').write_text(header + '\n'.join(faces), encoding='utf-8', newline='\n')
     for key in coverage:
         coverage[key] = {k: sorted(set(v)) for k, v in coverage[key].items()}
     (OUT / 'coverage.json').write_text(json.dumps(coverage), encoding='utf-8')

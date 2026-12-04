@@ -341,10 +341,22 @@ test.describe('the e-mail address in the menu', () => {
     expect(await shown()).toBe(false);
     await page.locator('.mail > a').hover();
     await expect.poll(shown).toBe(true);
-    // leave the link: it stays long enough to be reached
+    // leave the link: it stays long enough to be reached. The page itself times it, from leaving
+    // the link to the start of the fade, so a busy test machine cannot blur the measurement.
+    await page.evaluate(() => {
+      const w = window as unknown as { leftAt?: number; fadeAt?: number };
+      document.querySelector('.mail')!.addEventListener('mouseleave', () => (w.leftAt = performance.now()), { once: true });
+      document.querySelector('.mail-pop')!.addEventListener('transitionstart', (e) => {
+        if ((e as TransitionEvent).propertyName === 'opacity' && w.fadeAt === undefined) w.fadeAt = performance.now();
+      });
+    });
     await page.mouse.move(10, 400);
-    await page.waitForTimeout(600);
-    expect(await shown()).toBe(true);
+    const stayed = () => page.evaluate(() => {
+      const w = window as unknown as { leftAt?: number; fadeAt?: number };
+      return w.leftAt !== undefined && w.fadeAt !== undefined ? w.fadeAt - w.leftAt : null;
+    });
+    await expect.poll(stayed, { timeout: 15_000 }).not.toBeNull();
+    expect(await stayed()).toBeGreaterThanOrEqual(1000);
     await page.locator('.mail > a').hover();
     await page.locator('.mail-copy').click();
     // copied to the clipboard, or selected for copying where the clipboard is not allowed
