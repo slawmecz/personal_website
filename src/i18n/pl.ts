@@ -171,7 +171,7 @@ export const pl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, od października 2026',
-      note: 'Laboratorium badawcze, które modeluje, jak ludzie czytają. Jego pierwszy model, P/26, tworzy 200 symulowanych czytelników na podstawie opisu odbiorców i przewiduje, gdzie na stronie kieruje się ich uwaga, co jest dla nich jasne i czemu ufają. Prowadzę też badania z udziałem prawdziwych ludzi.',
+      note: 'Program badawczy, którego celem jest General Reader Model: obliczeniowy model odbiorcy, a nie autora, który przewiduje, jak określona grupa odbiorców postrzega materiał marketingowy, poczynając od stron docelowych (landing pages). Obecny model, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu, zaufanie i obciążenie poznawcze, i przepuszcza je przez psychometryczny model populacji około 200 czytelników losowanych z profilu idealnego klienta, a uwagę wzrokową przewiduje głęboki model istotności wizualnej, skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z udziałem prawdziwych uczestników, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą, a model językowy poproszony o odegranie tego samego czytelnika ma pozostać rozpoznawalny.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',

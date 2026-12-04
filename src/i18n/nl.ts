@@ -171,7 +171,7 @@ export const nl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, sinds oktober 2026',
-      note: 'Een onderzoekslab dat modelleert hoe mensen lezen. Het eerste model, P/26, bouwt uit een beschrijving van een doelgroep 200 gesimuleerde lezers en voorspelt waar hun aandacht op een pagina naartoe gaat, wat ze duidelijk vinden en wat ze vertrouwen. Daarnaast doe ik onderzoek met echte mensen.',
+      note: 'Een onderzoeksprogramma dat een General Reader Model bouwt: een computationeel model van de ontvanger in plaats van de schrijver, dat voorspelt hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. Het huidige model, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap, vertrouwen en cognitieve belasting, en voert die door een psychometrisch populatiemodel van ongeveer 200 lezers, getrokken uit het ideale klantprofiel, met visuele aandacht uit een diep saliency-model dat is gekalibreerd op eye-trackingdata van mensen. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder studies met echte deelnemers die ik uitvoer. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar, terwijl een taalmodel dat dezelfde lezer moet spelen, herkenbaar moet blijven.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',

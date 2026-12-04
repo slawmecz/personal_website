@@ -171,7 +171,7 @@ export const en: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, since October 2026',
-      note: 'A research lab that models how people read. Its first model, P/26, builds 200 simulated readers from a description of an audience and predicts where their attention goes on a page, what they find clear and what they trust. I also run studies with real people.',
+      note: 'A research programme building a General Reader Model: a computational model of the receiver rather than the writer, which predicts how a specified audience perceives a marketing artefact, starting with landing pages. Its current model, P/26, measures nine perceptual dimensions, such as attention capture, message clarity, trust and cognitive load, and propagates them through a psychometric population model of about 200 readers sampled from the ideal customer profile, with visual attention from a deep saliency model calibrated on human eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with real participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other, while a language model asked to play the same reader should remain distinguishable.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
