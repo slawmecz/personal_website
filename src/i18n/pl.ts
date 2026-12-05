@@ -176,7 +176,7 @@ export const pl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, od października 2026',
-      note: 'Program badawczy, którego celem jest General Reader Model: obliczeniowy model odbiorcy, a nie autora, który przewiduje, jak określona grupa odbiorców postrzega materiał marketingowy, poczynając od stron docelowych (landing pages). Obecny model, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu, zaufanie i obciążenie poznawcze, i przepuszcza je przez psychometryczny model populacji około 200 czytelników losowanych z profilu idealnego klienta, a uwagę wzrokową przewiduje głęboki model istotności wizualnej, skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z udziałem prawdziwych uczestników, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą, a model językowy poproszony o odegranie tego samego czytelnika ma pozostać rozpoznawalny.',
+      note: 'Program badawczy, którego celem jest General Reader Model: obliczeniowy model odbiorcy, a nie autora, który przewiduje, jak określona grupa odbiorców postrzega materiał marketingowy, poczynając od stron docelowych (landing pages). Obecny model, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu i zaufanie, w psychometrycznej populacji około 200 symulowanych czytelników, a uwagę wzrokową przewiduje model istotności wizualnej skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z uczestnikami, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -204,17 +204,17 @@ export const pl: Content = {
     gensy: {
       name: 'Gensy',
       tag: 'Główny architekt IT, startup fintech, listopad 2022 do lutego 2025',
-      note: 'Projekty fintech, dokumentacja wymagań i zespół programistów.',
+      note: 'Odpowiadałem za techniczną stronę projektów fintech: pisałem specyfikacje wymagań oprogramowania (SRS), które definiowały każdy system, i kierowałem zespołem programistów, który je budował.',
     },
     freelance: {
       name: 'Freelance',
       tag: 'Tworzenie stron i aplikacji, od września 2022',
-      note: 'Strony i aplikacje internetowe dla klientów, w WordPressie albo pisane od zera, oraz pomoc przy IT, które za nimi stoi: zarządzanie bazami danych i pocztą e-mail oraz bieżące wsparcie.',
+      note: 'Strony i aplikacje dla firm i klientów indywidualnych (B2B i B2C), w WordPressie albo pisane od zera, wraz z IT, które za nimi stoi: zarządzaniem bazami danych i pocztą e-mail oraz bieżącym wsparciem. Ta praca dała mi też doświadczenie biznesowe: sam prowadzę kontakt z klientami, od pierwszej rozmowy po oddanie projektu, i pośredniczę między klientami a wykonawcami.',
     },
     combit: {
       name: 'Combit',
       tag: 'Stażysta IT, Bolesławiec, czerwiec do sierpnia 2021',
-      note: 'Zarządzanie oprogramowaniem i montaż drukarek.',
+      note: 'Serwis komputerowy: naprawa i serwisowanie komputerów, zarządzanie oprogramowaniem i montaż drukarek.',
     },
     amma: {
       name: 'AMMA',
@@ -272,7 +272,7 @@ export const pl: Content = {
       items: ['unijny AI Act i prawo dla AI', 'etyka i filozofia AI w społeczeństwie', 'prywatność i nadzór, badane w terenie', 'rachunek emisji eksperymentów'],
     },
     {
-      label: 'Języki, którymi mówię',
+      label: 'Znajomość języków',
       items: ['polski (ojczysty)', 'angielski (C2)', 'niderlandzki (B1)'],
     },
   ],

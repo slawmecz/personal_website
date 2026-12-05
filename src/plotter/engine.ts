@@ -672,6 +672,32 @@ function setupCopy(): void {
   }
 }
 
+// A jump from the menu to "Where to find me" draws a red frame around the contact lines that
+// fades (global.css). It starts once the page has stopped scrolling, so it is seen in full.
+function setupArrival(): void {
+  const card = document.querySelector<HTMLElement>('.contact-card');
+  if (!card) return;
+  const mark = () => {
+    const t0 = performance.now();
+    let y = window.scrollY;
+    let still = 0;
+    const wait = (now: number) => {
+      still = window.scrollY === y ? still + 1 : 0;
+      y = window.scrollY;
+      if ((now - t0 > 400 && still > 8) || now - t0 > 3000) {
+        card.classList.remove('arrived');
+        // a second jump during the fade starts it again
+        void card.offsetWidth;
+        card.classList.add('arrived');
+      } else requestAnimationFrame(wait);
+    };
+    requestAnimationFrame(wait);
+  };
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="#contact"]')) a.addEventListener('click', mark);
+  card.addEventListener('animationend', () => card.classList.remove('arrived'));
+  if (location.hash === '#contact') mark();
+}
+
 // The original abstract of an earlier work does not fit its narrow card, so it opens in a band
 // under the row of cards, as wide as reading allows, one abstract at a time. Without the script
 // it simply opens inside its card.
@@ -734,7 +760,7 @@ function setupEarlier(): void {
 // the page says so, otherwise a small script in the head shows them finished instead.
 export function boot(): void {
   setSeed(session);
-  const parts = [setupPlots, setupReplotAll, setupReadout, setupNav, setupLang, setupPortrait, setupInk, setupCopy, setupSections, setupBand, setupEarlier];
+  const parts = [setupPlots, setupReplotAll, setupReadout, setupNav, setupLang, setupPortrait, setupInk, setupCopy, setupSections, setupBand, setupEarlier, setupArrival];
   for (const part of parts) {
     try {
       part();

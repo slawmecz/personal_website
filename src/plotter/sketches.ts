@@ -67,7 +67,7 @@ export const wideNodes: GNode[] = [
   { id: 'hobby', kind: 'hub', x: 330, y: 420, label: 'hobbies', lx: 344, ly: 414 },
   { id: 'tr', kind: 'subject', x: 230, y: 380, label: 'trumpet', lx: 240, ly: 371 },
   { id: 'msch', kind: 'subject', x: 130, y: 330, label: 'music school', lx: 116, ly: 334, anchor: 'end' },
-  { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestra', lx: 106, ly: 389, anchor: 'end' },
+  { id: 'orch', kind: 'subject', x: 120, y: 385, label: 'orchestras', lx: 106, ly: 389, anchor: 'end' },
   { id: 'bands', kind: 'subject', x: 140, y: 440, label: 'bands', lx: 154, ly: 444 },
   { id: 'us', kind: 'subject', x: 60, y: 480, label: 'US', lx: 46, ly: 484, anchor: 'end' },
   { id: 'de', kind: 'subject', x: 100, y: 510, label: 'Germany', lx: 84, ly: 532, anchor: 'middle' },
@@ -82,7 +82,7 @@ export const wideNodes: GNode[] = [
 
   // work
   { id: 'work', kind: 'hub', x: 520, y: 420, label: 'work', lx: 508, ly: 438, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 630, y: 420, label: 'Genosen', lx: 622, ly: 404, anchor: 'end' },
+  { id: 'start', kind: 'place', x: 630, y: 420, label: 'startups', lx: 622, ly: 404, anchor: 'end' },
   { id: 'unc', kind: 'subject', x: 720, y: 395, label: 'uncertainty', lx: 734, ly: 399 },
   { id: 'intern', kind: 'place', x: 600, y: 490, label: 'internships', lx: 586, ly: 494, anchor: 'end' },
   { id: 'asia', kind: 'place', x: 690, y: 450, label: 'Asia', lx: 690, ly: 433, anchor: 'middle' },
@@ -140,8 +140,8 @@ export const wideEdges: GEdge[] = [
   { a: 'hobby', b: 'pod' },
 
   { a: 'me', b: 'work' },
-  { a: 'work', b: 'gen', label: 'R&D lead', below: true },
-  { a: 'gen', b: 'unc', label: 'studies' },
+  { a: 'work', b: 'start', label: 'R&D lead', below: true },
+  { a: 'start', b: 'unc', label: 'research' },
   { a: 'work', b: 'intern' },
   { a: 'intern', b: 'asia' },
   { a: 'asia', b: 'llm' },
@@ -176,7 +176,7 @@ export const tallNodes: GNode[] = [
   { id: 'hobby', kind: 'hub', x: 150, y: 350, label: 'hobbies', lx: 164, ly: 346 },
   { id: 'tr', kind: 'subject', x: 150, y: 445, label: 'trumpet', lx: 136, ly: 441, anchor: 'end' },
   { id: 'msch', kind: 'subject', x: 70, y: 505, label: 'music school', lx: 70, ly: 527, anchor: 'middle' },
-  { id: 'orch', kind: 'subject', x: 160, y: 540, label: 'orchestra', lx: 160, ly: 562, anchor: 'middle' },
+  { id: 'orch', kind: 'subject', x: 160, y: 540, label: 'orchestras', lx: 160, ly: 562, anchor: 'middle' },
   { id: 'bands', kind: 'subject', x: 250, y: 510, label: 'bands', lx: 250, ly: 532, anchor: 'middle' },
   { id: 'chess', kind: 'subject', x: 70, y: 372, label: 'chess', lx: 70, ly: 354, anchor: 'middle' },
   { id: 'karate', kind: 'subject', x: 235, y: 425, label: 'karate', lx: 249, ly: 429 },
@@ -185,7 +185,6 @@ export const tallNodes: GNode[] = [
 
   { id: 'work', kind: 'hub', x: 295, y: 290, label: 'work', lx: 285, ly: 308, anchor: 'end' },
   { id: 'start', kind: 'place', x: 330, y: 235, label: 'startups', lx: 318, ly: 239, anchor: 'end' },
-  { id: 'gen', kind: 'place', x: 360, y: 195, label: 'Genosen', lx: 348, ly: 199, anchor: 'end' },
   { id: 'free', kind: 'subject', x: 355, y: 320, label: 'freelance', lx: 374, ly: 342, anchor: 'end' },
   { id: 'eng', kind: 'subject', x: 316, y: 380, label: 'engineering', lx: 298, ly: 402 },
 
@@ -218,7 +217,6 @@ export const tallEdges: GEdge[] = [
   { a: 'hobby', b: 'books' },
   { a: 'me', b: 'work' },
   { a: 'work', b: 'start' },
-  { a: 'start', b: 'gen' },
   { a: 'work', b: 'free' },
   { a: 'work', b: 'eng' },
   { a: 'me', b: 'q', label: 'predicted', pen: 2, dashed: true, below: true },

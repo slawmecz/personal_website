@@ -176,7 +176,7 @@ export const en: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, since October 2026',
-      note: 'A research programme building a General Reader Model: a computational model of the receiver rather than the writer, which predicts how a specified audience perceives a marketing artefact, starting with landing pages. Its current model, P/26, measures nine perceptual dimensions, such as attention capture, message clarity, trust and cognitive load, and propagates them through a psychometric population model of about 200 readers sampled from the ideal customer profile, with visual attention from a deep saliency model calibrated on human eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with real participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other, while a language model asked to play the same reader should remain distinguishable.',
+      note: 'A research programme building a General Reader Model: a computational model of the receiver rather than the writer, which predicts how a specified audience perceives a marketing artefact, starting with landing pages. Its current model, P/26, measures nine perceptual dimensions, such as attention capture, message clarity and trust, across a psychometric population of about 200 simulated readers, with visual attention from a saliency model calibrated on eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -204,17 +204,17 @@ export const en: Content = {
     gensy: {
       name: 'Gensy',
       tag: 'Chief IT Architect, fintech startup, November 2022 to February 2025',
-      note: 'Fintech projects, requirements documentation and a development team.',
+      note: 'Responsible for the technical side of its fintech projects: I wrote the software requirements specifications (SRS) that defined each system and managed the development team that built them.',
     },
     freelance: {
       name: 'Freelance',
       tag: 'Web and app development, since September 2022',
-      note: 'Websites and web apps for clients, built in WordPress or from scratch, and help with the IT behind them: database management, email management and everyday support.',
+      note: 'Websites and apps for businesses and private clients (B2B and B2C), built in WordPress or from scratch, with the IT behind them: database and email management and everyday support. The work has also given me business experience: I handle client contact from the first conversation to delivery and act as an intermediary between clients and contractors.',
     },
     combit: {
       name: 'Combit',
       tag: 'IT intern, Boleslawiec, June to August 2021',
-      note: 'Software management and the assembly of printers.',
+      note: 'A computer service: repairing and servicing computers, software management and the assembly of printers.',
     },
     amma: {
       name: 'AMMA',
@@ -272,7 +272,7 @@ export const en: Content = {
       items: ['the EU AI Act and law for AI', 'ethics and philosophy of AI in society', 'privacy and surveillance, studied in the field', 'carbon accounting of experiments'],
     },
     {
-      label: 'Spoken languages',
+      label: 'Languages',
       items: ['Polish (native)', 'English (C2)', 'Dutch (B1)'],
     },
   ],

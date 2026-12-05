@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { heroSheet, nodeRadius, tallEdges, tallNodes, wideEdges, wideNodes, type GEdge, type GNode } from '../../src/plotter/sketches';
 import { dictionaries } from '../../src/plotter/words';
+import { content } from '../../src/i18n';
 
 type Pt = { x: number; y: number };
 
@@ -42,7 +43,6 @@ const properNames = new Set([
   'Seoul National University',
   'UvA',
   'SNU',
-  'Genosen',
   'Fruitport, Michigan',
   'Michigan',
   'Boleslawiec',
@@ -51,9 +51,16 @@ const properNames = new Set([
   'freelance',
   'podcasts',
   'US',
-  'Infosys',
   'hardware',
 ]);
+
+// The graph names no company: not the employers, the startup or the clients listed on the page
+// (the first word of each name is enough to recognise it).
+const companies = [
+  ...Object.values(content.en.industry).map((t) => t.name).filter((n) => n !== 'Freelance'),
+  content.en.research.genosen.name,
+  ...Object.values(content.en.commercial).map((t) => t.name),
+].map((n) => n.split(' ')[0].toLowerCase());
 
 const layouts: [string, GNode[], GEdge[], { width: number; height: number }][] = [
   ['desktop', wideNodes, wideEdges, heroSheet.wide],
@@ -128,6 +135,13 @@ for (const [name, nodes, edges, sheet] of layouts) {
         expect(n.x + r, n.id).toBeLessThanOrEqual(sheet.width - 4);
         expect(n.y + r, n.id).toBeLessThanOrEqual(sheet.height - 4);
       }
+    });
+
+    it('names no company, in any language', () => {
+      const labels = [...nodes.map((n) => n.label), ...edges.map((e) => e.label)].filter((l): l is string => !!l);
+      const shown = labels.flatMap((l) => [l, dictionaries.pl[l] ?? l, dictionaries.nl[l] ?? l]);
+      expect(companies.length).toBeGreaterThan(8);
+      expect(shown.filter((l) => companies.some((c) => l.toLowerCase().includes(c)))).toEqual([]);
     });
 
     it('has every label translated to Polish and Dutch, apart from names', () => {

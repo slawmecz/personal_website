@@ -284,7 +284,7 @@ const profile = {
         </details>
       </section>
 
-      <section class="listing" id="industry">
+      <section class="listing industry" id="industry">
         <details class="fold-band">
           <summary>
             <h2>{ui.industry}</h2>
@@ -465,11 +465,13 @@ const profile = {
           }
         </div>
         <div class="contact" id="contact">
-          <p class="mono">{ui.contact}</p>
-          <p class="contact-note">{c.contactNote}</p>
-          <a href={site.github} target="_blank" rel="me noopener">github.com/slawmecz</a>
-          <a href={site.linkedin} target="_blank" rel="me noopener">linkedin.com/in/slawomir-meczynski</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <div class="contact-card">
+            <p class="mono">{ui.contact}</p>
+            <p class="contact-note">{c.contactNote}</p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.github} target="_blank" rel="me noopener">github.com/slawmecz</a>
+            <a href={site.linkedin} target="_blank" rel="me noopener">linkedin.com/in/slawomir-meczynski</a>
+          </div>
           <div class="aside">
             <p class="mono">{c.aside.label}</p>
             <p>{c.aside.text}</p>
@@ -504,6 +506,7 @@ const profile = {
 
     <footer class="foot">
       <div class="foot-inner mono">
+        <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>
         <span>{ui.plotted}</span>
         <span class="foot-seed">
           <span>{ui.seed} <span data-seed>48213</span></span>

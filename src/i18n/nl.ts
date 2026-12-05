@@ -176,7 +176,7 @@ export const nl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, sinds oktober 2026',
-      note: 'Een onderzoeksprogramma dat een General Reader Model bouwt: een computationeel model van de ontvanger in plaats van de schrijver, dat voorspelt hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. Het huidige model, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap, vertrouwen en cognitieve belasting, en voert die door een psychometrisch populatiemodel van ongeveer 200 lezers, getrokken uit het ideale klantprofiel, met visuele aandacht uit een diep saliency-model dat is gekalibreerd op eye-trackingdata van mensen. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder studies met echte deelnemers die ik uitvoer. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar, terwijl een taalmodel dat dezelfde lezer moet spelen, herkenbaar moet blijven.',
+      note: 'Een onderzoeksprogramma dat een General Reader Model bouwt: een computationeel model van de ontvanger in plaats van de schrijver, dat voorspelt hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. Het huidige model, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap en vertrouwen, in een psychometrische populatie van ongeveer 200 gesimuleerde lezers, met visuele aandacht uit een saliency-model dat is gekalibreerd op eye-trackingdata. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder door mij uitgevoerde studies met deelnemers. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -204,17 +204,17 @@ export const nl: Content = {
     gensy: {
       name: 'Gensy',
       tag: 'Chief IT Architect, fintech-startup, november 2022 tot februari 2025',
-      note: 'Fintech-projecten, requirementsdocumentatie en een ontwikkelteam.',
+      note: 'Verantwoordelijk voor de technische kant van de fintech-projecten: ik schreef de specificaties van de softwarevereisten (SRS) die elk systeem vastlegden en leidde het ontwikkelteam dat ze bouwde.',
     },
     freelance: {
       name: 'Freelance',
       tag: 'Web- en appontwikkeling, sinds september 2022',
-      note: 'Websites en webapps voor klanten, gebouwd in WordPress of vanaf nul, en hulp bij de IT erachter: databasebeheer, e-mailbeheer en dagelijkse ondersteuning.',
+      note: 'Websites en apps voor bedrijven en particulieren (B2B en B2C), gebouwd in WordPress of vanaf nul, met de IT erachter: database- en e-mailbeheer en dagelijkse ondersteuning. Het werk heeft me ook zakelijke ervaring gegeven: ik onderhoud zelf het contact met klanten, van het eerste gesprek tot de oplevering, en bemiddel tussen klanten en opdrachtnemers.',
     },
     combit: {
       name: 'Combit',
       tag: 'IT-stagiair, Boleslawiec, juni tot augustus 2021',
-      note: 'Softwarebeheer en het assembleren van printers.',
+      note: 'Een computerservice: reparatie en onderhoud van computers, softwarebeheer en het assembleren van printers.',
     },
     amma: {
       name: 'AMMA',
@@ -272,7 +272,7 @@ export const nl: Content = {
       items: ['de Europese AI Act en recht voor AI', 'ethiek en filosofie van AI in de samenleving', 'privacy en toezicht, bestudeerd in het veld', 'CO2-boekhouding van experimenten'],
     },
     {
-      label: 'Gesproken talen',
+      label: 'Talenkennis',
       items: ['Pools (moedertaal)', 'Engels (C2)', 'Nederlands (B1)'],
     },
   ],

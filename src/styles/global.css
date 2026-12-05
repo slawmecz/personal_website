@@ -932,10 +932,12 @@ html.js .plot:not([data-state]) .pen-head {
   display: none;
 }
 
+/* never under 24px: from that size WCAG counts it as large text, so the red of hover and focus
+   (3.86:1 on the dark band, where large text needs 3:1) is legible enough */
 .fold-band h2 {
   font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
   line-height: 1.1;
   font-variation-settings: 'opsz' 40;
   transition: color 0.25s ease;
@@ -1103,6 +1105,16 @@ html.js .plot:not([data-state]) .pen-head {
   font-size: 0.95rem;
 }
 
+/* industry: the long first entry spans two rows; the first is as tall as the entries beside it,
+   the second takes the rest, so the next two sit straight under them */
+.industry .listing-list {
+  grid-template-rows: auto 1fr;
+}
+
+.industry .listing-list > li:first-child {
+  grid-row: span 2;
+}
+
 .band .band-body {
   background-color: var(--ink);
 }
@@ -1187,11 +1199,38 @@ html.js .plot:not([data-state]) .pen-head {
   padding-top: 0;
 }
 
-.contact {
+.contact,
+.contact-card {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   align-items: flex-start;
+}
+
+/* a jump from the menu stops with room above the title, and a red frame around the contact
+   lines fades slowly, so the eye finds them among the last lines of the page */
+.contact {
+  scroll-margin-top: calc(var(--top-h) + 1.75rem);
+}
+
+.contact-card {
+  outline: 1.5px solid transparent;
+  outline-offset: 0.8rem;
+}
+
+.contact-card.arrived {
+  animation: arrived 3.2s ease-in forwards;
+}
+
+@keyframes arrived {
+  0%,
+  25% {
+    outline-color: var(--red);
+  }
+
+  100% {
+    outline-color: transparent;
+  }
 }
 
 .contact .mono {
@@ -1247,6 +1286,7 @@ html.js .plot:not([data-state]) .pen-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0.8rem 2rem;
   color: var(--muted);
 }
@@ -1255,6 +1295,12 @@ html.js .plot:not([data-state]) .pen-head {
   display: flex;
   gap: 1.5rem;
   align-items: center;
+}
+
+.foot-mail {
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .foot button {
@@ -1719,6 +1765,14 @@ html.js .plot:not([data-state]) .pen-head {
   .skills .listing-list {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .industry .listing-list {
+    grid-template-rows: none;
+  }
+
+  .industry .listing-list > li:first-child {
+    grid-row: auto;
+  }
 }
 
 /* phones: each project starts after a clear break */
@@ -1841,7 +1895,8 @@ html.js .plot:not([data-state]) .pen-head {
     margin-top: 0.8rem;
   }
 
-  .contact > * + * {
+  .contact > * + *,
+  .contact-card > * + * {
     margin-top: 0.2rem;
   }
 

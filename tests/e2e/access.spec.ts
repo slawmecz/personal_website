@@ -11,18 +11,13 @@ const pages = [
 // WCAG 2.2 levels A and AA, and axe's own best practices
 const rules = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-// The one known shortfall, kept visible here until it is decided: on phones and tablets the
-// title of a dark section turns red while hovered or focused, 3.86:1 at 23.2px, where text
-// under 24px needs 4.5:1 (on larger screens the title is large text and passes).
-const known = /^3\.86:1 "[^"]+" \(rgb\(216, 65, 43\) on rgb\(28, 27, 25\), 23\.20*1?px\)$/;
-
 // the layout is the same in every browser of a size, so a few sizes cover it
 const sizes = ['chrome', 'firefox', 'safari', 'small iphone', 'android', 'ipad'];
 
 async function audit(page: Page, state: string): Promise<string[]> {
   const r = await new AxeBuilder({ page }).withTags(rules).analyze();
   const problems = r.violations.map((v) => `${state}: ${v.id} on ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-  for (const s of await lowContrast(page)) if (!known.test(s)) problems.push(`${state}: contrast ${s}`);
+  for (const s of await lowContrast(page)) problems.push(`${state}: contrast ${s}`);
   return problems;
 }
 

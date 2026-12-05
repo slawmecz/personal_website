@@ -158,6 +158,26 @@ test('the menu of sections takes you anywhere', async ({ page }) => {
   await expect(page.locator('#sections')).toBeHidden();
 });
 
+test('the menu entry for contact shows its title below the top bar and frames the lines for a moment', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#works').scrollIntoViewIfNeeded();
+  await page.locator('.burger').click();
+  await page.locator('#sections a[href="#contact"]').click();
+  await settled(page);
+  const [title, bar, screen] = await page.evaluate(() => {
+    const r = document.querySelector('#contact .mono')!.getBoundingClientRect();
+    return [[r.top, r.bottom], document.querySelector('.top')!.getBoundingClientRect().bottom, innerHeight];
+  });
+  // the title "Where to find me" is on the screen, not under the top bar
+  expect(title[0]).toBeGreaterThan(bar);
+  expect(title[1]).toBeLessThan(screen);
+  // the red frame comes once the page stands still, fades and goes
+  const card = page.locator('.contact-card');
+  await expect(card).toHaveClass(/arrived/);
+  expect(await card.evaluate((el) => getComputedStyle(el).animationName)).toBe('arrived');
+  await expect(card).not.toHaveClass(/arrived/, { timeout: 8000 });
+});
+
 test('a jump from the menu lands on its section even when the fonts arrive late', async ({ page }) => {
   // on a slow line the text above grows while the page is scrolling there
   await page.route(/\.woff2$/, async (route) => {

@@ -9,14 +9,15 @@ export const site = {
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
   research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
-  // newest first, by the month each one started
+  // newest first, by the month each one started, except that the short entries come before
+  // freelance: in columns the long first entry spans two rows and four short ones fill them
   industry: [
     { key: 'infosys' },
     { key: 'beholst' },
     { key: 'ancora' },
     { key: 'gensy' },
-    { key: 'freelance' },
     { key: 'combit' },
+    { key: 'freelance' },
     { key: 'amma' },
     { key: 'vanbelkum' },
   ],
