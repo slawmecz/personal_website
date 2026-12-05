@@ -204,7 +204,7 @@ export const nl: Content = {
     gensy: {
       name: 'Gensy',
       tag: 'Chief IT Architect, fintech-startup, november 2022 tot februari 2025',
-      note: 'Verantwoordelijk voor de technische kant van de fintech-projecten: ik schreef de specificaties van de softwarevereisten (SRS) die elk systeem vastlegden en leidde het ontwikkelteam dat ze bouwde.',
+      note: 'Verantwoordelijk voor de technische kant van de fintech-projecten: de webtechnologie, onderzoek naar concurrenten, de specificaties van de softwarevereisten (SRS) die elk systeem vastlegden en het ontwikkelteam dat ze bouwde.',
     },
     freelance: {
       name: 'Freelance',

@@ -204,7 +204,7 @@ export const en: Content = {
     gensy: {
       name: 'Gensy',
       tag: 'Chief IT Architect, fintech startup, November 2022 to February 2025',
-      note: 'Responsible for the technical side of its fintech projects: I wrote the software requirements specifications (SRS) that defined each system and managed the development team that built them.',
+      note: 'Responsible for the technical side of its fintech projects: the web technology, research into competitors, the software requirements specifications (SRS) that defined each system, and the development team that built them.',
     },
     freelance: {
       name: 'Freelance',
