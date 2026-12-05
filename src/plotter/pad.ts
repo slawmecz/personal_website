@@ -40,6 +40,36 @@ interface LabelOpts {
 
 const f = (n: number) => (Math.round(n * 10) / 10).toString();
 
+// A step from the current point, given in tenths: without a leading zero (".7", "-.4"), as the
+// path syntax allows.
+const step = (tenths: number) => (tenths / 10).toString().replace(/^(-?)0\./, '$1.');
+
+// The smooth line through the points: straight to the first midpoint, curves through the points
+// between, straight to the last. The first point is written as it is, every later one as a step
+// from the point before, in whole tenths: the same points as absolute numbers in about 30 percent
+// less text (the drawings are most of the page's weight, and on a slow line the page comes before
+// the photo). Browsers add the steps up in single precision, so a line edge can differ by a shade
+// in a pixel here and there; the tremor changes on every visit anyway.
+export function pathData(pts: Pt[]): string {
+  const tenths = (p: Pt) => ({ x: Math.round(p.x * 10), y: Math.round(p.y * 10) });
+  let at = tenths(pts[0]);
+  let d = `M${f(pts[0].x)} ${f(pts[0].y)}`;
+  const to = (cmd: 'l' | 'q', ...ps: Pt[]) => {
+    const next = ps.map(tenths);
+    d += cmd + next.map((p) => `${step(p.x - at.x)} ${step(p.y - at.y)}`).join(' ');
+    at = next[next.length - 1];
+  };
+  if (pts.length === 2) {
+    to('l', pts[1]);
+  } else {
+    const m = (p: Pt, q: Pt) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+    to('l', m(pts[0], pts[1]));
+    for (let i = 1; i < pts.length - 1; i++) to('q', pts[i], m(pts[i], pts[i + 1]));
+    to('l', pts[pts.length - 1]);
+  }
+  return d.replace(/ -/g, '-');
+}
+
 // A sheet with two pens. Every line gets a little tremor so it reads as drawn, not computed.
 export class Pad {
   strokes: Stroke[] = [];
@@ -78,20 +108,7 @@ export class Pad {
       }
       pts.push(b);
     }
-    let d = `M${f(pts[0].x)} ${f(pts[0].y)}`;
-    if (pts.length === 2) {
-      d += `L${f(pts[1].x)} ${f(pts[1].y)}`;
-    } else {
-      const m = (p: Pt, q: Pt) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
-      let mid = m(pts[0], pts[1]);
-      d += `L${f(mid.x)} ${f(mid.y)}`;
-      for (let i = 1; i < pts.length - 1; i++) {
-        mid = m(pts[i], pts[i + 1]);
-        d += `Q${f(pts[i].x)} ${f(pts[i].y)} ${f(mid.x)} ${f(mid.y)}`;
-      }
-      const last = pts[pts.length - 1];
-      d += `L${f(last.x)} ${f(last.y)}`;
-    }
+    const d = pathData(pts);
     this.strokes.push(w ? { d, pen, w } : { d, pen });
   }
 
