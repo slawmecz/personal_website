@@ -10,10 +10,10 @@ export const penWidth = { 1: 1.3, 2: 1.9 } as const;
 // Inner markup of a plot. The engine swaps this in when it redraws with a new seed.
 export function sketchMarkup(s: Sketch): string {
   let out = '<g class="strokes">';
-  s.strokes.forEach((st, i) => {
+  for (const st of s.strokes) {
     const w = st.w ?? penWidth[st.pen];
-    out += `<path class="p${st.pen}" d="${st.d}" stroke-width="${f(w)}" data-i="${i}"/>`;
-  });
+    out += `<path class="p${st.pen}" d="${st.d}" stroke-width="${f(w)}"/>`;
+  }
   out += '</g><g class="labels">';
   for (const l of s.labels) {
     const tr = l.rotate ? ` transform="rotate(${f(l.rotate)} ${f(l.x)} ${f(l.y)})"` : '';
