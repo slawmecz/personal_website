@@ -5,7 +5,7 @@ import '../styles/global.css';
 
 import newsreaderText from '../fonts/newsreader-latin.woff2?url';
 import newsreaderItalic from '../fonts/newsreader-latin-italic.woff2?url';
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Plot from '../components/Plot.astro';
 import Work from '../components/Work.astro';
@@ -28,6 +28,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(base + langPath(lang), Astro.site);
 const urlFor = (l: Lang) => new URL(base + langPath(l), Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
+
+// The portrait is the largest thing on the first screen. The server sends files in the order the
+// browser asks for them, so on a slow line the photo waited for both fonts: the head now asks for
+// it first, with exactly the sources and sizes of the image itself (one description for both).
+const portraitSizes = '(max-width: 520px) 150px, 200px';
+const portraitImage = await getImage({ src: portrait, widths: [200, 400, 600, 800], sizes: portraitSizes, format: 'webp', quality: 90 });
 
 const featured = works.filter((w) => w.featured);
 const earlier = works.filter((w) => !w.featured);
@@ -103,6 +109,7 @@ const profile = {
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="preload" as="image" imagesrcset={portraitImage.srcSet.attribute} imagesizes={portraitSizes} fetchpriority="high" />
     <link rel="preload" href={newsreaderText} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={newsreaderItalic} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={pageUrl} />
@@ -201,16 +208,17 @@ const profile = {
             {c.statement.map((p) => <p>{p}</p>)}
           </div>
           <div class="portrait">
-            <Image
-              src={portrait}
+            <img
+              src={portraitImage.src}
+              srcset={portraitImage.srcSet.attribute}
               alt={c.portraitAlt}
-              widths={[200, 400, 600, 800]}
-              sizes="(max-width: 520px) 150px, 200px"
-              format="webp"
-              quality={90}
+              sizes={portraitSizes}
               loading="eager"
               fetchpriority="high"
               draggable="false"
+              decoding="async"
+              width={portraitImage.attributes.width}
+              height={portraitImage.attributes.height}
             />
             <svg class="mark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
               <circle cx="8" cy="8" r="4.5"></circle>
