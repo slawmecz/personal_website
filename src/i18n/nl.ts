@@ -24,7 +24,7 @@ export const nl: Content = {
         'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027: extracurriculair onderzoek uitgevoerd',
         'Uitwisselingssemester, Seoul National University, 2024 tot 2025: onderzoeksproject van het Honours Programme uitgevoerd',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
-        'Fruitport High School, Michigan, 2019 tot 2020, eenjarige beurs',
+        'Fruitport High School, Michigan, laatste klas, 2019 tot 2020, eenjarige beurs, Honor Roll',
         'Technische school nr. 4, Boleslawiec, 2018 tot 2022, eerste van de lichting',
         'Staatsmuziekschool, Boleslawiec, trompet, 2014 tot 2019, afgerond met onderscheiding',
       ],

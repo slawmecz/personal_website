@@ -24,7 +24,7 @@ export const pl: Content = {
         'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski, 2025 do 2027: badania naukowe prowadzone poza programem studiów',
         'Semestr wymiany, Uniwersytet Narodowy w Seulu, 2024 do 2025: zrealizowany projekt badawczy programu Honours',
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, 2022 do 2025, dyplom z wyróżnieniem (Honours)',
-        'Fruitport High School, Michigan, 2019 do 2020, roczne stypendium',
+        'Fruitport High School, Michigan, ostatnia klasa, 2019 do 2020, roczne stypendium, Honor Roll',
         'Technikum nr 4, Bolesławiec, 2018 do 2022, pierwsze miejsce w roczniku',
         'Państwowa Szkoła Muzyczna, Bolesławiec, trąbka, 2014 do 2019, ukończona z wyróżnieniem',
       ],
