@@ -21,7 +21,7 @@ export const nl: Content = {
     {
       label: 'Studie',
       items: [
-        'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027',
+        'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027: extracurriculair onderzoek uitgevoerd',
         'Uitwisselingssemester, Seoul National University, 2024 tot 2025: onderzoeksproject van het Honours Programme uitgevoerd',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
         'Fruitport High School, Michigan, 2019 tot 2020, uitwisselingsjaar',

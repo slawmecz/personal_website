@@ -21,7 +21,7 @@ export const en: Content = {
     {
       label: 'Study',
       items: [
-        'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027',
+        'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027: conducted extracurricular research',
         'Exchange semester, Seoul National University, 2024 to 2025: conducted an Honours Programme research project',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 to 2025, graduated with honours',
         'Fruitport High School, Michigan, 2019 to 2020, exchange year',
