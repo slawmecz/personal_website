@@ -176,7 +176,7 @@ export const en: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, since October 2026',
-      note: 'A research programme building a General Reader Model: a computational model of the receiver rather than the writer, which predicts how a specified audience perceives a marketing artefact, starting with landing pages. Its current model, P/26, measures nine perceptual dimensions, such as attention capture, message clarity and trust, across a psychometric population of about 200 simulated readers, with visual attention from a saliency model calibrated on eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other.',
+      note: 'The research question is whether human perception of persuasive content can be predicted computationally. Where language models model the writer, the General Reader Model models the receiver: how a defined audience perceives a piece of marketing communication, starting with landing pages. Its current version, P/26, measures nine perceptual dimensions, such as attention capture, message clarity and trust, across a psychometric population of about 200 simulated readers, with visual attention from a saliency model calibrated on eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -189,7 +189,7 @@ export const en: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI research intern, InStep, India, June to August 2026',
-      note: 'Agents built in Neural Connect, the low-code agent builder in Infosys Topaz AI Next, used to start every session from a blank slate. I designed, built and evaluated their long-term memory across sessions: a self-contained engine (Mem0 and pgvector) that keeps only the relevant facts instead of whole transcripts, with episodic memory and a two-layer privacy guardrail, switched on with a single toggle on the Agent node and running on the company\u2019s own servers. On the LoCoMo benchmark it cut the context at query time by 98 percent while recovering about 71 percent of full-context accuracy, and outperformed full context on temporal reasoning and adversarial questions. The feature is now integrated directly into the platform.',
+      note: 'I designed, built and evaluated long-term memory across sessions for the agents of Neural Connect, the low-code agent builder in Infosys Topaz AI Next, which until then started every session from a blank slate: a self-contained engine (Mem0 and pgvector) that keeps only the relevant facts instead of whole transcripts, with episodic memory and a two-layer privacy guardrail, switched on with a single toggle on the Agent node and running on the company\u2019s own servers. On the LoCoMo benchmark it cut the context at query time by 98 percent while recovering about 71 percent of full-context accuracy, and outperformed full context on temporal reasoning and adversarial questions. The feature is now integrated directly into the platform.',
     },
     beholst: {
       name: 'Beholst',
@@ -276,7 +276,7 @@ export const en: Content = {
       items: ['Polish (native)', 'English (C2)', 'Dutch (B1)'],
     },
   ],
-  commercialNote: 'A few examples of work for clients since 2022, alongside the research.',
+  commercialNote: 'A few examples of work for clients since 2022, alongside the research. Some of the tech stack I use: Next.js, React, TypeScript, Tailwind CSS, Astro, Vercel and WordPress.',
   commercial: {
     magnes: {
       name: 'Magnes',

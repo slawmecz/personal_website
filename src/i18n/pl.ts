@@ -176,7 +176,7 @@ export const pl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, od października 2026',
-      note: 'Program badawczy, którego celem jest General Reader Model: obliczeniowy model odbiorcy, a nie autora, który przewiduje, jak określona grupa odbiorców postrzega materiał marketingowy, poczynając od stron docelowych (landing pages). Obecny model, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu i zaufanie, w psychometrycznej populacji około 200 symulowanych czytelników, a uwagę wzrokową przewiduje model istotności wizualnej skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z uczestnikami, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą.',
+      note: 'Pytanie badawcze brzmi: czy ludzką percepcję treści perswazyjnych da się przewidzieć obliczeniowo? Modele językowe modelują autora, a General Reader Model modeluje odbiorcę: to, jak określona grupa odbiorców postrzega komunikat marketingowy, poczynając od stron docelowych (landing pages). Obecna wersja, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu i zaufanie, w psychometrycznej populacji około 200 symulowanych czytelników, a uwagę wzrokową przewiduje model istotności wizualnej skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z uczestnikami, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -189,7 +189,7 @@ export const pl: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'Stażysta badawczy AI, InStep, Indie, czerwiec do sierpnia 2026',
-      note: 'Agenci budowani w Neural Connect, niskokodowym narzędziu do tworzenia agentów w Infosys Topaz AI Next, zaczynali dotąd każdą sesję od zera. Zaprojektowałem, zbudowałem i oceniłem ich pamięć długoterminową między sesjami: samodzielny silnik (Mem0 i pgvector), który zamiast całych transkrypcji zachowuje tylko istotne fakty, z pamięcią epizodyczną i dwuwarstwowym zabezpieczeniem prywatności, włączany jednym przełącznikiem w węźle Agent i działający na serwerach firmy. Na benchmarku LoCoMo kontekst w chwili zapytania zmalał o 98 procent przy zachowaniu około 71 procent trafności pełnego kontekstu, a w rozumowaniu czasowym i na pytaniach podchwytliwych pamięć wypadła lepiej niż pełny kontekst. Funkcja jest już zintegrowana bezpośrednio z platformą.',
+      note: 'Zaprojektowałem, zbudowałem i oceniłem pamięć długoterminową między sesjami dla agentów Neural Connect, niskokodowego narzędzia do tworzenia agentów w Infosys Topaz AI Next, które dotąd zaczynały każdą sesję od zera: samodzielny silnik (Mem0 i pgvector), który zamiast całych transkrypcji zachowuje tylko istotne fakty, z pamięcią epizodyczną i dwuwarstwowym zabezpieczeniem prywatności, włączany jednym przełącznikiem w węźle Agent i działający na serwerach firmy. Na benchmarku LoCoMo kontekst w chwili zapytania zmalał o 98 procent przy zachowaniu około 71 procent trafności pełnego kontekstu, a w rozumowaniu czasowym i na pytaniach podchwytliwych pamięć wypadła lepiej niż pełny kontekst. Funkcja jest już zintegrowana bezpośrednio z platformą.',
     },
     beholst: {
       name: 'Beholst',
@@ -276,7 +276,7 @@ export const pl: Content = {
       items: ['polski (ojczysty)', 'angielski (C2)', 'niderlandzki (B1)'],
     },
   ],
-  commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań.',
+  commercialNote: 'Kilka przykładów prac dla klientów od 2022 roku, równolegle do badań. Część technologii, z których korzystam: Next.js, React, TypeScript, Tailwind CSS, Astro, Vercel i WordPress.',
   commercial: {
     magnes: {
       name: 'Magnes',

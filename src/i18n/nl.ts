@@ -176,7 +176,7 @@ export const nl: Content = {
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, sinds oktober 2026',
-      note: 'Een onderzoeksprogramma dat een General Reader Model bouwt: een computationeel model van de ontvanger in plaats van de schrijver, dat voorspelt hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. Het huidige model, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap en vertrouwen, in een psychometrische populatie van ongeveer 200 gesimuleerde lezers, met visuele aandacht uit een saliency-model dat is gekalibreerd op eye-trackingdata. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder door mij uitgevoerde studies met deelnemers. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar.',
+      note: 'De onderzoeksvraag is of menselijke waarneming van overtuigende inhoud computationeel te voorspellen is. Waar taalmodellen de schrijver modelleren, modelleert het General Reader Model de ontvanger: hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. De huidige versie, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap en vertrouwen, in een psychometrische populatie van ongeveer 200 gesimuleerde lezers, met visuele aandacht uit een saliency-model dat is gekalibreerd op eye-trackingdata. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder door mij uitgevoerde studies met deelnemers. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar.',
     },
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
@@ -189,7 +189,7 @@ export const nl: Content = {
     infosys: {
       name: 'Infosys EdgeVerve',
       tag: 'AI-onderzoeksstagiair, InStep, India, juni tot augustus 2026',
-      note: 'Agents die in Neural Connect worden gebouwd, de low-code agentbouwer in Infosys Topaz AI Next, begonnen tot dan toe elke sessie met een schone lei. Ik heb hun langetermijngeheugen over sessies heen ontworpen, gebouwd en geëvalueerd: een zelfstandige engine (Mem0 en pgvector) die alleen de relevante feiten bewaart in plaats van hele transcripties, met episodisch geheugen en een privacybeveiliging in twee lagen, aan te zetten met één schakelaar op de Agent-node en draaiend op de eigen servers van het bedrijf. Op de LoCoMo-benchmark verkleinde dit de context bij een vraag met 98 procent, met behoud van ongeveer 71 procent van de nauwkeurigheid met volledige context, en bij temporeel redeneren en misleidende vragen deed het beter dan volledige context. De functie is inmiddels rechtstreeks in het platform geïntegreerd.',
+      note: 'Ik heb langetermijngeheugen over sessies heen ontworpen, gebouwd en geëvalueerd voor de agents van Neural Connect, de low-code agentbouwer in Infosys Topaz AI Next, die tot dan toe elke sessie met een schone lei begonnen: een zelfstandige engine (Mem0 en pgvector) die alleen de relevante feiten bewaart in plaats van hele transcripties, met episodisch geheugen en een privacybeveiliging in twee lagen, aan te zetten met één schakelaar op de Agent-node en draaiend op de eigen servers van het bedrijf. Op de LoCoMo-benchmark verkleinde dit de context bij een vraag met 98 procent, met behoud van ongeveer 71 procent van de nauwkeurigheid met volledige context, en bij temporeel redeneren en misleidende vragen deed het beter dan volledige context. De functie is inmiddels rechtstreeks in het platform geïntegreerd.',
     },
     beholst: {
       name: 'Beholst',
@@ -276,7 +276,7 @@ export const nl: Content = {
       items: ['Pools (moedertaal)', 'Engels (C2)', 'Nederlands (B1)'],
     },
   ],
-  commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek.',
+  commercialNote: 'Een paar voorbeelden van werk voor opdrachtgevers sinds 2022, naast het onderzoek. Een deel van de technologie die ik gebruik: Next.js, React, TypeScript, Tailwind CSS, Astro, Vercel en WordPress.',
   commercial: {
     magnes: {
       name: 'Magnes',
