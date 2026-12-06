@@ -24,7 +24,7 @@ export const en: Content = {
         'MSc Artificial Intelligence, University of Amsterdam, 2025 to 2027: conducted extracurricular research',
         'Exchange semester, Seoul National University, 2024 to 2025: conducted an Honours Programme research project',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 to 2025, graduated with honours',
-        'Fruitport High School, Michigan, 2019 to 2020, exchange year',
+        'Fruitport High School, Michigan, 2019 to 2020, one-year scholarship',
         'Technical School no. 4, Boleslawiec, 2018 to 2022, ranked first in the year',
         'State Music School, Boleslawiec, trumpet, 2014 to 2019, finished with distinction',
       ],
