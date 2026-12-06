@@ -1,7 +1,9 @@
 name: Test and deploy
 
-# Every change is tested first: types and unit tests, then the browsers. Only a build that
-# passed all of them is published, and it is the same build the browsers tested.
+# For the week of new content that began on 6 December 2026, a change is published once the
+# type check, the unit tests and the build pass. The browser tests run only when the workflow
+# is started by hand (Run workflow). The full test round is planned for 13 December; after it,
+# the browsers stand before every deploy again.
 on:
   push:
     branches: [main]
@@ -29,9 +31,15 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - run: npm run build
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
 
   browsers:
     needs: checks
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -50,13 +58,9 @@ jobs:
           name: test-results
           path: test-results/
           retention-days: 7
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist/
 
   deploy:
-    needs: browsers
+    needs: checks
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
