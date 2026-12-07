@@ -218,7 +218,7 @@ export const en: Content = {
     },
     amma: {
       name: 'AMMA',
-      tag: 'IT intern, Boleslawiec, April to June 2021',
+      tag: 'IT intern, Boleslawiec, June to August 2020',
       note: 'A manufacturer of windows and doors. Administration of the computer network and systems.',
     },
     vanbelkum: {

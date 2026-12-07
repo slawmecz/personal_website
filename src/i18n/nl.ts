@@ -218,7 +218,7 @@ export const nl: Content = {
     },
     amma: {
       name: 'AMMA',
-      tag: 'IT-stagiair, Boleslawiec, april tot juni 2021',
+      tag: 'IT-stagiair, Boleslawiec, juni tot augustus 2020',
       note: 'Een fabrikant van ramen en deuren. Beheer van het computernetwerk en de systemen.',
     },
     vanbelkum: {

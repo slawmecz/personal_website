@@ -218,7 +218,7 @@ export const pl: Content = {
     },
     amma: {
       name: 'AMMA',
-      tag: 'Stażysta IT, Bolesławiec, kwiecień do czerwca 2021',
+      tag: 'Stażysta IT, Bolesławiec, czerwiec do sierpnia 2020',
       note: 'Producent okien i drzwi. Administracja sieci komputerowej i systemów.',
     },
     vanbelkum: {
