@@ -175,7 +175,7 @@ export const en: Content = {
     },
     genosen: {
       name: 'Genosen',
-      tag: 'Founding R&D Lead, since October 2026',
+      tag: 'Founding R&D Lead, since September 2026',
       note: 'The research question is whether human perception of persuasive content can be predicted computationally. Where language models model the writer, the General Reader Model models the receiver: how a defined audience perceives a piece of marketing communication, starting with landing pages. Its current version, P/26, measures nine perceptual dimensions, such as attention capture, message clarity and trust, across a psychometric population of about 200 simulated readers, with visual attention from a saliency model calibrated on eye-tracking data. Every component is tested against human data in pre-registered analyses, including studies I run with participants. The final criterion is a perceptual Turing test: simulated readers should differ from real respondents no more than two halves of those respondents differ from each other.',
     },
     nebula: {

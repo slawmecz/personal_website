@@ -175,7 +175,7 @@ export const pl: Content = {
     },
     genosen: {
       name: 'Genosen',
-      tag: 'Founding R&D Lead, od października 2026',
+      tag: 'Founding R&D Lead, od września 2026',
       note: 'Pytanie badawcze brzmi: czy ludzką percepcję treści perswazyjnych da się przewidzieć obliczeniowo? Modele językowe modelują autora, a General Reader Model modeluje odbiorcę: to, jak określona grupa odbiorców postrzega komunikat marketingowy, poczynając od stron docelowych (landing pages). Obecna wersja, P/26, mierzy dziewięć wymiarów percepcji, takich jak przyciąganie uwagi, jasność przekazu i zaufanie, w psychometrycznej populacji około 200 symulowanych czytelników, a uwagę wzrokową przewiduje model istotności wizualnej skalibrowany na danych z okulografii. Każdy element jest sprawdzany na danych od ludzi w prerejestrowanych analizach, w tym w badaniach z uczestnikami, które prowadzę. Kryterium ostatecznym jest percepcyjny test Turinga: symulowani czytelnicy mają różnić się od prawdziwych respondentów nie bardziej niż dwie połowy tych respondentów między sobą.',
     },
     nebula: {

@@ -175,7 +175,7 @@ export const nl: Content = {
     },
     genosen: {
       name: 'Genosen',
-      tag: 'Founding R&D Lead, sinds oktober 2026',
+      tag: 'Founding R&D Lead, sinds september 2026',
       note: 'De onderzoeksvraag is of menselijke waarneming van overtuigende inhoud computationeel te voorspellen is. Waar taalmodellen de schrijver modelleren, modelleert het General Reader Model de ontvanger: hoe een gegeven doelgroep een marketinguiting waarneemt, te beginnen met landingspagina\'s. De huidige versie, P/26, meet negen perceptuele dimensies, zoals het trekken van aandacht, helderheid van de boodschap en vertrouwen, in een psychometrische populatie van ongeveer 200 gesimuleerde lezers, met visuele aandacht uit een saliency-model dat is gekalibreerd op eye-trackingdata. Elk onderdeel wordt getoetst aan menselijke data in vooraf geregistreerde analyses, waaronder door mij uitgevoerde studies met deelnemers. Het uiteindelijke criterium is een perceptuele Turingtest: gesimuleerde lezers mogen niet meer van echte respondenten verschillen dan twee helften van die respondenten van elkaar.',
     },
     nebula: {
