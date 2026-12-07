@@ -181,7 +181,7 @@ export const pl: Content = {
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
       tag: 'Asystent badawczy, styczeń do maja 2026',
-      note: 'Praca z Nebulą, własną platformą uczelni dla otwartych modeli językowych, działającą na kampusie, dzięki czemu dane badawcze zostają na uczelni.',
+      note: 'Badania nad niepewnością epistemiczną i nad ucieleśnionymi agentami konwersacyjnymi, z wykorzystaniem Nebuli, własnej platformy uczelni dla otwartych modeli językowych, działającej na kampusie, dzięki czemu dane badawcze zostają na uczelni.',
     },
   },
   industryNote: 'Staże, startupy i praca jako freelancer.',
@@ -261,7 +261,7 @@ export const pl: Content = {
     },
     {
       label: 'Inżynieria',
-      items: ['Python', 'C++', 'R', 'SQL i PostgreSQL z pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro i Next.js'],
+      items: ['Python', 'C++', 'C#', 'R', 'SQL i PostgreSQL z pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'HTML, CSS, JavaScript, TypeScript, Astro i Next.js'],
     },
     {
       label: 'MLOps',

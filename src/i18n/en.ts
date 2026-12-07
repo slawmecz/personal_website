@@ -181,7 +181,7 @@ export const en: Content = {
     nebula: {
       name: 'Vrije Universiteit Amsterdam',
       tag: 'Research assistant, January to May 2026',
-      note: 'Worked with Nebula, the university\u2019s own platform for open language models, hosted on campus so that research data stays at the university.',
+      note: 'Research on epistemic uncertainty and on embodied conversational agents, working with Nebula, the university\u2019s own platform for open language models, hosted on campus so that research data stays at the university.',
     },
   },
   industryNote: 'Internships, startups and freelance work.',
@@ -261,7 +261,7 @@ export const en: Content = {
     },
     {
       label: 'Engineering',
-      items: ['Python', 'C++', 'R', 'SQL and PostgreSQL with pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'TypeScript, Astro and Next.js'],
+      items: ['Python', 'C++', 'C#', 'R', 'SQL and PostgreSQL with pgvector', 'Hugging Face, scikit-learn, OpenCV, MediaPipe', 'HTML, CSS, JavaScript, TypeScript, Astro and Next.js'],
     },
     {
       label: 'MLOps',
