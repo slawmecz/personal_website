@@ -203,7 +203,7 @@ export const pl: Content = {
     },
     gensy: {
       name: 'Gensy',
-      tag: 'Główny architekt IT, startup fintech, listopad 2022 do lutego 2025',
+      tag: 'Główny architekt IT, startup fintech, 2022 do 2024',
       note: 'Odpowiadałem za techniczną stronę projektów fintech: technologie webowe, analizę konkurencji, specyfikacje wymagań oprogramowania (SRS), które definiowały każdy system, i zespół programistów, który je budował.',
     },
     freelance: {
