@@ -8,7 +8,7 @@ export const site = {
   email: 'slaw.mecz@gmail.com',
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
-  research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
+  research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'gepa' }, { key: 'genosen' }, { key: 'nebula' }],
   // newest first, by the month each one started, except that the short entries come before
   // freelance: in columns the long first entry spans two rows and four short ones fill them
   industry: [
