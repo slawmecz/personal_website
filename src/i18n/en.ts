@@ -351,11 +351,11 @@ export const en: Content = {
     },
     gepa: {
       title: 'Three seeds instead of one',
-      text: 'A new way to improve a language-model program rewrites its prompts after reading, in plain words, what went wrong. Its paper reports clear wins over an established prompt optimiser and over reinforcement learning, each from a single run. We reran the open-weight experiments three times with the authors’ own code. The large gains on two retrieval tasks held; the headline lead over the rival optimiser shrank from 6.3 points to 0.5, and only two of the six reinforcement-learning scores had a working test run behind them. Most of the gain on one task was shorter answers, nine tenths of the budget went to validation, and the better prompts survived a change of retriever.',
-      short: 'Rerunning a prompt optimiser with three seeds: the gains hold, the headline lead does not.',
+      text: 'A new way to improve a language-model program rewrites its prompts after reading, in plain words, what went wrong. Its paper reports clear wins over an established prompt optimiser and over reinforcement learning, each from a single run. We reran the open-weight experiments three times with the authors’ own code. The large gains on two retrieval tasks held; the headline lead over the rival optimiser shrank from 6.3 points to 0.5, and only two of the six reinforcement-learning scores had a working test run behind them. Most of the gain on one task was shorter answers. Nine tenths of the budget went to validation, and a simple stopping rule, which ends a run once it has stopped improving, saved a quarter of the rollouts at a cost of under half a point. The better prompts also survived a change of retriever.',
+      short: 'Rerunning a prompt optimiser with three seeds: the gains hold, the headline lead does not, and a quarter of the cost can go.',
       catalogue:
-        'Reproduction and extension of Agrawal et al. (2025). Prompt optimisation, multi-hop retrieval, repeated seeds, rollout budgets, BM25 against a dense retriever.',
-      caption: 'Left, the paper’s single run. Right, the same comparison over three seeds.',
+        'Reproduction and extension of Agrawal et al. (2025). Prompt optimisation, multi-hop retrieval, repeated seeds, early stopping, rollout budgets, BM25 against a dense retriever.',
+      caption: 'Best score so far against rollouts spent. At the red line the stopping rule ends the run; the hatched rollouts are saved.',
     },
     pretraining: {
       title: 'What a model reads before it speaks',

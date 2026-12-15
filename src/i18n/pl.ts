@@ -351,11 +351,11 @@ export const pl: Content = {
     },
     gepa: {
       title: 'Trzy ziarna zamiast jednego',
-      text: 'Nowa metoda ulepszania programów opartych na modelach językowych przepisuje ich prompty po przeczytaniu, zwykłymi słowami, co poszło nie tak. Jej artykuł zgłasza wyraźne zwycięstwa nad uznanym optymalizatorem promptów i nad uczeniem ze wzmocnieniem, każde z jednego uruchomienia. Powtórzyliśmy eksperymenty na modelach o otwartych wagach trzykrotnie, kodem samych autorów. Duże zyski na dwóch zadaniach wyszukiwania się utrzymały; nagłówkowa przewaga nad konkurencyjnym optymalizatorem zmalała z 6,3 punktu do 0,5, a tylko dwa z sześciu wyników uczenia ze wzmocnieniem miały za sobą działający przebieg testowy. Większość zysku na jednym z zadań to krótsze odpowiedzi, dziewięć dziesiątych budżetu szło na walidację, a lepsze prompty przetrwały zmianę wyszukiwarki.',
-      short: 'Optymalizator promptów uruchomiony ponownie z trzema ziarnami: zyski się utrzymują, nagłówkowa przewaga nie.',
+      text: 'Nowa metoda ulepszania programów opartych na modelach językowych przepisuje ich prompty po przeczytaniu, zwykłymi słowami, co poszło nie tak. Jej artykuł zgłasza wyraźne zwycięstwa nad uznanym optymalizatorem promptów i nad uczeniem ze wzmocnieniem, każde z jednego uruchomienia. Powtórzyliśmy eksperymenty na modelach o otwartych wagach trzykrotnie, kodem samych autorów. Duże zyski na dwóch zadaniach wyszukiwania się utrzymały; nagłówkowa przewaga nad konkurencyjnym optymalizatorem zmalała z 6,3 punktu do 0,5, a tylko dwa z sześciu wyników uczenia ze wzmocnieniem miały za sobą działający przebieg testowy. Większość zysku na jednym z zadań to krótsze odpowiedzi. Dziewięć dziesiątych budżetu szło na walidację, a prosta reguła zatrzymania, która kończy przebieg, gdy ten przestaje się poprawiać, oszczędziła ćwierć rolloutów kosztem niecałego pół punktu. Lepsze prompty przetrwały też zmianę wyszukiwarki.',
+      short: 'Optymalizator promptów uruchomiony ponownie z trzema ziarnami: zyski się utrzymują, nagłówkowa przewaga nie, a ćwierć kosztu można oszczędzić.',
       catalogue:
-        'Reprodukcja i rozszerzenie pracy Agrawal i in. (2025). Optymalizacja promptów, wieloetapowe wyszukiwanie, powtarzane ziarna, budżety rolloutów, BM25 kontra wyszukiwarka gęsta.',
-      caption: 'Po lewej pojedynczy przebieg z artykułu. Po prawej to samo porównanie dla trzech ziaren.',
+        'Reprodukcja i rozszerzenie pracy Agrawal i in. (2025). Optymalizacja promptów, wieloetapowe wyszukiwanie, powtarzane ziarna, wczesne zatrzymanie, budżety rolloutów, BM25 kontra wyszukiwarka gęsta.',
+      caption: 'Najlepszy dotychczasowy wynik w zależności od zużytych rolloutów. Na czerwonej linii reguła zatrzymania kończy przebieg; zakreskowane rollouty są oszczędzone.',
     },
     pretraining: {
       title: 'Co model czyta, zanim przemówi',

@@ -29,7 +29,7 @@ export const works: Work[] = [
   },
   {
     slug: 'gepa',
-    sketch: 'seeds',
+    sketch: 'stopping',
     featured: true,
     abstract: {
       title: 'GEPA with three seeds: a reproduction and extensions on retrieval benchmarks',

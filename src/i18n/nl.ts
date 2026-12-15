@@ -351,11 +351,11 @@ export const nl: Content = {
     },
     gepa: {
       title: 'Drie seeds in plaats van één',
-      text: 'Een nieuwe manier om een programma met taalmodellen te verbeteren herschrijft zijn prompts na in gewone woorden te hebben gelezen wat er misging. Het artikel meldt duidelijke winst op een gevestigde promptoptimalisator en op reinforcement learning, telkens uit één run. Wij draaiden de experimenten met open modellen drie keer opnieuw, met de code van de auteurs zelf. De grote winst op twee retrievaltaken hield stand; de voorsprong uit de kop op de rivaliserende optimalisator kromp van 6,3 punt tot 0,5, en slechts twee van de zes reinforcement-learningscores hadden een werkende testrun achter zich. Het grootste deel van de winst op één taak bestond uit kortere antwoorden, negen tiende van het budget ging naar validatie, en de betere prompts overleefden een andere retriever.',
-      short: 'Een promptoptimalisator opnieuw gedraaid met drie seeds: de winst blijft, de voorsprong uit de kop niet.',
+      text: 'Een nieuwe manier om een programma met taalmodellen te verbeteren herschrijft zijn prompts na in gewone woorden te hebben gelezen wat er misging. Het artikel meldt duidelijke winst op een gevestigde promptoptimalisator en op reinforcement learning, telkens uit één run. Wij draaiden de experimenten met open modellen drie keer opnieuw, met de code van de auteurs zelf. De grote winst op twee retrievaltaken hield stand; de voorsprong uit de kop op de rivaliserende optimalisator kromp van 6,3 punt tot 0,5, en slechts twee van de zes reinforcement-learningscores hadden een werkende testrun achter zich. Het grootste deel van de winst op één taak bestond uit kortere antwoorden. Negen tiende van het budget ging naar validatie, en een eenvoudige stopregel, die een run beëindigt zodra die niet meer verbetert, bespaarde een kwart van de rollouts tegen minder dan een half punt. De betere prompts overleefden ook een andere retriever.',
+      short: 'Een promptoptimalisator opnieuw gedraaid met drie seeds: de winst blijft, de voorsprong uit de kop niet, en een kwart van de kosten kan weg.',
       catalogue:
-        'Reproductie en uitbreiding van Agrawal et al. (2025). Promptoptimalisatie, multi-hop retrieval, herhaalde seeds, rolloutbudgetten, BM25 tegenover een dense retriever.',
-      caption: 'Links de enkele run uit het artikel. Rechts dezelfde vergelijking over drie seeds.',
+        'Reproductie en uitbreiding van Agrawal et al. (2025). Promptoptimalisatie, multi-hop retrieval, herhaalde seeds, vroegtijdig stoppen, rolloutbudgetten, BM25 tegenover een dense retriever.',
+      caption: 'De beste score tot dan toe tegen de bestede rollouts. Bij de rode lijn beëindigt de stopregel de run; de gearceerde rollouts zijn bespaard.',
     },
     pretraining: {
       title: 'Wat een model leest voordat het spreekt',

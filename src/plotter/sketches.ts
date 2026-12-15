@@ -834,67 +834,70 @@ const catalogue: SketchFn = (rng, _variant, w) => {
   return pad.sketch();
 };
 
-// One run against three seeds: the paper's lead over MIPROv2, and what is left of it when the
-// experiment is repeated.
-const seeds: SketchFn = (rng, _variant, w) => {
+// Early stopping: the best validation score rises in steps and then goes flat; the rule ends the
+// run once 30 percent of the budget has passed without a new best, and what follows is saved.
+// Below, where the budget goes: scoring candidates on the validation set takes nine tenths of it.
+const stopping: SketchFn = (rng, _variant, w) => {
   const pad = new Pad(rng, 360, 260, 0.4);
-  // a prompt is a page of lines; the optimiser hands back the same page with some lines rewritten
-  const page = (x: number, y: number, red: number[]) => {
-    pad.rect(x, y, 22, 28, 1, 1);
-    for (let k = 0; k < 5; k++) {
-      const ly = y + 6 + k * 4.5;
-      const len = (k === 4 ? 8 : 13) + spread(rng, 1.5);
-      const pen: Pen = red.includes(k) ? 2 : 1;
-      pad.line(x + 4, ly, x + 4 + len, ly, pen, pen === 2 ? 1.4 : 0.9);
-    }
-  };
-  page(44, 28, []);
-  pad.arrow(74, 42, 102, 42, 1, 1, 5);
-  page(110, 28, [1, 3]);
-  pad.text(142, 46, w('a prompt, rewritten'), { kind: 'tag' });
-
-  // one axis for both panels: the mean score over the five open benchmarks
   const ox = 48;
-  const oy = 215;
-  const top = 76;
-  pad.line(ox, oy, 322, oy);
+  const oy = 148;
+  const top = 40;
+  const right = 318;
+  const budgetX = right - 10;
+  pad.line(ox, oy, right, oy);
   pad.line(ox, oy, ox, top);
-  pad.text(ox - 10, (oy + top) / 2, w('score'), { kind: 'tag', anchor: 'middle', rotate: -90 });
-  pad.dashed(186, top + 4, 186, oy - 4, 1, 4, 5, 0.6);
-  const yOf = (score: number) => oy - 8 - ((score - 38) * 110) / 12;
-  const names = (xm: number, xg: number) => {
-    pad.text(xm, top + 6, 'MIPROv2', { anchor: 'middle' });
-    pad.text(xg, top + 6, 'GEPA', { anchor: 'middle', pen: 2 });
-  };
-  const bracket = (x: number, y1: number, y2: number) => {
-    pad.line(x, y1, x, y2, 1, 0.8);
-    pad.line(x - 3, y1, x + 3, y1, 1, 0.8);
-    pad.line(x - 3, y2, x + 3, y2, 1, 0.8);
-  };
+  pad.text(ox + 2, oy + 13, w('rollouts'), { kind: 'tag' });
+  pad.text(ox - 10, (oy + top) / 2, w('best score so far'), { kind: 'tag', anchor: 'middle', rotate: -90 });
+  pad.dashed(budgetX, top + 4, budgetX, oy - 2, 1, 4, 4, 0.7);
+  pad.text(budgetX, top - 4, w('budget'), { kind: 'tag', anchor: 'middle' });
 
-  // left: the paper, one run each, a mark across the gap
-  names(88, 146);
-  const m1 = yOf(41.1);
-  const g1 = yOf(47.4);
-  pad.circle(88, m1, 3.4, 1, 1.2);
-  pad.circle(88, m1, 1.2, 1, 1.2);
-  pad.circle(146, g1, 3.4, 2, 1.4);
-  pad.circle(146, g1, 1.2, 2, 1.4);
-  bracket(170, g1, m1);
-  pad.text(117, oy + 14, `${w('one run, the paper')}\n${w('GEPA 6.3 points ahead')}`, { kind: 'tag', anchor: 'middle' });
+  // accepted candidates: each a step up, the last one well before the budget runs out
+  const x0 = ox + 6;
+  const at = (f: number) => x0 + (budgetX - x0) * f;
+  const steps = [0.07, 0.17, 0.3, 0.45].map((f) => f + spread(rng, 0.02));
+  const rises = [22, 13, 16, 10];
+  let x = x0;
+  let y = oy - 16 - range(rng, 0, 6);
+  pad.circle(x, y, 2.2, 1, 1);
+  for (let i = 0; i < steps.length; i++) {
+    const nx = at(steps[i]);
+    const ny = y - rises[i] * range(rng, 0.85, 1.15);
+    pad.line(x, y, nx, y, 1, 1.4);
+    pad.line(nx, y, nx, ny, 1, 1.4);
+    pad.circle(nx, ny, 2.2, 1, 1);
+    x = nx;
+    y = ny;
+  }
+  pad.line(x, y, budgetX, y, 1, 1.4);
 
-  // right: three seeds each, a tick at the mean of each lane, the gap between the means marked
-  names(226, 284);
-  const lane = (x: number, mean: number, offsets: number[], pen: Pen) => {
-    for (const o of offsets) {
-      pad.circle(x + spread(rng, 6), yOf(mean + o * range(rng, 0.8, 1.2)), 3.4, pen, pen === 2 ? 1.4 : 1.2);
-    }
-    pad.line(x - 10, yOf(mean), x + 10, yOf(mean), pen, 1.4);
-  };
-  lane(226, 45.3, [-2.8, 0.5, 2.3], 1);
-  lane(284, 45.8, [-2.1, 0.4, 1.7], 2);
-  bracket(310, yOf(45.8), yOf(45.3));
-  pad.text(255, oy + 14, `${w('three seeds, ours')}\n${w('0.5 ahead')}`, { kind: 'tag', anchor: 'middle' });
+  // the rule fires 30 percent of the budget after the last best; the rollouts after it are saved
+  const stopX = at(steps[steps.length - 1] + 0.3);
+  pad.dashed(stopX, top + 10, stopX, oy - 2, 2, 4, 4, 1);
+  pad.text(stopX - 5, top + 14, w('stop here'), { kind: 'tag', pen: 2, anchor: 'end' });
+  for (let hx = stopX + 5; hx < budgetX - 2; hx += 6) {
+    const dx = Math.min(budgetX - 2 - hx, oy - 2 - (y + 4));
+    pad.line(hx, oy - 2, hx + dx, oy - 2 - dx, 2, 0.8);
+  }
+  pad.text(budgetX, oy + 13, `${w('a quarter fewer rollouts')}\n${w('under half a point lost')}`, {
+    kind: 'tag',
+    pen: 2,
+    anchor: 'end',
+  });
+
+  // the budget bar: validation hatched, the three-example check plain, writing prompts a red sliver
+  const by = 190;
+  const bh = 14;
+  pad.rect(ox, by, budgetX - ox, bh, 1, 1);
+  const vx = ox + (budgetX - ox) * 0.9;
+  pad.line(vx, by, vx, by + bh, 1, 1);
+  for (let hx = ox + 5; hx < vx - 1; hx += 7) {
+    const dx = Math.min(vx - 1 - hx, bh - 2);
+    pad.line(hx, by + bh - 1, hx + dx, by + bh - 1 - dx, 1, 0.7);
+  }
+  const wx = budgetX - (budgetX - ox) * 0.02;
+  for (let hx = wx + 1; hx < budgetX - 0.5; hx += 1.6) pad.line(hx, by + 1, hx, by + bh - 1, 2, 1);
+  pad.text(ox, by + bh + 14, w('validation, 90 percent of the budget'), { kind: 'tag' });
+  pad.text(ox, by + bh + 29, w('writing new prompts, 1 to 4 percent'), { kind: 'tag', pen: 2 });
   pad.crops();
   return pad.sketch();
 };
@@ -903,7 +906,7 @@ export const sketches: Record<string, SketchFn> = {
   hero,
   distill,
   platonic,
-  seeds,
+  stopping,
   filter,
   thesis,
   catalogue,
