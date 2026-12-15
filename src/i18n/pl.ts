@@ -173,11 +173,6 @@ export const pl: Content = {
       tag: 'Projekt badawczy, Uniwersytet Amsterdamski',
       note: 'Rekonstrukcja całych wnętrz metodą 3D Gaussian Splatting z zaledwie kilku zdjęć. Sednem problemu jest pogodzenie dwóch celów: modele generatywne muszą uzupełnić to, czego nie pokazuje żadne zdjęcie, a geometria ma pozostać wierna temu, co zdjęcia pokazują, prowadzona przez priory z modeli bazowych 3D. Na holenderskim superkomputerze krajowym dostroiłem wielowidokowy model dyfuzyjny o 5 miliardach parametrów i rozszerzyłem go o warunkowanie głębią, prowadzenie przekształconymi zdjęciami, opisy scen z modelu wizyjno-językowego, funkcje straty spójności głębi i spójności między widokami oraz własne ograniczenia geometryczne wewnątrz pętli generowania. Ewaluacja ocenia osobno obszary widoczne i niewidoczne na zdjęciach, z przedziałami ufności, planami analizy ustalonymi z góry i porównaniem z najnowszymi metodami z czołówki. Praca zmierza ku nowej architekturze, która godzi wierną rekonstrukcję z generatywnym uzupełnianiem.',
     },
-    gepa: {
-      name: 'Optymalizacja promptów',
-      tag: 'Projekt badawczy, Uniwersytet Amsterdamski',
-      note: 'GEPA to optymalizator promptów, który przepisuje prompty programów opartych na modelach językowych, analizując ślady ich wykonania i tekstową informację zwrotną, i według artykułu przewyższa zarówno MIPROv2, jak i uczenie ze wzmocnieniem metodą GRPO. Każdy wynik w tym artykule pochodzi z jednego uruchomienia. Wraz z dwoma kolegami ze studiów odtworzyłem jego ewaluację na modelach o otwartych wagach, korzystając z opublikowanego kodu autorów i uruchamiając każdą komórkę z trzema ziarnami losowości zamiast jednego: wyniki GEPA i jego duże zyski na dwóch benchmarkach wieloetapowego wyszukiwania się potwierdzają, ale jego średnia przewaga nad MIPROv2 maleje z 6,3 do 0,5 punktu, a tylko dwa z sześciu wyników uczenia ze wzmocnieniem, z którymi jest porównywany, mają oparcie w udanym, opublikowanym przebiegu testowym. Trzy rozszerzenia pytają, skąd bierze się zysk, ile kosztuje i czy przetrwa zmianę wyszukiwarki: na HotpotQA około trzy czwarte zysku to krótsze odpowiedzi, które nagradza metryka dokładnego dopasowania, na HoVer lepsze zapytania; około 90 procent budżetu idzie na walidację, a reguła zatrzymania oszczędza jego ćwierć kosztem niecałego pół punktu; prompty zoptymalizowane z wyszukiwarką BM25 zachowują 88 do 94 procent zysku z wyszukiwarką gęstą. Reguły porównania ustalono, zanim powstały wyniki optymalizatorów, z poprawką Holma dla wszystkich celów.',
-    },
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, od września 2026',
@@ -353,6 +348,14 @@ export const pl: Content = {
       catalogue:
         'Sieci ekwiwariantne, Platonic Transformers. Mieszanie szablonów, pomocnicze połączenia resztkowe, inicjalizacja ekwiwariantna.',
       caption: 'Układy odniesienia związane symetrią, na czarno. Na czerwono te same układy, którym pozwolono dryfować.',
+    },
+    gepa: {
+      title: 'Trzy ziarna zamiast jednego',
+      text: 'Nowa metoda ulepszania programów opartych na modelach językowych przepisuje ich prompty po przeczytaniu, zwykłymi słowami, co poszło nie tak. Jej artykuł zgłasza wyraźne zwycięstwa nad uznanym optymalizatorem promptów i nad uczeniem ze wzmocnieniem, każde z jednego uruchomienia. Powtórzyliśmy eksperymenty na modelach o otwartych wagach trzykrotnie, kodem samych autorów. Duże zyski na dwóch zadaniach wyszukiwania się utrzymały; nagłówkowa przewaga nad konkurencyjnym optymalizatorem zmalała z 6,3 punktu do 0,5, a tylko dwa z sześciu wyników uczenia ze wzmocnieniem miały za sobą działający przebieg testowy. Większość zysku na jednym z zadań to krótsze odpowiedzi, dziewięć dziesiątych budżetu szło na walidację, a lepsze prompty przetrwały zmianę wyszukiwarki.',
+      short: 'Optymalizator promptów uruchomiony ponownie z trzema ziarnami: zyski się utrzymują, nagłówkowa przewaga nie.',
+      catalogue:
+        'Reprodukcja i rozszerzenie pracy Agrawal i in. (2025). Optymalizacja promptów, wieloetapowe wyszukiwanie, powtarzane ziarna, budżety rolloutów, BM25 kontra wyszukiwarka gęsta.',
+      caption: 'Po lewej pojedynczy przebieg z artykułu. Po prawej to samo porównanie dla trzech ziaren.',
     },
     pretraining: {
       title: 'Co model czyta, zanim przemówi',

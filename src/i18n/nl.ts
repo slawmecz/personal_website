@@ -173,11 +173,6 @@ export const nl: Content = {
       tag: 'Onderzoeksproject, Universiteit van Amsterdam',
       note: 'Complete binnenruimtes reconstrueren met 3D Gaussian Splatting uit maar een handvol foto\'s. De kern van het probleem is twee doelen te verenigen: generatieve modellen moeten aanvullen wat geen enkele foto laat zien, terwijl de geometrie trouw blijft aan wat de foto\'s wel tonen, gestuurd door priors uit 3D-foundationmodellen. Op de nationale supercomputer heb ik een multiview-diffusiemodel met 5 miljard parameters gefinetuned en uitgebreid met diepteconditionering, sturing met geprojecteerde foto\'s, scènebeschrijvingen van een vision-languagemodel, verliestermen voor diepte- en multiviewconsistentie, en eigen geometrische beperkingen binnen de generatielus. De evaluatie scoort geziene en ongeziene gebieden apart, met betrouwbaarheidsintervallen, vooraf vastgelegde analyseplannen en vergelijkingen met recente state-of-the-art-methoden. Het werk leidt naar een nieuwe architectuur die getrouwe reconstructie in balans brengt met generatieve aanvulling.',
     },
-    gepa: {
-      name: 'Promptoptimalisatie',
-      tag: 'Onderzoeksproject, Universiteit van Amsterdam',
-      note: 'GEPA is een promptoptimalisator die de prompts van programma\'s met taalmodellen herschrijft door te reflecteren op hun uitvoeringssporen en op tekstuele feedback, en volgens het artikel zowel MIPROv2 als reinforcement learning met GRPO verslaat. Elk resultaat in dat artikel komt uit één run. Met twee medestudenten heb ik de evaluatie met open modellen gereproduceerd met de vrijgegeven code van de auteurs, waarbij elke cel met drie seeds draaide in plaats van één: de scores van GEPA en zijn grote winst op de twee benchmarks voor multi-hop retrieval houden stand, maar zijn gemiddelde voorsprong op MIPROv2 krimpt van 6,3 tot 0,5 punt, en slechts twee van de zes reinforcement-learningscores waarmee het wordt vergeleken berusten op een geslaagde vrijgegeven testrun. Drie uitbreidingen vragen waar de winst vandaan komt, wat ze kost en of ze een andere retriever overleeft: op HotpotQA komt ongeveer driekwart ervan uit kortere antwoorden die exact match beloont, op HoVer uit betere zoekopdrachten; ongeveer 90 procent van het budget gaat naar validatie, en een stopregel bespaart er een kwart van tegen minder dan een half punt; en prompts die met een BM25-retriever zijn geoptimaliseerd behouden 88 tot 94 procent van hun winst met een dense retriever. De vergelijkingsregels lagen vast voordat de optimalisatorresultaten bestonden, met Holm-correctie over alle doelen.',
-    },
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, sinds september 2026',
@@ -353,6 +348,14 @@ export const nl: Content = {
       catalogue:
         'Equivariante netwerken, Platonic Transformers. Sjabloonmenging, hulpresiduen, equivariante initialisatie.',
       caption: 'Kaders gebonden door symmetrie, in zwart. In rood dezelfde kaders, die mogen afdrijven.',
+    },
+    gepa: {
+      title: 'Drie seeds in plaats van één',
+      text: 'Een nieuwe manier om een programma met taalmodellen te verbeteren herschrijft zijn prompts na in gewone woorden te hebben gelezen wat er misging. Het artikel meldt duidelijke winst op een gevestigde promptoptimalisator en op reinforcement learning, telkens uit één run. Wij draaiden de experimenten met open modellen drie keer opnieuw, met de code van de auteurs zelf. De grote winst op twee retrievaltaken hield stand; de voorsprong uit de kop op de rivaliserende optimalisator kromp van 6,3 punt tot 0,5, en slechts twee van de zes reinforcement-learningscores hadden een werkende testrun achter zich. Het grootste deel van de winst op één taak bestond uit kortere antwoorden, negen tiende van het budget ging naar validatie, en de betere prompts overleefden een andere retriever.',
+      short: 'Een promptoptimalisator opnieuw gedraaid met drie seeds: de winst blijft, de voorsprong uit de kop niet.',
+      catalogue:
+        'Reproductie en uitbreiding van Agrawal et al. (2025). Promptoptimalisatie, multi-hop retrieval, herhaalde seeds, rolloutbudgetten, BM25 tegenover een dense retriever.',
+      caption: 'Links de enkele run uit het artikel. Rechts dezelfde vergelijking over drie seeds.',
     },
     pretraining: {
       title: 'Wat een model leest voordat het spreekt',

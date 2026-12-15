@@ -834,10 +834,76 @@ const catalogue: SketchFn = (rng, _variant, w) => {
   return pad.sketch();
 };
 
+// One run against three seeds: the paper's lead over MIPROv2, and what is left of it when the
+// experiment is repeated.
+const seeds: SketchFn = (rng, _variant, w) => {
+  const pad = new Pad(rng, 360, 260, 0.4);
+  // a prompt is a page of lines; the optimiser hands back the same page with some lines rewritten
+  const page = (x: number, y: number, red: number[]) => {
+    pad.rect(x, y, 22, 28, 1, 1);
+    for (let k = 0; k < 5; k++) {
+      const ly = y + 6 + k * 4.5;
+      const len = (k === 4 ? 8 : 13) + spread(rng, 1.5);
+      const pen: Pen = red.includes(k) ? 2 : 1;
+      pad.line(x + 4, ly, x + 4 + len, ly, pen, pen === 2 ? 1.4 : 0.9);
+    }
+  };
+  page(44, 28, []);
+  pad.arrow(74, 42, 102, 42, 1, 1, 5);
+  page(110, 28, [1, 3]);
+  pad.text(142, 46, w('a prompt, rewritten'), { kind: 'tag' });
+
+  // one axis for both panels: the mean score over the five open benchmarks
+  const ox = 48;
+  const oy = 215;
+  const top = 76;
+  pad.line(ox, oy, 322, oy);
+  pad.line(ox, oy, ox, top);
+  pad.text(ox - 10, (oy + top) / 2, w('score'), { kind: 'tag', anchor: 'middle', rotate: -90 });
+  pad.dashed(186, top + 4, 186, oy - 4, 1, 4, 5, 0.6);
+  const yOf = (score: number) => oy - 8 - ((score - 38) * 110) / 12;
+  const names = (xm: number, xg: number) => {
+    pad.text(xm, top + 6, 'MIPROv2', { anchor: 'middle' });
+    pad.text(xg, top + 6, 'GEPA', { anchor: 'middle', pen: 2 });
+  };
+  const bracket = (x: number, y1: number, y2: number) => {
+    pad.line(x, y1, x, y2, 1, 0.8);
+    pad.line(x - 3, y1, x + 3, y1, 1, 0.8);
+    pad.line(x - 3, y2, x + 3, y2, 1, 0.8);
+  };
+
+  // left: the paper, one run each, a mark across the gap
+  names(88, 146);
+  const m1 = yOf(41.1);
+  const g1 = yOf(47.4);
+  pad.circle(88, m1, 3.4, 1, 1.2);
+  pad.circle(88, m1, 1.2, 1, 1.2);
+  pad.circle(146, g1, 3.4, 2, 1.4);
+  pad.circle(146, g1, 1.2, 2, 1.4);
+  bracket(170, g1, m1);
+  pad.text(117, oy + 14, `${w('one run, the paper')}\n${w('GEPA 6.3 points ahead')}`, { kind: 'tag', anchor: 'middle' });
+
+  // right: three seeds each, a tick at the mean of each lane, the gap between the means marked
+  names(226, 284);
+  const lane = (x: number, mean: number, offsets: number[], pen: Pen) => {
+    for (const o of offsets) {
+      pad.circle(x + spread(rng, 6), yOf(mean + o * range(rng, 0.8, 1.2)), 3.4, pen, pen === 2 ? 1.4 : 1.2);
+    }
+    pad.line(x - 10, yOf(mean), x + 10, yOf(mean), pen, 1.4);
+  };
+  lane(226, 45.3, [-2.8, 0.5, 2.3], 1);
+  lane(284, 45.8, [-2.1, 0.4, 1.7], 2);
+  bracket(310, yOf(45.8), yOf(45.3));
+  pad.text(255, oy + 14, `${w('three seeds, ours')}\n${w('0.5 ahead')}`, { kind: 'tag', anchor: 'middle' });
+  pad.crops();
+  return pad.sketch();
+};
+
 export const sketches: Record<string, SketchFn> = {
   hero,
   distill,
   platonic,
+  seeds,
   filter,
   thesis,
   catalogue,

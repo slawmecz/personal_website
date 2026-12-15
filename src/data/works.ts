@@ -28,6 +28,15 @@ export const works: Work[] = [
     },
   },
   {
+    slug: 'gepa',
+    sketch: 'seeds',
+    featured: true,
+    abstract: {
+      title: 'GEPA with three seeds: a reproduction and extensions on retrieval benchmarks',
+      text: 'GEPA is a prompt optimiser that rewrites the prompts of LLM programs by reflecting on execution traces and textual feedback, and is reported to outperform both MIPROv2 and reinforcement learning with GRPO. Every result in the paper, however, comes from a single run. We reproduce the open-weight evaluation of GEPA with the authors’ released code, running every cell with three seeds instead of one. GEPA’s scores reproduce within run-to-run variability on all five open benchmarks, and so do its large gains over the unoptimised program on HotpotQA and HoVer, the two multi-hop retrieval benchmarks (+21.7 and +13.9 points, against +20.0 and +17.0 in the paper). Some of the paper’s claims, however, do not hold across seeds. MIPROv2 scores higher than reported on four of the five benchmarks, so GEPA’s average lead over it shrinks from 6.3 to 0.5 points, and the advantage of GEPA’s Pareto-based candidate selection over its alternatives shrinks from about 6 points to between 0.8 and 2.6. In further extensions, we find that on HotpotQA about three quarters of GEPA’s gain comes from shorter answers that exact match rewards, not from finding the answer more often, whereas on HoVer it comes from the later search queries. About 90% of GEPA’s budget goes to validation, and stopping a run early saves a quarter of its rollouts at a cost of under half a point. Finally, the prompts optimised with BM25 keep 88 to 94% of their gain with a dense E5 retriever. Single-run comparisons of prompt optimisers should therefore be read with caution.',
+    },
+  },
+  {
     slug: 'pretraining',
     sketch: 'filter',
     featured: true,

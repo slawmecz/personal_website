@@ -88,6 +88,12 @@ export const dictionaries: Record<string, Record<string, string>> = {
     'item as a code': 'produkt jako kod',
     'baseline, 59 percent of items': 'model bazowy, 59 procent katalogu',
     'generative, 40 percent': 'generatywny, 40 procent',
+    'a prompt, rewritten': 'prompt, przepisany',
+    score: 'wynik',
+    'one run, the paper': 'jeden przebieg, artykuł',
+    'GEPA 6.3 points ahead': 'przewaga GEPA: 6,3 pkt',
+    'three seeds, ours': 'trzy ziarna, nasze',
+    '0.5 ahead': 'przewaga: 0,5 pkt',
   },
   nl: {
     me: 'ik',
@@ -166,6 +172,12 @@ export const dictionaries: Record<string, Record<string, string>> = {
     'item as a code': 'item als code',
     'baseline, 59 percent of items': 'basislijn, 59 procent van de items',
     'generative, 40 percent': 'generatief, 40 procent',
+    'a prompt, rewritten': 'een prompt, herschreven',
+    score: 'score',
+    'one run, the paper': 'één run, het artikel',
+    'GEPA 6.3 points ahead': 'GEPA 6,3 punt voor',
+    'three seeds, ours': 'drie seeds, de onze',
+    '0.5 ahead': '0,5 punt voor',
   },
 };
 

@@ -173,11 +173,6 @@ export const en: Content = {
       tag: 'Research project, University of Amsterdam',
       note: 'Reconstructing whole indoor scenes with 3D Gaussian Splatting from only a handful of photos. The core problem is reconciling two goals: generative models must complete what no photo shows, while the geometry stays faithful to what the photos do show, guided by priors from 3D foundation models. I fine-tuned a 5-billion-parameter multi-view diffusion model on the Dutch national supercomputer and extended it with depth conditioning, warped-photo guidance, scene captions from a vision-language model, depth and multi-view consistency losses, and geometric constraints of my own inside the generation loop. The evaluation scores seen and unseen regions separately, with confidence intervals, analysis plans fixed in advance and comparisons against recent state-of-the-art methods. The work is building toward a new architecture that balances faithful reconstruction with generative completion.',
     },
-    gepa: {
-      name: 'Prompt optimisation',
-      tag: 'Research project, University of Amsterdam',
-      note: 'GEPA is a prompt optimiser that rewrites the prompts of language-model programs by reflecting on their execution traces and on textual feedback, and is reported to beat both MIPROv2 and reinforcement learning with GRPO. Every result in its paper comes from a single run. With two fellow students, I reproduced its open-weight evaluation with the authors’ released code, running every cell with three seeds instead of one: GEPA’s scores and its large gains on the two multi-hop retrieval benchmarks hold, but its average lead over MIPROv2 shrinks from 6.3 to 0.5 points, and only two of the six reinforcement-learning scores it is compared with are backed by a successful released test run. Three extensions ask where the gain arises, what it costs and whether it survives a change of retriever: on HotpotQA about three quarters of it comes from shorter answers that exact match rewards, on HoVer from better search queries; about 90 percent of the budget goes to validation, and a stopping rule saves a quarter of it at a cost of under half a point; and prompts optimised with a BM25 retriever keep 88 to 94 percent of their gain with a dense one. The comparison rules were fixed before the optimiser results existed, with Holm’s correction over all targets.',
-    },
     genosen: {
       name: 'Genosen',
       tag: 'Founding R&D Lead, since September 2026',
@@ -353,6 +348,14 @@ export const en: Content = {
       catalogue:
         'Equivariant networks, Platonic Transformers. Template mixing, auxiliary residuals, equivariant initialisation.',
       caption: 'Frames tied by symmetry, in black. In red, the same frames allowed to drift.',
+    },
+    gepa: {
+      title: 'Three seeds instead of one',
+      text: 'A new way to improve a language-model program rewrites its prompts after reading, in plain words, what went wrong. Its paper reports clear wins over an established prompt optimiser and over reinforcement learning, each from a single run. We reran the open-weight experiments three times with the authors’ own code. The large gains on two retrieval tasks held; the headline lead over the rival optimiser shrank from 6.3 points to 0.5, and only two of the six reinforcement-learning scores had a working test run behind them. Most of the gain on one task was shorter answers, nine tenths of the budget went to validation, and the better prompts survived a change of retriever.',
+      short: 'Rerunning a prompt optimiser with three seeds: the gains hold, the headline lead does not.',
+      catalogue:
+        'Reproduction and extension of Agrawal et al. (2025). Prompt optimisation, multi-hop retrieval, repeated seeds, rollout budgets, BM25 against a dense retriever.',
+      caption: 'Left, the paper’s single run. Right, the same comparison over three seeds.',
     },
     pretraining: {
       title: 'What a model reads before it speaks',
