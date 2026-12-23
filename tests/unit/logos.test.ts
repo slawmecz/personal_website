@@ -100,10 +100,10 @@ describe('the logos', () => {
   it('take their share of the university row from their proportions and their size there', () => {
     for (const key of site.universities) {
       const { r, f, grow } = ruleFor(key);
-      // a logo drawn larger in the row (--f) has its share written out (--grow), as r times f
+      // a logo drawn larger or smaller in the row (--f) has its share written out (--grow), as r times f
       expect(Number.isNaN(f), `${key}: --f and --grow come together`).toBe(Number.isNaN(grow));
       if (!Number.isNaN(f)) {
-        expect(f, key).toBeGreaterThan(1);
+        expect(f !== 1 && f >= 0.8 && f <= 1.5, `${key}: --f ${f}`).toBe(true);
         expect(Math.abs(grow / (r * f) - 1), `${key}: --grow ${grow}, r times f ${(r * f).toFixed(3)}`).toBeLessThan(0.001);
       }
     }

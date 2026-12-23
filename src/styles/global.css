@@ -606,6 +606,8 @@ html.js .portrait {
 [data-logo='eth'] {
   --r: 5.976;
   --k: 0.68;
+  --f: 0.95;
+  --grow: 5.677;
 }
 
 [data-logo='uva'] {
@@ -654,10 +656,11 @@ html.js .portrait {
 /* In the row the logos stand on one line, and each takes a share of the width equal to its
    proportions, so they keep their sizes to each other whatever the width. ETH's letters fill its
    whole height; VU's letters fill three quarters of it, under the griffin, and Seoul's name sits
-   beside a taller emblem. Those two are drawn larger by --f: VU so that its letters are as tall
-   as ETH's (measured from the files), Seoul a little more than its name needs, and Seoul hangs
-   below the line by --drop of its height, so it reaches past the others at the top and the
-   bottom alike. Their share, --grow, is --r times --f. */
+   beside a taller emblem. So --f draws some larger or smaller: VU so that its letters are as
+   tall as ETH's at full size (measured from the files), Seoul a little more than its name needs,
+   and ETH, whose heavy letters look the biggest, a little smaller. Seoul hangs below the line
+   by --drop of its height, so it reaches past the others at the top and the bottom alike. The
+   share of a logo with --f, its --grow, is --r times --f. */
 .unis-row {
   display: flex;
   align-items: flex-end;
@@ -1957,8 +1960,8 @@ html.js .plot:not([data-state]) .pen-head {
     display: none;
   }
 
-  /* The logos stand at the right edge of the text, as far from the photo as the phone allows;
-     on the narrowest phones they fill the space and keep some air from the photo's frame. */
+  /* The logos stand towards the right edge of the text, far from the photo; on the narrowest
+     phones they fill the space and keep some air from the photo's frame. */
   .unis-beside {
     --base: 32px;
     grid-area: unis;
@@ -1993,6 +1996,14 @@ html.js .plot:not([data-state]) .pen-head {
 
   .now {
     margin-top: 1.6rem;
+  }
+}
+
+/* where the phone has room, the logos stand as far in from the right edge as the photo is from
+   the left one */
+@media (min-width: 375px) and (max-width: 520px) {
+  .unis-beside {
+    margin-right: 0.6rem;
   }
 }
 

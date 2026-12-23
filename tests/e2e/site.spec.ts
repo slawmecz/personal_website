@@ -109,7 +109,7 @@ test('every school logo opens its website in a new tab, and the universities sid
     await row.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('.unis-row img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
     // one bottom line (a logo that hangs below it by --drop of its height counted back onto it);
-    // each logo as tall as the first (ETH) times its size in the row (--f, else 1)
+    // each logo as tall as the others once its size in the row (--f, else 1) is taken out
     const logos = await row.locator('img').evaluateAll((imgs) =>
       imgs.map((i) => {
         const box = i.getBoundingClientRect();
@@ -120,12 +120,15 @@ test('every school logo opens its website in a new tab, and the universities sid
     expect(logos).toHaveLength(4);
     const bottoms = logos.map((l) => l.bottom - (l.drop / 100) * l.height);
     expect(Math.max(...bottoms) - Math.min(...bottoms), bottoms.join(', ')).toBeLessThan(1);
-    for (const l of logos) expect(Math.abs(l.height / (logos[0].height * l.f) - 1), `${l.height} against ${logos[0].height} times ${l.f}`).toBeLessThan(0.02);
+    const unit = logos[0].height / logos[0].f;
+    for (const l of logos) expect(Math.abs(l.height / (unit * l.f) - 1), `${l.height} against ${unit.toFixed(2)} times ${l.f}`).toBeLessThan(0.02);
+    // VU and Seoul larger, ETH a little smaller
     expect(logos.filter((l) => l.f > 1)).toHaveLength(2);
+    expect(logos[0].f).toBeLessThan(1);
   }
 });
 
-test('on a laptop the graph with the universities stands in the middle of the first screen, and on a phone the universities beside the photo stand at the right edge', async ({ page }) => {
+test('on a laptop the graph with the universities stands in the middle of the first screen, and on a phone the universities beside the photo stand towards the right edge', async ({ page }) => {
   await page.goto('/');
   await page.waitForFunction(() => [...document.querySelectorAll('.unis img')].filter((i) => (i as HTMLImageElement).getClientRects().length).every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
   if (await page.evaluate(() => matchMedia('(min-width: 1100px)').matches)) {
@@ -156,12 +159,14 @@ test('on a laptop the graph with the universities stands in the middle of the fi
       const portrait = document.querySelector('.portrait')!;
       const frame = Math.max(portrait.getBoundingClientRect().right, ...[...portrait.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
       const logos = [...document.querySelectorAll('.unis-beside img')].map((i) => i.getBoundingClientRect());
-      return { frame, left: Math.min(...logos.map((b) => b.left)), right: Math.max(...logos.map((b) => b.right)), edge: document.querySelector('.hero-text')!.getBoundingClientRect().right };
+      const inset = parseFloat(getComputedStyle(document.querySelector('.unis-beside')!).marginRight);
+      return { frame, left: Math.min(...logos.map((b) => b.left)), right: Math.max(...logos.map((b) => b.right)), edge: document.querySelector('.hero-text')!.getBoundingClientRect().right, inset };
     });
     expect(m.left - m.frame, 'air between the photo and the logos').toBeGreaterThanOrEqual(12);
-    expect(Math.abs(m.edge - m.right), 'the logos end at the right edge of the text').toBeLessThanOrEqual(1);
+    expect(Math.abs(m.edge - m.inset - m.right), `the logos end ${m.inset}px in from the right edge of the text`).toBeLessThanOrEqual(1);
   }
 });
+
 
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');
