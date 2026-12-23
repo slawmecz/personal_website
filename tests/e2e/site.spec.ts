@@ -91,7 +91,7 @@ for (const p of pages) {
   });
 }
 
-test('every school logo opens its website in a new tab, and the universities side by side are one height', async ({ page }) => {
+test('every school logo opens its website in a new tab, and the universities side by side stand on one line at their sizes', async ({ page }) => {
   await page.goto('/');
   // seven in In brief, and the four universities in both of their places
   const links = await page.locator('a.logo-link').evaluateAll((as) =>
@@ -108,9 +108,15 @@ test('every school logo opens its website in a new tab, and the universities sid
   if (await row.isVisible()) {
     await row.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('.unis-row img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
-    const heights = await row.locator('img').evaluateAll((imgs) => imgs.map((i) => i.getBoundingClientRect().height));
-    expect(heights).toHaveLength(4);
-    expect(Math.max(...heights) - Math.min(...heights), heights.join(', ')).toBeLessThan(1);
+    // one bottom line; each logo as tall as the first (ETH) times its size in the row (--f, else 1)
+    const logos = await row.locator('img').evaluateAll((imgs) =>
+      imgs.map((i) => ({ bottom: i.getBoundingClientRect().bottom, height: i.getBoundingClientRect().height, f: Number(getComputedStyle(i).getPropertyValue('--f')) || 1 })),
+    );
+    expect(logos).toHaveLength(4);
+    const bottoms = logos.map((l) => l.bottom);
+    expect(Math.max(...bottoms) - Math.min(...bottoms), bottoms.join(', ')).toBeLessThan(1);
+    for (const l of logos) expect(Math.abs(l.height / (logos[0].height * l.f) - 1), `${l.height} against ${logos[0].height} times ${l.f}`).toBeLessThan(0.02);
+    expect(logos.filter((l) => l.f > 1)).toHaveLength(2);
   }
 });
 

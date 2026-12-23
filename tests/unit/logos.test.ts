@@ -44,7 +44,7 @@ const css = readFileSync('src/styles/global.css', 'utf8');
 const ruleFor = (key: string) => {
   const rule = css.match(new RegExp(`(?:^|\\n)\\[data-logo='${key}'\\]\\s*\\{([^}]*)\\}`));
   const value = (name: string) => Number(rule?.[1].match(new RegExp(`--${name}:\\s*([\\d.]+)`))?.[1]);
-  return { found: Boolean(rule), r: value('r'), k: value('k') };
+  return { found: Boolean(rule), r: value('r'), k: value('k'), f: value('f'), grow: value('grow') };
 };
 
 describe('the logos', () => {
@@ -94,6 +94,18 @@ describe('the logos', () => {
       const rule = ruleFor(key);
       expect(rule.found, key).toBe(true);
       expect(rule.k, key).toBeGreaterThan(0);
+    }
+  });
+
+  it('take their share of the university row from their proportions and their size there', () => {
+    for (const key of site.universities) {
+      const { r, f, grow } = ruleFor(key);
+      // a logo drawn larger in the row (--f) has its share written out (--grow), as r times f
+      expect(Number.isNaN(f), `${key}: --f and --grow come together`).toBe(Number.isNaN(grow));
+      if (!Number.isNaN(f)) {
+        expect(f, key).toBeGreaterThan(1);
+        expect(Math.abs(grow / (r * f) - 1), `${key}: --grow ${grow}, r times f ${(r * f).toFixed(3)}`).toBeLessThan(0.001);
+      }
     }
   });
 

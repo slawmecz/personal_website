@@ -571,7 +571,7 @@ html.js .portrait {
 /* The schools' logos, in ink. Each one has its proportions (--r, width over height) and a size
    factor (--k), because a bold wordmark looks bigger than a busy emblem of the same height; the
    place where the logos stand sets the height they are measured against (--base). Side by side
-   under the graph they leave --k aside and share one height. */
+   under the graph they leave --k aside and stand on one line (see .unis-row). */
 .logo {
   display: block;
   width: calc(var(--base, 2rem) * var(--k, 1) * var(--r, 1));
@@ -600,11 +600,15 @@ html.js .portrait {
 [data-logo='snu'] {
   --r: 2.361;
   --k: 1.3;
+  --f: 1.18;
+  --grow: 2.786;
 }
 
 [data-logo='vu'] {
   --r: 4.103;
   --k: 1;
+  --f: 1.32;
+  --grow: 5.416;
 }
 
 [data-logo='fruitport'] {
@@ -630,19 +634,22 @@ html.js .portrait {
   padding: 0;
 }
 
-/* in the row each logo takes a share of the width equal to its proportions, so all four come
-   out at one height, whatever the width */
+/* In the row the logos stand on one line, and each takes a share of the width equal to its
+   proportions, so they keep their sizes to each other whatever the width. ETH's letters fill its
+   whole height; VU's letters fill three quarters of it, under the griffin, and Seoul's name sits
+   beside a taller emblem. Those two are drawn larger by --f, which brings their lettering to the
+   height of ETH's letters (measured from the files); their share, --grow, is --r times --f. */
 .unis-row {
   display: flex;
-  align-items: center;
-  gap: clamp(1.25rem, 2.2vw, 2rem);
+  align-items: flex-end;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
   margin-top: 1.6rem;
   padding-bottom: 1.6rem;
 }
 
 .unis-row li {
   position: relative;
-  flex: var(--r) 1 0px;
+  flex: var(--grow, var(--r)) 1 0px;
   min-width: 0;
 }
 
