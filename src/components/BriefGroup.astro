@@ -1,0 +1,78 @@
+---
+// One group of In brief: its title and lines (the study lines with the school's logo before
+// them), with further lines folded under it; a group marked folded is folded as a whole.
+import { logoFor, schoolSite } from '../data/logos';
+import { site } from '../data/site';
+import type { Content, Lang } from '../i18n/types';
+
+interface Props {
+  group: Content['brief'][number];
+  lang: Lang;
+  names: Content['schools'];
+  class?: string;
+}
+
+const { group, lang, names, class: cls } = Astro.props;
+// the logos of the group, one per line, when the group has them
+const logos = group.logos === 'study' ? site.study : [];
+---
+
+{
+  group.folded ? (
+    <div class:list={['brief-group', cls]}>
+      <details class="abstract more fold">
+        <summary class="mono">{group.label}</summary>
+        <ul class="brief-list">
+          {group.items.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  ) : (
+    <div class:list={['brief-group', cls]}>
+      <p class="mono">{group.label}</p>
+      <ul class="brief-list">
+        {group.items.map((line, i) => {
+          const key = logos[i];
+          if (!key) return <li>{line}</li>;
+          const logo = logoFor(key, lang);
+          return (
+            <li class="with-logo">
+              <a class="brief-logo logo-link" href={schoolSite(key, lang)} target="_blank" rel="noopener">
+                <img
+                  class="logo"
+                  data-logo={key}
+                  src={logo.src}
+                  alt={names[key]}
+                  width={Math.round(logo.width)}
+                  height={Math.round(logo.height)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <span>{line}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {group.more && (
+        <details class="abstract more">
+          <summary class="mono">{group.more.label}</summary>
+          <div class="more-parts">
+            {group.more.sections.map((part) => (
+              <div class="more-part">
+                <p class="mono">{part.title}</p>
+                <ul class="brief-list">
+                  {part.items.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  )
+}

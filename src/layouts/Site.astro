@@ -11,7 +11,7 @@ import Plot from '../components/Plot.astro';
 import Work from '../components/Work.astro';
 import EarlierWork from '../components/EarlierWork.astro';
 import Universities from '../components/Universities.astro';
-import { logoFor, schoolSite } from '../data/logos';
+import BriefGroup from '../components/BriefGroup.astro';
 import { site } from '../data/site';
 import { works } from '../data/works';
 import { languageScript, plotterFlagScript } from '../data/inline.mjs';
@@ -40,8 +40,11 @@ const portraitImage = await getImage({ src: portrait, widths: [200, 400, 600, 80
 const featured = works.filter((w) => w.featured);
 const earlier = works.filter((w) => !w.featured);
 
-// the logos of a group in In brief, one per line, when the group has them
-const briefLogos = (group: (typeof c.brief)[number]) => (group.logos === 'study' ? site.study : []);
+// In brief on a laptop: the groups in the first column, the folded ones in the second under the
+// note on how I got here, and the group with further awards across both (see .brief in the CSS)
+const briefMain = c.brief.filter((g) => !g.more && !g.folded);
+const briefWide = c.brief.filter((g) => g.more && !g.folded);
+const briefSide = c.brief.filter((g) => g.folded);
 
 const profile = {
   '@context': 'https://schema.org',
@@ -440,65 +443,11 @@ const profile = {
       <section class="brief" id="brief">
         <h2>{ui.inBrief}</h2>
         <div class="brief-groups">
-          {
-            c.brief.map((group) =>
-              group.folded ? (
-                <div class="brief-group">
-                  <details class="abstract more fold">
-                    <summary class="mono">{group.label}</summary>
-                    <ul class="brief-list">
-                      {group.items.map((line) => (
-                        <li>{line}</li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-              ) : (
-              <div class="brief-group">
-                <p class="mono">{group.label}</p>
-                <ul class="brief-list">
-                  {group.items.map((line, i) => {
-                    const key = briefLogos(group)[i];
-                    if (!key) return <li>{line}</li>;
-                    const logo = logoFor(key, lang);
-                    return (
-                      <li class="with-logo">
-                        <a class="brief-logo logo-link" href={schoolSite(key, lang)} target="_blank" rel="noopener">
-                          <img
-                            class="logo"
-                            data-logo={key}
-                            src={logo.src}
-                            alt={c.schools[key]}
-                            width={Math.round(logo.width)}
-                            height={Math.round(logo.height)}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </a>
-                        <span>{line}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {group.more && (
-                  <details class="abstract more">
-                    <summary class="mono">{group.more.label}</summary>
-                    {group.more.sections.map((part) => (
-                      <div class="more-part">
-                        <p class="mono">{part.title}</p>
-                        <ul class="brief-list">
-                          {part.items.map((line) => (
-                            <li>{line}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </details>
-                )}
-              </div>
-              ),
-            )
-          }
+          <div class="brief-main">
+            {briefMain.map((group) => <BriefGroup group={group} lang={lang} names={c.schools} />)}
+          </div>
+          {briefWide.map((group) => <BriefGroup group={group} lang={lang} names={c.schools} class="brief-wide" />)}
+          {briefSide.map((group) => <BriefGroup group={group} lang={lang} names={c.schools} class="brief-side" />)}
         </div>
         <div class="contact" id="contact">
           <div class="contact-card">

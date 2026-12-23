@@ -1283,7 +1283,8 @@ html.js .plot:not([data-state]) .pen-head {
   grid-column: 1;
 }
 
-.brief-group + .brief-group {
+.brief-group + .brief-group,
+.brief-main + .brief-group {
   margin-top: 1.8rem;
 }
 
@@ -1348,6 +1349,73 @@ html.js .plot:not([data-state]) .pen-head {
   --base: 1.75rem;
   justify-self: start;
   margin-top: 0.2rem;
+}
+
+/* On a laptop the groups of In brief stand in the first column, the folded one in the second
+   under the note on how I got here, and the awards across both columns, their lines in two
+   columns lined up with the ones above. The second row of the grid takes what the first column
+   needs beyond the contact note, so the folded group stands right under the note. A browser
+   without display: contents keeps all the groups in the first column. */
+@supports (display: contents) {
+  @media (min-width: 1100px) {
+    .brief {
+      grid-template-rows: auto 1fr auto;
+      row-gap: 0;
+    }
+
+    .brief-groups {
+      display: contents;
+    }
+
+    .brief h2 {
+      grid-row: 1;
+    }
+
+    .brief-main {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .brief .contact {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .brief .brief-side {
+      grid-column: 3;
+      grid-row: 2;
+      margin-top: 2.2rem;
+    }
+
+    .brief .brief-wide {
+      grid-column: 2 / -1;
+      grid-row: 3;
+    }
+
+    .brief-wide > .brief-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .brief-wide > .brief-list > li:nth-child(2) {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* the parts are spaced from below, so both columns start level */
+    .brief-wide .more-parts {
+      columns: 2;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+      padding-top: 1.1rem;
+    }
+
+    .brief-wide .more-part {
+      margin-top: 0;
+      padding-bottom: 1.1rem;
+      break-inside: avoid;
+    }
+  }
 }
 
 .contact,

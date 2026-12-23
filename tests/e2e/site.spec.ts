@@ -167,6 +167,41 @@ test('on a laptop the graph with the universities stands in the middle of the fi
   }
 });
 
+test('In brief on a laptop: the awards across both columns with their lines in two, volunteering folded under the note on how I got here; elsewhere one column in the order of the text', async ({ page }) => {
+  await page.goto('/');
+  const m = await page.evaluate(() => {
+    const box = (s: string | Element) => {
+      const b = (typeof s === 'string' ? document.querySelector(s)! : s).getBoundingClientRect();
+      return { l: b.left, r: b.right, t: b.top + scrollY, b: b.bottom + scrollY };
+    };
+    return {
+      laptop: matchMedia('(min-width: 1100px)').matches,
+      main: box('#brief .brief-main'),
+      wide: box('#brief .brief-wide'),
+      side: box('#brief .brief-side'),
+      contact: box('#brief .contact'),
+      aside: box('#brief .aside'),
+      groups: [...document.querySelectorAll('#brief .brief-group')].map(box),
+      lines: [...document.querySelectorAll('#brief .brief-wide > .brief-list > li')].map(box),
+    };
+  });
+  if (m.laptop) {
+    // from the left of the first column to the right of the second
+    expect(Math.abs(m.wide.l - m.main.l)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.wide.r - m.contact.r)).toBeLessThanOrEqual(1);
+    // the lines in two columns, lined up with the columns above, the first row level
+    expect(Math.abs(m.lines[1].l - m.contact.l)).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.lines[1].t - m.lines[0].t)).toBeLessThanOrEqual(1);
+    // volunteering in the second column, right under the note and above the awards
+    expect(Math.abs(m.side.l - m.contact.l)).toBeLessThanOrEqual(1);
+    expect(m.side.t).toBeGreaterThan(m.aside.b);
+    expect(m.side.t - m.aside.b).toBeLessThan(60);
+    expect(m.wide.t).toBeGreaterThanOrEqual(Math.max(m.main.b, m.side.b));
+  } else {
+    for (let i = 1; i < m.groups.length; i++) expect(m.groups[i].t, `group ${i + 1}`).toBeGreaterThan(m.groups[i - 1].b - 1);
+    expect(m.contact.t).toBeGreaterThan(m.groups[m.groups.length - 1].b);
+  }
+});
 
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');
