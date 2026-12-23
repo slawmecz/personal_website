@@ -20,7 +20,9 @@ export const nl: Content = {
   brief: [
     {
       label: 'Studie',
+      logos: 'study',
       items: [
+        'Aankomend gaststudent, ETH Zürich, februari tot juni 2027: masterscriptie in de Computer Vision and Geometry Group van prof. dr. Marc Pollefeys',
         'MSc Artificial Intelligence, Universiteit van Amsterdam, 2025 tot 2027: extracurriculair onderzoek uitgevoerd',
         'Uitwisselingssemester, Seoul National University, 2024 tot 2025: onderzoeksproject van het Honours Programme uitgevoerd',
         'BSc Artificial Intelligence, Vrije Universiteit Amsterdam, 2022 tot 2025, afgestudeerd met honours',
@@ -160,6 +162,16 @@ export const nl: Content = {
   },
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
+  universities: {
+    label: 'Universiteiten',
+    names: {
+      eth: 'ETH Zürich',
+      uva: 'Universiteit van Amsterdam',
+      snu: 'Seoul National University',
+      vu: 'Vrije Universiteit Amsterdam',
+    },
+    notes: { eth: 'Vanaf februari 2027' },
+  },
   portraitAlt: 'Portret van Slawomir Meczynski',
   researchNote: 'Onderzoeksprojecten en -functies, aan universiteiten en in labs.',
   research: {

@@ -9,6 +9,10 @@ export const site = {
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
   research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
+  // logos beside the lines of the Study group in In brief, in the order of those lines
+  study: ['eth', 'uva', 'snu', 'vu', 'fruitport', 'zse', 'psm'],
+  // the universities under the portrait graph (on phones, beside the photo), newest first
+  universities: ['eth', 'uva', 'snu', 'vu'],
   // newest first, by the month each one started, except that the short entries come before
   // freelance: in columns the long first entry spans two rows and four short ones fill them
   industry: [

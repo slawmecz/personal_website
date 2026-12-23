@@ -1,0 +1,39 @@
+---
+// The universities as a row of logos, newest first. The page has it twice: under the portrait
+// graph, and on phones beside the photo; the stylesheet shows one of the two.
+import { logoFor } from '../data/logos';
+import { site } from '../data/site';
+import type { Content, Lang } from '../i18n/types';
+
+interface Props {
+  lang: Lang;
+  text: Content['universities'];
+  class: string;
+}
+
+const { lang, text, class: cls } = Astro.props;
+---
+
+<ul class={`unis ${cls}`} aria-label={text.label}>
+  {
+    site.universities.map((key) => {
+      const logo = logoFor(key, lang);
+      const note = text.notes[key];
+      return (
+        <li>
+          <img
+            class="logo"
+            data-logo={key}
+            src={logo.src}
+            alt={text.names[key]}
+            width={Math.round(logo.width)}
+            height={Math.round(logo.height)}
+            loading="lazy"
+            decoding="async"
+          />
+          {note && <span class="unis-note mono">{note}</span>}
+        </li>
+      );
+    })
+  }
+</ul>

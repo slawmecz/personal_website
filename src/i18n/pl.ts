@@ -20,7 +20,9 @@ export const pl: Content = {
   brief: [
     {
       label: 'Studia',
+      logos: 'study',
       items: [
+        'Nadchodzący pobyt gościnny, ETH Zürich, luty do czerwca 2027: praca magisterska w Computer Vision and Geometry Group prof. dr. Marca Pollefeysa',
         'Studia magisterskie ze sztucznej inteligencji, Uniwersytet Amsterdamski, 2025 do 2027: badania naukowe prowadzone poza programem studiów',
         'Semestr wymiany, Uniwersytet Narodowy w Seulu, 2024 do 2025: zrealizowany projekt badawczy programu Honours',
         'Licencjat ze sztucznej inteligencji, Vrije Universiteit Amsterdam, 2022 do 2025, dyplom z wyróżnieniem (Honours)',
@@ -160,6 +162,16 @@ export const pl: Content = {
   },
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
+  universities: {
+    label: 'Uczelnie',
+    names: {
+      eth: 'ETH Zürich',
+      uva: 'Uniwersytet Amsterdamski',
+      snu: 'Uniwersytet Narodowy w Seulu',
+      vu: 'Vrije Universiteit Amsterdam',
+    },
+    notes: { eth: 'Od lutego 2027' },
+  },
   portraitAlt: 'Portret: Slawomir Meczynski',
   researchNote: 'Projekty i stanowiska badawcze, na uczelniach i w laboratoriach.',
   research: {

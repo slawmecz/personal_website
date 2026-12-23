@@ -551,7 +551,7 @@ html.js .portrait {
 .hero-figure svg {
   width: 100%;
   height: auto;
-  max-height: calc(100vh - var(--top-h) - 7rem);
+  max-height: calc(100vh - var(--top-h) - 12.75rem);
   display: block;
 }
 
@@ -562,6 +562,97 @@ html.js .portrait {
 .hero-figure figcaption {
   margin-top: 0.8rem;
   color: var(--muted);
+}
+
+.hero-side {
+  min-width: 0;
+}
+
+/* The schools' logos, in ink. Each one has its proportions (--r, width over height) and a size
+   factor (--k), because a bold wordmark looks bigger than a busy emblem of the same height; the
+   place where the logos stand sets the height they are measured against (--base). */
+.logo {
+  display: block;
+  width: calc(var(--base, 2rem) * var(--k, 1) * var(--r, 1));
+  max-width: 100%;
+  height: auto;
+}
+
+.logo[data-logo='eth'] {
+  --r: 5.976;
+  --k: 0.68;
+}
+
+.logo[data-logo='uva'] {
+  --r: 4.744;
+  --k: 0.94;
+}
+
+.logo[data-logo='snu'] {
+  --r: 2.361;
+  --k: 1.3;
+}
+
+.logo[data-logo='vu'] {
+  --r: 4.103;
+  --k: 1;
+}
+
+.logo[data-logo='fruitport'] {
+  --r: 0.839;
+  --k: 1.5;
+}
+
+.logo[data-logo='zse'] {
+  --r: 3.117;
+  --k: 1.3;
+}
+
+.logo[data-logo='psm'] {
+  --r: 1.066;
+  --k: 1.55;
+}
+
+/* the universities, newest first: in one row under the graph, or on phones in a column
+   beside the photo */
+.unis {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.unis-row {
+  --base: clamp(28px, 2.9vw, 37px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.6rem;
+  padding-bottom: 1.1rem;
+}
+
+.unis-row li {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.unis-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+.unis-row .unis-note {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  margin-top: 0.4rem;
+  white-space: nowrap;
+}
+
+.unis-beside {
+  display: none;
 }
 
 /* plots */
@@ -1199,6 +1290,19 @@ html.js .plot:not([data-state]) .pen-head {
   padding-top: 0;
 }
 
+/* a study line with the school's logo before it */
+.brief-list li.with-logo {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: 1.1rem;
+  align-items: start;
+}
+
+.brief-logo {
+  --base: 1.75rem;
+  padding-top: 0.2rem;
+}
+
 .contact,
 .contact-card {
   display: flex;
@@ -1566,6 +1670,12 @@ html.js .plot:not([data-state]) .pen-head {
     margin-inline: auto;
   }
 
+  .unis-row {
+    --base: clamp(24px, 4.6vw, 36px);
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
   .work {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -1790,14 +1900,43 @@ html.js .plot:not([data-state]) .pen-head {
 
 @media (max-width: 520px) {
   .hero-text {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
-      'role'
-      'name'
-      'portrait'
-      'statement'
-      'now'
-      'links';
+      'role role'
+      'name name'
+      'portrait unis'
+      'statement statement'
+      'now now'
+      'links links';
+  }
+
+  .unis-row {
+    display: none;
+  }
+
+  .unis-beside {
+    --base: 32px;
+    grid-area: unis;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .unis-beside .unis-note {
+    margin-top: 0.3rem;
+  }
+
+  .brief-list li.with-logo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .brief-logo {
+    --base: 1.6rem;
+    padding-top: 0;
   }
 
   .portrait {
@@ -1902,6 +2041,14 @@ html.js .plot:not([data-state]) .pen-head {
 
   .hero-links > * {
     margin: 0 1.5rem 0.4rem 0;
+  }
+
+  .unis-row > * + * {
+    margin-left: 1.25rem;
+  }
+
+  .unis-beside > * + * {
+    margin-top: 0.95rem;
   }
 
   .listing-head > * {

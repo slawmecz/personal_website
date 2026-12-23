@@ -19,6 +19,8 @@ export interface Content {
   now: string[];
   brief: {
     label: string;
+    // the group whose lines get logos (site.study), in the same order
+    logos?: 'study';
     items: string[];
     folded?: boolean;
     more?: { label: string; sections: { title: string; items: string[] }[] };
@@ -26,6 +28,9 @@ export interface Content {
   contactNote: string;
   aside: { label: string; text: string };
   heroCaption: string;
+  // the logos under the portrait graph: the list's name, each university's name, and a note
+  // under a logo where one is needed
+  universities: { label: string; names: Record<string, string>; notes: Record<string, string> };
   portraitAlt: string;
   researchNote: string;
   research: Record<string, { name: string; tag: string; note: string }>;

@@ -74,8 +74,16 @@ for (const p of pages) {
 
     test('has accessible images and safe outside links', async ({ page }) => {
       await page.goto(p.path);
-      for (const alt of await page.locator('img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')))) {
-        expect(alt?.trim().length).toBeGreaterThan(0);
+      // every image has a text, except the logo beside a Study line: the line names the school
+      // itself, and a screen reader would otherwise say the name twice
+      const imgs = await page.locator('img').evaluateAll((imgs) =>
+        imgs.map((i) => ({ alt: i.getAttribute('alt'), logoBesideLine: Boolean(i.closest('.brief-logo')), line: i.closest('li')?.textContent?.trim() ?? '' })),
+      );
+      expect(imgs.length).toBeGreaterThan(1);
+      for (const img of imgs) {
+        expect(img.alt, 'an image without alt').not.toBeNull();
+        if (img.logoBesideLine) expect(img.line.length, 'the line beside a logo').toBeGreaterThan(0);
+        else expect(img.alt?.trim().length).toBeGreaterThan(0);
       }
       for (const label of await page.locator('svg[role="img"]').evaluateAll((s) => s.map((x) => x.getAttribute('aria-label')))) {
         expect(label?.trim().length).toBeGreaterThan(0);
