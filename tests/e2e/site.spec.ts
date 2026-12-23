@@ -273,21 +273,41 @@ test('the menu of sections takes you anywhere', async ({ page }) => {
 test('the menu entry for contact shows its title below the top bar and frames the lines for a moment', async ({ page }) => {
   await page.goto('/');
   await page.locator('#works').scrollIntoViewIfNeeded();
+  // the moment the red frame starts is noted as it happens, with where the page stood then: on a
+  // loaded machine the frame can come and go before the page is found still
+  await page.evaluate(() => {
+    const card = document.querySelector('.contact-card')!;
+    const w = window as unknown as { framed?: { y: number; animation: string } };
+    new MutationObserver(() => {
+      if (!w.framed && card.classList.contains('arrived')) w.framed = { y: window.scrollY, animation: getComputedStyle(card).animationName };
+    }).observe(card, { attributes: true, attributeFilter: ['class'] });
+  });
   await page.locator('.burger').click();
   await page.locator('#sections a[href="#contact"]').click();
   await settled(page);
-  const [title, bar, screen] = await page.evaluate(() => {
+  const now = await page.evaluate(() => {
     const r = document.querySelector('#contact .mono')!.getBoundingClientRect();
-    return [[r.top, r.bottom], document.querySelector('.top')!.getBoundingClientRect().bottom, innerHeight];
+    return { top: r.top, bottom: r.bottom, bar: document.querySelector('.top')!.getBoundingClientRect().bottom, screen: innerHeight, y: window.scrollY };
   });
   // the title "Where to find me" is on the screen, not under the top bar
-  expect(title[0]).toBeGreaterThan(bar);
-  expect(title[1]).toBeLessThan(screen);
-  // the red frame comes once the page stands still, fades and goes
-  const card = page.locator('.contact-card');
-  await expect(card).toHaveClass(/arrived/);
-  expect(await card.evaluate((el) => getComputedStyle(el).animationName)).toBe('arrived');
-  await expect(card).not.toHaveClass(/arrived/, { timeout: 8000 });
+  expect(now.top).toBeGreaterThan(now.bar);
+  expect(now.bottom).toBeLessThan(now.screen);
+  // the red frame comes once the page stands still (where it stands now), fades and goes
+  const framed = () => page.evaluate(() => (window as unknown as { framed?: { y: number; animation: string } }).framed ?? null);
+  await expect.poll(framed).not.toBeNull();
+  const frame = (await framed())!;
+  expect(frame.animation).toBe('arrived');
+  expect(Math.abs(frame.y - now.y)).toBeLessThanOrEqual(1);
+  await expect(page.locator('.contact-card')).not.toHaveClass(/arrived/, { timeout: 8000 });
+});
+
+test('on a laptop and wider each contact address stands on one line', async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1100, 'the contact column has this width from laptops up');
+  await page.goto('/');
+  const lines = await page
+    .locator('.contact-card a')
+    .evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().height / parseFloat(getComputedStyle(a).lineHeight))));
+  expect(lines).toEqual([1, 1, 1]);
 });
 
 test('a jump from the menu lands on its section even when the fonts arrive late', async ({ page }) => {
@@ -565,20 +585,32 @@ test('the dark sections open one at a time and move the page only as much as the
       window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY - share * window.innerHeight);
       root.style.scrollBehavior = '';
     }, at);
-  // click a title and follow it, and the scroll position, through every painted frame for 1.5 s
+  // click a title and follow it, and the scroll position, through every painted frame: from the
+  // click for at least 1.5 s, then until both have stood still for 20 frames (at most 8 s). The
+  // clock starts at the click itself, which on a loaded machine can come late.
   const clickAndFollow = async (i: number) => {
     await title(i).evaluate((s) => {
-      const w = window as unknown as { track: number[][] };
+      const w = window as unknown as { track: number[][]; followed: boolean };
       w.track = [[window.scrollY, s.getBoundingClientRect().top]];
-      const t0 = performance.now();
+      w.followed = false;
+      let t0 = 0;
+      let still = 0;
+      s.addEventListener('click', () => (t0 = performance.now()), { capture: true, once: true });
       const frame = () => {
-        setTimeout(() => w.track.push([window.scrollY, s.getBoundingClientRect().top]), 0);
-        if (performance.now() - t0 < 1500) requestAnimationFrame(frame);
+        setTimeout(() => {
+          const last = w.track[w.track.length - 1];
+          const next = [window.scrollY, s.getBoundingClientRect().top];
+          still = next[0] === last[0] && next[1] === last[1] ? still + 1 : 0;
+          w.track.push(next);
+          const t = t0 ? performance.now() - t0 : 0;
+          if (t0 && ((t > 1500 && still >= 20) || t > 8000)) w.followed = true;
+          else requestAnimationFrame(frame);
+        }, 0);
       };
       requestAnimationFrame(frame);
     });
     await title(i).click();
-    await page.waitForTimeout(1800);
+    await page.waitForFunction(() => (window as unknown as { followed: boolean }).followed, null, { timeout: 15_000 });
     const track = await page.evaluate(() => (window as unknown as { track: number[][] }).track);
     const [y0, top0] = track[0];
     const [y1, top1] = track[track.length - 1];
