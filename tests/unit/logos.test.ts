@@ -9,6 +9,7 @@ import { site } from '../../src/data/site';
 // how each language names the school, so a line and its logo cannot drift apart
 const names: Record<string, RegExp> = {
   eth: /ETH Z[uü]rich/,
+  cvg: /Computer Vision and Geometry Group/,
   uva: /University of Amsterdam|Uniwersytet Amsterdamski|Universiteit van Amsterdam/,
   snu: /Seoul National University|Uniwersytet Narodowy w Seulu/,
   vu: /Vrije Universiteit Amsterdam/,
@@ -20,6 +21,7 @@ const names: Record<string, RegExp> = {
 // the files of each logo (the University of Amsterdam has an English and a Dutch one)
 const files: Record<string, string[]> = {
   eth: ['eth.svg'],
+  cvg: ['cvg.svg'],
   uva: ['uva-en.svg', 'uva-nl.svg'],
   snu: ['snu.svg'],
   vu: ['vu.svg'],
@@ -27,6 +29,9 @@ const files: Record<string, string[]> = {
   zse: ['zse.png'],
   psm: ['psm.png'],
 };
+
+// the schools of the Study lines, and the labs whose logos stand under their school's logo
+const keys = [...site.study, ...Object.values(site.labs)];
 
 const ratio = (file: string): number => {
   const path = `src/assets/logos/${file}`;
@@ -74,21 +79,22 @@ describe('the logos', () => {
   it('carry the name of their school, the text a screen reader gives the logo', () => {
     for (const lang of langs) {
       const schools = content[lang].schools;
-      expect(Object.keys(schools).sort(), lang).toEqual([...site.study].sort());
-      for (const key of site.study) expect(names[key].test(schools[key]), `${lang} ${key}: ${schools[key]}`).toBe(true);
+      expect(Object.keys(schools).sort(), lang).toEqual([...keys].sort());
+      for (const key of keys) expect(names[key].test(schools[key]), `${lang} ${key}: ${schools[key]}`).toBe(true);
     }
   });
 
   it("open the school's own website, in Dutch on the Dutch page where there is one", () => {
-    expect(Object.keys(site.schoolSites).sort()).toEqual([...site.study].sort());
+    expect(Object.keys(site.schoolSites).sort()).toEqual([...keys].sort());
     for (const key of Object.keys(site.schoolSitesDutch)) expect(site.study, `Dutch site for ${key}`).toContain(key);
     for (const href of [...Object.values(site.schoolSites), ...Object.values(site.schoolSitesDutch)]) {
       expect(href.startsWith('https://'), href).toBe(true);
     }
   });
 
-  it('have a file and a size rule for every school', () => {
-    for (const key of site.study) {
+  it('have a file and a size rule for every school and lab', () => {
+    for (const [school, lab] of Object.entries(site.labs)) expect(site.study, `${lab} stands under ${school}`).toContain(school);
+    for (const key of keys) {
       expect(files[key], key).toBeDefined();
       for (const file of files[key]) expect(existsSync(`src/assets/logos/${file}`), file).toBe(true);
       const rule = ruleFor(key);
@@ -110,7 +116,7 @@ describe('the logos', () => {
   });
 
   it('keep the proportions of their files', () => {
-    for (const key of site.study) {
+    for (const key of keys) {
       const { r } = ruleFor(key);
       for (const file of files[key]) expect(Math.abs(r / ratio(file) - 1), `${file}: --r ${r}, file ${ratio(file).toFixed(3)}`).toBeLessThan(0.002);
     }

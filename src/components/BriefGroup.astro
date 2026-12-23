@@ -36,21 +36,28 @@ const logos = group.logos === 'study' ? site.study : [];
         {group.items.map((line, i) => {
           const key = logos[i];
           if (!key) return <li>{line}</li>;
-          const logo = logoFor(key, lang);
-          return (
-            <li class="with-logo">
-              <a class="brief-logo logo-link" href={schoolSite(key, lang)} target="_blank" rel="noopener">
+          // the school's logo, and under it the logo of its lab where there is one
+          const lab = site.labs[key];
+          const links = (lab ? [key, lab] : [key]).map((k) => {
+            const logo = logoFor(k, lang);
+            return (
+              <a class="brief-logo logo-link" href={schoolSite(k, lang)} target="_blank" rel="noopener">
                 <img
                   class="logo"
-                  data-logo={key}
+                  data-logo={k}
                   src={logo.src}
-                  alt={names[key]}
+                  alt={names[k]}
                   width={Math.round(logo.width)}
                   height={Math.round(logo.height)}
                   loading="lazy"
                   decoding="async"
                 />
               </a>
+            );
+          });
+          return (
+            <li class="with-logo">
+              {lab ? <span class="brief-logos">{links}</span> : links}
               <span>{line}</span>
             </li>
           );

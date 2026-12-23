@@ -610,6 +610,12 @@ html.js .portrait {
   --grow: 5.677;
 }
 
+/* the lab under ETH in In brief, as wide as ETH's logo */
+[data-logo='cvg'] {
+  --r: 6.069;
+  --k: 0.67;
+}
+
 [data-logo='uva'] {
   --r: 4.744;
   --k: 0.94;
@@ -1349,6 +1355,17 @@ html.js .plot:not([data-state]) .pen-head {
   --base: 1.75rem;
   justify-self: start;
   margin-top: 0.2rem;
+}
+
+/* a school's logo with the logo of its lab under it */
+.brief-logos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brief-logos .brief-logo + .brief-logo {
+  margin-top: 0.8rem;
 }
 
 /* On a laptop the groups of In brief stand in the first column, the folded one in the second

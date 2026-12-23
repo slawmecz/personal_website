@@ -164,6 +164,7 @@ export const en: Content = {
     'Self-portrait as an evolving knowledge graph.',
   schools: {
     eth: 'ETH Zurich',
+    cvg: 'Computer Vision and Geometry Group, ETH Zurich',
     uva: 'University of Amsterdam',
     snu: 'Seoul National University',
     vu: 'Vrije Universiteit Amsterdam',

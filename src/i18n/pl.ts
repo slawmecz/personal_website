@@ -164,6 +164,7 @@ export const pl: Content = {
     'Autoportret jako ewoluujący graf wiedzy.',
   schools: {
     eth: 'ETH Zürich',
+    cvg: 'Computer Vision and Geometry Group, ETH Zürich',
     uva: 'Uniwersytet Amsterdamski',
     snu: 'Uniwersytet Narodowy w Seulu',
     vu: 'Vrije Universiteit Amsterdam',

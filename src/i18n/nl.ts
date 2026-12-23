@@ -164,6 +164,7 @@ export const nl: Content = {
     'Zelfportret als een evoluerende kennisgraaf.',
   schools: {
     eth: 'ETH Zürich',
+    cvg: 'Computer Vision and Geometry Group, ETH Zürich',
     uva: 'Universiteit van Amsterdam',
     snu: 'Seoul National University',
     vu: 'Vrije Universiteit Amsterdam',

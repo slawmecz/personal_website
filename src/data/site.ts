@@ -13,10 +13,13 @@ export const site = {
   study: ['eth', 'uva', 'snu', 'vu', 'fruitport', 'zse', 'psm'],
   // the universities under the portrait graph (on phones, beside the photo), newest first
   universities: ['eth', 'uva', 'snu', 'vu'],
-  // the schools' own websites, opened from their logos in a new tab; the Dutch page opens the
-  // Dutch sites of the two Amsterdam universities
+  // a lab whose logo stands under its school's logo in In brief
+  labs: { eth: 'cvg' } as Record<string, string>,
+  // the schools' and labs' own websites, opened from their logos in a new tab; the Dutch page
+  // opens the Dutch sites of the two Amsterdam universities
   schoolSites: {
     eth: 'https://ethz.ch/en.html',
+    cvg: 'https://cvg.ethz.ch/',
     uva: 'https://www.uva.nl/en',
     snu: 'https://en.snu.ac.kr',
     vu: 'https://vu.nl/en',
