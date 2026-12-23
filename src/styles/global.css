@@ -2085,6 +2085,17 @@ html.js .plot:not([data-state]) .pen-head {
     margin-top: 0;
   }
 
+  /* a lab's logo stands beside its school's, on one line */
+  .brief-logos {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .brief-logos .brief-logo + .brief-logo {
+    margin-top: 0;
+    margin-left: 1.25rem;
+  }
+
   .portrait {
     width: 150px;
     margin: 0 0 2rem 0.6rem;
