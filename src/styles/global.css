@@ -1417,6 +1417,7 @@ html.js .plot:not([data-state]) .pen-head {
 
     .brief-wide > .mono {
       text-align: center;
+      margin-bottom: 0.9rem;
     }
 
     .brief-wide > .brief-list {
