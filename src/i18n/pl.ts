@@ -245,7 +245,7 @@ export const pl: Content = {
     },
   },
   teaching: {
-    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, 2024 do 2027. W każdym kursie jedna rzecz, z którą chciałem, by studenci wyszli.',
+    intro: 'Asystent dydaktyczny na Vrije Universiteit Amsterdam, 2024 do 2027. W ostatnim roku zostałem głównym asystentem (Head TA). W każdym kursie jedna rzecz, z którą chciałem, by studenci wyszli.',
     courses: [
       { name: 'Uczenie maszynowe', text: 'Że model to zgadywanie z budżetem: co może zobaczyć, co musi zapomnieć i po czym poznać, że tylko zapamiętuje.' },
       { name: 'Struktury danych i algorytmy dla AI', text: 'Że kształt nadany danym decyduje o tym, o co można je zapytać; lista, kopiec i graf to trzy różne pytania.' },

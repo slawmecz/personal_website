@@ -245,7 +245,7 @@ export const nl: Content = {
     },
   },
   teaching: {
-    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, 2024 tot 2027. In elk vak één ding dat ik de studenten wilde meegeven.',
+    intro: 'Onderwijsassistent aan de Vrije Universiteit Amsterdam, 2024 tot 2027. In het laatste jaar werd ik Head TA. In elk vak één ding dat ik de studenten wilde meegeven.',
     courses: [
       { name: 'Machine Learning', text: 'Dat een model een gok met een budget is: wat het mag zien, wat het moet vergeten, en hoe je merkt dat het alleen uit het hoofd leert.' },
       { name: 'Data Structures and Algorithms for AI', text: 'Dat de vorm die je aan data geeft bepaalt wat je eraan kunt vragen; een lijst, een heap en een graaf zijn drie verschillende vragen.' },

@@ -245,7 +245,7 @@ export const en: Content = {
     },
   },
   teaching: {
-    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, 2024 to 2027. In each course, one thing I wanted the students to leave with.',
+    intro: 'Teaching assistant at Vrije Universiteit Amsterdam, 2024 to 2027. In the final year I became the Head TA. In each course, one thing I wanted the students to leave with.',
     courses: [
       { name: 'Machine Learning', text: 'That a model is a guess with a budget: what it may see, what it must forget, and how to tell when it is only memorising.' },
       { name: 'Data Structures and Algorithms for AI', text: 'That the shape you give to data decides what you can ask of it; a list, a heap and a graph are three different questions.' },
