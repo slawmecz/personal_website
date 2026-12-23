@@ -682,14 +682,6 @@ html.js .portrait {
   display: none;
 }
 
-/* On a short laptop screen the text runs past the first screen, and a graph centred against
-   it would leave the university row on the edge of the screen: there it starts at the top. */
-@media (min-width: 1100px) and (max-height: 820px) {
-  .hero-side {
-    align-self: start;
-  }
-}
-
 /* plots */
 
 .plot svg {
