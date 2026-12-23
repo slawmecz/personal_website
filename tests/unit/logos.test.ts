@@ -42,7 +42,7 @@ const ratio = (file: string): number => {
 
 const css = readFileSync('src/styles/global.css', 'utf8');
 const ruleFor = (key: string) => {
-  const rule = css.match(new RegExp(`\\.logo\\[data-logo='${key}'\\]\\s*\\{([^}]*)\\}`));
+  const rule = css.match(new RegExp(`(?:^|\\n)\\[data-logo='${key}'\\]\\s*\\{([^}]*)\\}`));
   const value = (name: string) => Number(rule?.[1].match(new RegExp(`--${name}:\\s*([\\d.]+)`))?.[1]);
   return { found: Boolean(rule), r: value('r'), k: value('k') };
 };
@@ -67,10 +67,23 @@ describe('the logos', () => {
     expect(site.universities).toEqual(['eth', 'uva', 'snu', 'vu']);
     expect(site.study.slice(0, site.universities.length)).toEqual(site.universities);
     for (const lang of langs) {
-      const u = content[lang].universities;
-      expect(Object.keys(u.names).sort(), lang).toEqual([...site.universities].sort());
-      for (const key of site.universities) expect(names[key].test(u.names[key]), `${lang} ${key}`).toBe(true);
-      for (const key of Object.keys(u.notes)) expect(site.universities, `${lang} note for ${key}`).toContain(key);
+      for (const key of Object.keys(content[lang].universities.notes)) expect(site.universities, `${lang} note for ${key}`).toContain(key);
+    }
+  });
+
+  it('carry the name of their school, the text a screen reader gives the logo', () => {
+    for (const lang of langs) {
+      const schools = content[lang].schools;
+      expect(Object.keys(schools).sort(), lang).toEqual([...site.study].sort());
+      for (const key of site.study) expect(names[key].test(schools[key]), `${lang} ${key}: ${schools[key]}`).toBe(true);
+    }
+  });
+
+  it("open the school's own website, in Dutch on the Dutch page where there is one", () => {
+    expect(Object.keys(site.schoolSites).sort()).toEqual([...site.study].sort());
+    for (const key of Object.keys(site.schoolSitesDutch)) expect(site.study, `Dutch site for ${key}`).toContain(key);
+    for (const href of [...Object.values(site.schoolSites), ...Object.values(site.schoolSitesDutch)]) {
+      expect(href.startsWith('https://'), href).toBe(true);
     }
   });
 

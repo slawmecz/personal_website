@@ -11,7 +11,7 @@ import Plot from '../components/Plot.astro';
 import Work from '../components/Work.astro';
 import EarlierWork from '../components/EarlierWork.astro';
 import Universities from '../components/Universities.astro';
-import { logoFor } from '../data/logos';
+import { logoFor, schoolSite } from '../data/logos';
 import { site } from '../data/site';
 import { works } from '../data/works';
 import { languageScript, plotterFlagScript } from '../data/inline.mjs';
@@ -230,7 +230,7 @@ const profile = {
               <path d="M8 0v4M8 12v4M0 8h4M12 8h4"></path>
             </svg>
           </div>
-          <Universities lang={lang} text={c.universities} class="unis-beside" />
+          <Universities lang={lang} text={c.universities} names={c.schools} class="unis-beside" />
           <div class="now">
             <ul>
               {c.now.map((line) => <li>{line}</li>)}
@@ -248,7 +248,7 @@ const profile = {
             <Plot name="hero" variant="tall" seed={48213} lang={lang} label={c.heroCaption} class="tall" />
             <figcaption class="mono">{c.heroCaption}</figcaption>
           </figure>
-          <Universities lang={lang} text={c.universities} class="unis-row" />
+          <Universities lang={lang} text={c.universities} names={c.schools} class="unis-row" />
         </div>
       </section>
 
@@ -463,18 +463,18 @@ const profile = {
                     const logo = logoFor(key, lang);
                     return (
                       <li class="with-logo">
-                        <span class="brief-logo">
+                        <a class="brief-logo logo-link" href={schoolSite(key, lang)} target="_blank" rel="noopener">
                           <img
                             class="logo"
                             data-logo={key}
                             src={logo.src}
-                            alt=""
+                            alt={c.schools[key]}
                             width={Math.round(logo.width)}
                             height={Math.round(logo.height)}
                             loading="lazy"
                             decoding="async"
                           />
-                        </span>
+                        </a>
                         <span>{line}</span>
                       </li>
                     );

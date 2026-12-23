@@ -162,14 +162,17 @@ export const nl: Content = {
   },
   heroCaption:
     'Zelfportret als een evoluerende kennisgraaf.',
+  schools: {
+    eth: 'ETH Zürich',
+    uva: 'Universiteit van Amsterdam',
+    snu: 'Seoul National University',
+    vu: 'Vrije Universiteit Amsterdam',
+    fruitport: 'Fruitport High School',
+    zse: 'Technische school nr. 4, Boleslawiec',
+    psm: 'Staatsmuziekschool, Boleslawiec',
+  },
   universities: {
     label: 'Universiteiten',
-    names: {
-      eth: 'ETH Zürich',
-      uva: 'Universiteit van Amsterdam',
-      snu: 'Seoul National University',
-      vu: 'Vrije Universiteit Amsterdam',
-    },
     notes: { eth: 'Vanaf februari 2027' },
   },
   portraitAlt: 'Portret van Slawomir Meczynski',

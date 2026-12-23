@@ -162,14 +162,17 @@ export const en: Content = {
   },
   heroCaption:
     'Self-portrait as an evolving knowledge graph.',
+  schools: {
+    eth: 'ETH Zurich',
+    uva: 'University of Amsterdam',
+    snu: 'Seoul National University',
+    vu: 'Vrije Universiteit Amsterdam',
+    fruitport: 'Fruitport High School',
+    zse: 'Technical School no. 4, Boleslawiec',
+    psm: 'State Music School, Boleslawiec',
+  },
   universities: {
     label: 'Universities',
-    names: {
-      eth: 'ETH Zurich',
-      uva: 'University of Amsterdam',
-      snu: 'Seoul National University',
-      vu: 'Vrije Universiteit Amsterdam',
-    },
     notes: { eth: 'From February 2027' },
   },
   portraitAlt: 'Portrait of Slawomir Meczynski',

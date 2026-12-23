@@ -74,16 +74,8 @@ for (const p of pages) {
 
     test('has accessible images and safe outside links', async ({ page }) => {
       await page.goto(p.path);
-      // every image has a text, except the logo beside a Study line: the line names the school
-      // itself, and a screen reader would otherwise say the name twice
-      const imgs = await page.locator('img').evaluateAll((imgs) =>
-        imgs.map((i) => ({ alt: i.getAttribute('alt'), logoBesideLine: Boolean(i.closest('.brief-logo')), line: i.closest('li')?.textContent?.trim() ?? '' })),
-      );
-      expect(imgs.length).toBeGreaterThan(1);
-      for (const img of imgs) {
-        expect(img.alt, 'an image without alt').not.toBeNull();
-        if (img.logoBesideLine) expect(img.line.length, 'the line beside a logo').toBeGreaterThan(0);
-        else expect(img.alt?.trim().length).toBeGreaterThan(0);
+      for (const alt of await page.locator('img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt')))) {
+        expect(alt?.trim().length).toBeGreaterThan(0);
       }
       for (const label of await page.locator('svg[role="img"]').evaluateAll((s) => s.map((x) => x.getAttribute('aria-label')))) {
         expect(label?.trim().length).toBeGreaterThan(0);
@@ -98,6 +90,29 @@ for (const p of pages) {
     });
   });
 }
+
+test('every school logo opens its website in a new tab, and the universities side by side are one height', async ({ page }) => {
+  await page.goto('/');
+  // seven in In brief, and the four universities in both of their places
+  const links = await page.locator('a.logo-link').evaluateAll((as) =>
+    as.map((a) => ({ href: a.getAttribute('href') ?? '', target: a.getAttribute('target'), name: a.querySelector('img')?.getAttribute('alt') ?? '' })),
+  );
+  expect(links).toHaveLength(15);
+  for (const l of links) {
+    expect(l.href, l.name).toMatch(/^https:\/\//);
+    expect(l.target, l.name).toBe('_blank');
+    expect(l.name.trim().length).toBeGreaterThan(0);
+  }
+  const row = page.locator('.unis-row');
+  // on phones the universities stand in a column beside the photo instead
+  if (await row.isVisible()) {
+    await row.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.unis-row img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
+    const heights = await row.locator('img').evaluateAll((imgs) => imgs.map((i) => i.getBoundingClientRect().height));
+    expect(heights).toHaveLength(4);
+    expect(Math.max(...heights) - Math.min(...heights), heights.join(', ')).toBeLessThan(1);
+  }
+});
 
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');

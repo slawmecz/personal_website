@@ -10,6 +10,7 @@
 //   ZSE Boleslawiec (Technical School no. 4): the official logo from zse.boleslawiec.pl
 //   State Music School Boleslawiec: its logo on gov.pl
 import type { Lang } from '../i18n/types';
+import { site } from './site';
 import eth from '../assets/logos/eth.svg';
 import uvaEn from '../assets/logos/uva-en.svg';
 import uvaNl from '../assets/logos/uva-nl.svg';
@@ -31,3 +32,6 @@ export const logoKeys = Object.keys(files);
 
 // the University of Amsterdam writes its name in Dutch on the Dutch page
 export const logoFor = (key: string, lang: Lang): Logo => (key === 'uva' && lang === 'nl' ? uvaNl : files[key]);
+
+// the website a logo opens: the school's Dutch site on the Dutch page, where it has one
+export const schoolSite = (key: string, lang: Lang): string => (lang === 'nl' && site.schoolSitesDutch[key]) || site.schoolSites[key];

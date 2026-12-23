@@ -28,9 +28,11 @@ export interface Content {
   contactNote: string;
   aside: { label: string; text: string };
   heroCaption: string;
-  // the logos under the portrait graph: the list's name, each university's name, and a note
-  // under a logo where one is needed
-  universities: { label: string; names: Record<string, string>; notes: Record<string, string> };
+  // the name of every school with a logo (site.study), the text of its logo and its link
+  schools: Record<string, string>;
+  // the logos under the portrait graph: the list's name, and a note under a logo where one
+  // is needed
+  universities: { label: string; notes: Record<string, string> };
   portraitAlt: string;
   researchNote: string;
   research: Record<string, { name: string; tag: string; note: string }>;

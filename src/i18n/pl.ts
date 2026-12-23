@@ -162,14 +162,17 @@ export const pl: Content = {
   },
   heroCaption:
     'Autoportret jako ewoluujący graf wiedzy.',
+  schools: {
+    eth: 'ETH Zürich',
+    uva: 'Uniwersytet Amsterdamski',
+    snu: 'Uniwersytet Narodowy w Seulu',
+    vu: 'Vrije Universiteit Amsterdam',
+    fruitport: 'Fruitport High School',
+    zse: 'Technikum nr 4, Bolesławiec',
+    psm: 'Państwowa Szkoła Muzyczna, Bolesławiec',
+  },
   universities: {
     label: 'Uczelnie',
-    names: {
-      eth: 'ETH Zürich',
-      uva: 'Uniwersytet Amsterdamski',
-      snu: 'Uniwersytet Narodowy w Seulu',
-      vu: 'Vrije Universiteit Amsterdam',
-    },
     notes: { eth: 'Od lutego 2027' },
   },
   portraitAlt: 'Portret: Slawomir Meczynski',
