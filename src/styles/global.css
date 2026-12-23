@@ -1392,6 +1392,10 @@ html.js .plot:not([data-state]) .pen-head {
       grid-row: 3;
     }
 
+    .brief-wide > .mono {
+      text-align: center;
+    }
+
     .brief-wide > .brief-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));

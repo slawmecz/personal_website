@@ -45,6 +45,7 @@ export const en: Content = {
         'Scholarship of the Prime Minister of Poland for academic achievement, 2019 and 2021',
         'FLEX scholarship of the US Department of State for a school year in the US, 2019 to 2020 (2.5% acceptance)',
         'Civic Education Workshop in Washington, DC, 2020: a selective week for students from around the world, funded by the US Department of State',
+        'Award of the Michigan Legislature in recognition of outstanding achievement, 2020',
         'Finalist of the Polish Innovations Olympiad, 2022',
         'Scholarships of the Executive of Boleslawiec County for achievement in education, 2019 and 2020, and of the Mayor of Boleslawiec for sport, 2015',
       ],
@@ -54,7 +55,6 @@ export const en: Content = {
           {
             title: 'In the United States',
             items: [
-              'Award of the Michigan Legislature in recognition of outstanding achievement, 2020',
               'Certificate of Distinguished Achievement in International Understanding, ASSE International Student Exchange Programs, 2020',
               'Honor Roll, magna cum laude, Fruitport High School, 2020',
               'Best final rating at the Solo and Ensemble Festival of the Michigan School Band and Orchestra Association, 2019',

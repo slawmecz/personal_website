@@ -45,6 +45,7 @@ export const nl: Content = {
         'Beurs van de premier van Polen voor studieresultaten, 2019 en 2021',
         'FLEX-beurs van het Amerikaanse ministerie van Buitenlandse Zaken voor een schooljaar in de VS, 2019 tot 2020 (2,5% toegelaten)',
         'Civic Education Workshop in Washington, DC, 2020: een selectieve week voor scholieren uit de hele wereld, gefinancierd door het Amerikaanse ministerie van Buitenlandse Zaken',
+        'Prijs van het parlement van Michigan voor uitzonderlijke prestaties, 2020',
         'Finalist van de Poolse Innovatie-olympiade, 2022',
         'Beurzen van de districtsbestuurder van Boleslawiec voor studieresultaten, 2019 en 2020, en van de burgemeester van Boleslawiec voor sport, 2015',
       ],
@@ -54,7 +55,6 @@ export const nl: Content = {
           {
             title: 'In de Verenigde Staten',
             items: [
-              'Prijs van het parlement van Michigan voor uitzonderlijke prestaties, 2020',
               'Certificate of Distinguished Achievement in International Understanding, ASSE International Student Exchange Programs, 2020',
               'Honor Roll, magna cum laude, Fruitport High School, 2020',
               'Hoogste eindbeoordeling op het Solo and Ensemble Festival van de Michigan School Band and Orchestra Association, 2019',

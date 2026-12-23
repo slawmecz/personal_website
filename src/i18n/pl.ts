@@ -45,6 +45,7 @@ export const pl: Content = {
         'Stypendium Prezesa Rady Ministrów za wyniki w nauce, 2019 i 2021',
         'Stypendium FLEX Departamentu Stanu USA na rok nauki w USA, 2019 do 2020 (2,5% przyjętych)',
         'Civic Education Workshop w Waszyngtonie, 2020: tydzień dla wybranych uczniów z całego świata, finansowany przez Departament Stanu USA',
+        'Nagroda legislatury stanu Michigan za wybitne osiągnięcia, 2020',
         'Finalista Olimpiady Innowacji, 2022',
         'Stypendia Starosty Bolesławieckiego za osiągnięcia w nauce, 2019 i 2020, oraz Prezydenta Bolesławca za osiągnięcia sportowe, 2015',
       ],
@@ -54,7 +55,6 @@ export const pl: Content = {
           {
             title: 'W Stanach Zjednoczonych',
             items: [
-              'Nagroda legislatury stanu Michigan za wybitne osiągnięcia, 2020',
               'Certificate of Distinguished Achievement in International Understanding, ASSE International Student Exchange Programs, 2020',
               'Honor Roll, magna cum laude, Fruitport High School, 2020',
               'Najwyższa ocena końcowa na festiwalu solistów i zespołów Michigan School Band and Orchestra Association, 2019',
