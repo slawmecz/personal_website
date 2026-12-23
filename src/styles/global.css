@@ -1365,7 +1365,7 @@ html.js .plot:not([data-state]) .pen-head {
 }
 
 .brief-logos .brief-logo + .brief-logo {
-  margin-top: 0.8rem;
+  margin-top: 1.2rem;
 }
 
 /* On a laptop the groups of In brief stand in the first column, the folded one in the second
