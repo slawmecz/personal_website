@@ -108,12 +108,17 @@ test('every school logo opens its website in a new tab, and the universities sid
   if (await row.isVisible()) {
     await row.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('.unis-row img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
-    // one bottom line; each logo as tall as the first (ETH) times its size in the row (--f, else 1)
+    // one bottom line (a logo that hangs below it by --drop of its height counted back onto it);
+    // each logo as tall as the first (ETH) times its size in the row (--f, else 1)
     const logos = await row.locator('img').evaluateAll((imgs) =>
-      imgs.map((i) => ({ bottom: i.getBoundingClientRect().bottom, height: i.getBoundingClientRect().height, f: Number(getComputedStyle(i).getPropertyValue('--f')) || 1 })),
+      imgs.map((i) => {
+        const box = i.getBoundingClientRect();
+        const style = getComputedStyle(i);
+        return { bottom: box.bottom, height: box.height, f: Number(style.getPropertyValue('--f')) || 1, drop: parseFloat(style.getPropertyValue('--drop')) || 0 };
+      }),
     );
     expect(logos).toHaveLength(4);
-    const bottoms = logos.map((l) => l.bottom);
+    const bottoms = logos.map((l) => l.bottom - (l.drop / 100) * l.height);
     expect(Math.max(...bottoms) - Math.min(...bottoms), bottoms.join(', ')).toBeLessThan(1);
     for (const l of logos) expect(Math.abs(l.height / (logos[0].height * l.f) - 1), `${l.height} against ${logos[0].height} times ${l.f}`).toBeLessThan(0.02);
     expect(logos.filter((l) => l.f > 1)).toHaveLength(2);

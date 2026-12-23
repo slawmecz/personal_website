@@ -600,8 +600,9 @@ html.js .portrait {
 [data-logo='snu'] {
   --r: 2.361;
   --k: 1.3;
-  --f: 1.18;
-  --grow: 2.786;
+  --f: 1.36;
+  --grow: 3.211;
+  --drop: 6.6%;
 }
 
 [data-logo='vu'] {
@@ -637,8 +638,10 @@ html.js .portrait {
 /* In the row the logos stand on one line, and each takes a share of the width equal to its
    proportions, so they keep their sizes to each other whatever the width. ETH's letters fill its
    whole height; VU's letters fill three quarters of it, under the griffin, and Seoul's name sits
-   beside a taller emblem. Those two are drawn larger by --f, which brings their lettering to the
-   height of ETH's letters (measured from the files); their share, --grow, is --r times --f. */
+   beside a taller emblem. Those two are drawn larger by --f: VU so that its letters are as tall
+   as ETH's (measured from the files), Seoul a little more than its name needs, and Seoul hangs
+   below the line by --drop of its height, so it reaches past the others at the top and the
+   bottom alike. Their share, --grow, is --r times --f. */
 .unis-row {
   display: flex;
   align-items: flex-end;
@@ -651,6 +654,10 @@ html.js .portrait {
   position: relative;
   flex: var(--grow, var(--r)) 1 0px;
   min-width: 0;
+}
+
+.unis-row li[data-logo='snu'] {
+  transform: translateY(var(--drop));
 }
 
 .unis-row .logo {
@@ -1951,6 +1958,8 @@ html.js .plot:not([data-state]) .pen-head {
     align-items: flex-start;
     gap: 0.95rem;
     margin-bottom: 2rem;
+    /* some air between the photo's frame and the logos */
+    margin-left: clamp(0.5rem, 3vw, 1rem);
   }
 
   .unis-beside .unis-note {
