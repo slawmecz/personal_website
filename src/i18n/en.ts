@@ -166,6 +166,7 @@ export const en: Content = {
     eth: 'ETH Zurich',
     cvg: 'Computer Vision and Geometry Group, ETH Zurich',
     uva: 'University of Amsterdam',
+    cvlab: 'Computer Vision Lab, University of Amsterdam',
     snu: 'Seoul National University',
     vu: 'Vrije Universiteit Amsterdam',
     fruitport: 'Fruitport High School',

@@ -621,6 +621,13 @@ html.js .portrait {
   --k: 0.94;
 }
 
+/* the lab under the University of Amsterdam in In brief, a little narrower than the
+   university's logo */
+[data-logo='cvlab'] {
+  --r: 2.974;
+  --k: 1.3;
+}
+
 [data-logo='snu'] {
   --r: 2.361;
   --k: 1.3;

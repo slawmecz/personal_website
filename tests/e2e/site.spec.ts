@@ -93,11 +93,11 @@ for (const p of pages) {
 
 test('every school logo opens its website in a new tab, and the universities side by side stand on one line at their sizes', async ({ page }) => {
   await page.goto('/');
-  // seven in In brief and the lab under ETH there, and the four universities in both of their places
+  // seven in In brief and the labs under ETH and UvA there, and the four universities in both of their places
   const links = await page.locator('a.logo-link').evaluateAll((as) =>
     as.map((a) => ({ href: a.getAttribute('href') ?? '', target: a.getAttribute('target'), name: a.querySelector('img')?.getAttribute('alt') ?? '' })),
   );
-  expect(links).toHaveLength(16);
+  expect(links).toHaveLength(17);
   for (const l of links) {
     expect(l.href, l.name).toMatch(/^https:\/\//);
     expect(l.target, l.name).toBe('_blank');

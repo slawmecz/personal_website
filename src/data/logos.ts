@@ -3,6 +3,8 @@
 //   ETH Zurich: the logo in the header of ethz.ch
 //   Computer Vision and Geometry Group, ETH Zurich: the black logo of cvg.ethz.ch
 //   University of Amsterdam: the logo set of uva.nl, in English and in Dutch
+//   Computer Vision Lab, University of Amsterdam: the logo on ivi.fnwi.uva.nl/cv, its colours
+//     turned into tones of ink by their lightness
 //   Seoul National University: the emblem with the English name beside it, laid out as in the
 //     header of en.snu.ac.kr (the emblem from a vector copy checked against the image on SNU's
 //     own logo page, the words from SNU's logotype)
@@ -16,6 +18,7 @@ import eth from '../assets/logos/eth.svg';
 import cvg from '../assets/logos/cvg.svg';
 import uvaEn from '../assets/logos/uva-en.svg';
 import uvaNl from '../assets/logos/uva-nl.svg';
+import cvlab from '../assets/logos/cvlab.png';
 import snu from '../assets/logos/snu.svg';
 import vu from '../assets/logos/vu.svg';
 import fruitport from '../assets/logos/fruitport.png';
@@ -28,7 +31,7 @@ export interface Logo {
   height: number;
 }
 
-const files: Record<string, Logo> = { eth, cvg, uva: uvaEn, snu, vu, fruitport, zse, psm };
+const files: Record<string, Logo> = { eth, cvg, uva: uvaEn, cvlab, snu, vu, fruitport, zse, psm };
 
 export const logoKeys = Object.keys(files);
 
