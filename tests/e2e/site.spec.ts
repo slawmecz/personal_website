@@ -125,6 +125,44 @@ test('every school logo opens its website in a new tab, and the universities sid
   }
 });
 
+test('on a laptop the graph with the universities stands in the middle of the first screen, and on a phone the universities beside the photo stand at the right edge', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => [...document.querySelectorAll('.unis img')].filter((i) => (i as HTMLImageElement).getClientRects().length).every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
+  if (await page.evaluate(() => matchMedia('(min-width: 1100px)').matches)) {
+    const m = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const readout = document.querySelector('.readout')!;
+      const corner = getComputedStyle(readout).display === 'none' ? null : readout.getBoundingClientRect();
+      const logos = [...document.querySelectorAll('.unis-row img')].map((i) => i.getBoundingClientRect());
+      return {
+        top: box('.top').bottom,
+        figure: box('.hero-figure').top,
+        row: box('.unis-row').bottom,
+        pad: parseFloat(getComputedStyle(document.querySelector('.hero')!).paddingTop),
+        height: innerHeight,
+        covered: corner ? logos.filter((b) => b.right > corner.left && b.bottom > corner.top).length : 0,
+      };
+    });
+    const above = m.figure - m.top;
+    const below = m.height - m.row;
+    // the graph, its caption and the row fit on the first screen: as much space above as below;
+    // on a window too short for them they start at the top
+    if (m.row - m.figure <= m.height - m.top - 2 * m.pad) expect(Math.abs(above - below), `${above} above, ${below} below`).toBeLessThanOrEqual(2);
+    else expect(Math.abs(above - m.pad), `${above} above`).toBeLessThanOrEqual(2);
+    expect(m.covered, 'logos under the corner readout').toBe(0);
+  }
+  if (await page.locator('.unis-beside').isVisible()) {
+    const m = await page.evaluate(() => {
+      const portrait = document.querySelector('.portrait')!;
+      const frame = Math.max(portrait.getBoundingClientRect().right, ...[...portrait.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+      const logos = [...document.querySelectorAll('.unis-beside img')].map((i) => i.getBoundingClientRect());
+      return { frame, left: Math.min(...logos.map((b) => b.left)), right: Math.max(...logos.map((b) => b.right)), edge: document.querySelector('.hero-text')!.getBoundingClientRect().right };
+    });
+    expect(m.left - m.frame, 'air between the photo and the logos').toBeGreaterThanOrEqual(12);
+    expect(Math.abs(m.edge - m.right), 'the logos end at the right edge of the text').toBeLessThanOrEqual(1);
+  }
+});
+
 test('menu links reach their sections', async ({ page }) => {
   await page.goto('/');
   // Contact is only in the menu of sections; the top row has no link to it

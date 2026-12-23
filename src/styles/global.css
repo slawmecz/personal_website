@@ -568,6 +568,22 @@ html.js .portrait {
   min-width: 0;
 }
 
+/* On a laptop the graph with the universities under it stands in the middle of the first
+   screen, between the top line and the bottom of the window, also when the text beside it runs
+   on below the screen: its box is the first screen less the padding of the hero. A browser
+   without clamp() keeps it centred against the text. */
+@supports (min-height: clamp(1px, 1vh, 2px)) {
+  @media (min-width: 1100px) {
+    .hero-side {
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - var(--top-h) - 2 * clamp(1.5rem, 3vh, 3rem));
+    }
+  }
+}
+
 /* The schools' logos, in ink. Each one has its proportions (--r, width over height) and a size
    factor (--k), because a bold wordmark looks bigger than a busy emblem of the same height; the
    place where the logos stand sets the height they are measured against (--base). Side by side
@@ -1941,16 +1957,18 @@ html.js .plot:not([data-state]) .pen-head {
     display: none;
   }
 
+  /* The logos stand at the right edge of the text, as far from the photo as the phone allows;
+     on the narrowest phones they fill the space and keep some air from the photo's frame. */
   .unis-beside {
     --base: 32px;
     grid-area: unis;
     align-self: center;
+    justify-self: end;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.95rem;
     margin-bottom: 2rem;
-    /* some air between the photo's frame and the logos */
     margin-left: clamp(0.5rem, 3vw, 1rem);
   }
 
