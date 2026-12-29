@@ -6,16 +6,16 @@ import { describe, expect, it } from 'vitest';
 import { counterEndpoint, counterOrigin } from '../../src/data/counter.mjs';
 import { languageScript } from '../../src/data/inline.mjs';
 
-type Visit = { languages: string[]; referrer?: string; search?: string; session?: Record<string, string> };
+type Visit = { languages: string[]; referrer?: string; search?: string; session?: Record<string, string>; agent?: string };
 
 // runs the language script of one page in a small stand-in for a browser
-function open(page: 'en' | 'pl' | 'nl', { languages, referrer = '', search = '', session = {} }: Visit) {
+function open(page: 'en' | 'pl' | 'nl', { languages, referrer = '', search = '', session = {}, agent = 'Mozilla/5.0' }: Visit) {
   const store = new Map(Object.entries(session));
   const moves: string[] = [];
   const window: { goatcounter?: Record<string, unknown> } = {};
   runInNewContext(languageScript(page), {
     window,
-    navigator: { userAgent: 'Mozilla/5.0', languages },
+    navigator: { userAgent: agent, languages },
     localStorage: { getItem: () => null },
     sessionStorage: {
       getItem: (k: string) => (store.has(k) ? store.get(k) : null),
@@ -59,6 +59,27 @@ describe('the language script and the visit counter', () => {
     const stays = open('en', { languages: ['en-GB'], referrer: 'https://www.google.com/' });
     expect(stays.moves).toEqual([]);
     expect(stays.counter).toEqual({});
+  });
+
+  it('never moves a search engine, nor a tool that tests the page for one', () => {
+    // as they name themselves; the two tools of Google name no "bot"
+    const readers = [
+      'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+      'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+      'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)',
+      'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; GoogleOther)',
+      'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)',
+      'DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)',
+    ];
+    for (const agent of readers) {
+      // a reader whose first language is English, on the Polish and the Dutch page, and the reverse
+      expect(open('pl', { languages: ['en-US'], agent }).moves, agent).toEqual([]);
+      expect(open('nl', { languages: ['en-US'], agent }).moves, agent).toEqual([]);
+      expect(open('en', { languages: ['pl-PL'], agent }).moves, agent).toEqual([]);
+    }
+    // a person with the same languages is moved
+    expect(open('pl', { languages: ['en-US'] }).moves).toEqual(['/']);
   });
 });
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { labelProblems, plotStates, scrollThrough } from './helpers';
+import { labelProblems, plotStates, runTogether, scrollThrough } from './helpers';
 
 const pages = [
   { path: '/', lang: 'en' },
@@ -57,7 +57,8 @@ for (const p of pages) {
       await page.goto(p.path);
       const head = page.locator('head');
       await expect(page).toHaveTitle(/Slawomir Meczynski/);
-      await expect(head.locator('meta[name="description"]')).toHaveAttribute('content', /.{60,}/);
+      // long enough to say something, short enough to be shown whole in a result
+      await expect(head.locator('meta[name="description"]')).toHaveAttribute('content', /^Slawomir Meczynski .{90,141}$/);
       await expect(head.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`https://slawek.page${p.path}$`));
       await expect(head.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
       await expect(head.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://slawek.page/og.jpg');
@@ -70,6 +71,20 @@ for (const p of pages) {
       expect(profile['@type']).toBe('ProfilePage');
       expect(profile.mainEntity['@type']).toBe('Person');
       expect(profile.mainEntity.sameAs).toContain('https://github.com/slawmecz');
+      // every work it lists has its place on the page
+      expect(profile.hasPart.length).toBeGreaterThan(5);
+      for (const part of profile.hasPart) {
+        expect(part.url.startsWith(`https://slawek.page${p.path}#`), part.url).toBe(true);
+        await expect(page.locator(`[id="${new URL(part.url).hash.slice(1)}"]`)).toHaveCount(1);
+      }
+      // the second block names the site, for the name above a search result
+      const website = JSON.parse(data[1]);
+      expect(website['@type']).toBe('WebSite');
+      expect(website.name).toBe('Slawomir Meczynski');
+      expect(website.url).toBe('https://slawek.page/');
+      // read without the style sheet, the name is two words and no two elements run together
+      expect(await page.locator('h1').evaluate((h) => h.textContent)).toMatch(/^\s*Slawomir\s+Meczynski\s*$/);
+      expect(await runTogether(page, p.path)).toEqual([]);
     });
 
     test('has accessible images and safe outside links', async ({ page }) => {

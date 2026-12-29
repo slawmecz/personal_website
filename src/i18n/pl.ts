@@ -3,9 +3,10 @@ import type { Content } from './types';
 export const pl: Content = {
   lang: 'pl',
   langName: 'Polski',
-  title: 'Slawomir Meczynski, badacz sztucznej inteligencji',
+  title: 'Slawomir Meczynski, badacz AI: embodied AI, rekonstrukcja 3D',
   description:
-    'Slawomir Meczynski prowadzi badania nad sztuczną inteligencją na Uniwersytecie Amsterdamskim: destylacja wiedzy, symetria w sieciach neuronowych, agenci sterujący robotami, rekonstrukcja 3D i bezpieczniejsze dane treningowe.',
+    'Slawomir Meczynski prowadzi badania nad AI na Uniwersytecie Amsterdamskim, w 2027 na ETH Zürich, oraz w branży: embodied AI, rekonstrukcja 3D, agenci LLM.',
+  cardAlt: 'Slawomir Meczynski, badacz sztucznej inteligencji',
   jobTitle: 'Badacz sztucznej inteligencji',
   role: 'Badacz, sztuczna inteligencja',
   statement: [

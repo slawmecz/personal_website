@@ -14,6 +14,7 @@ import Universities from '../components/Universities.astro';
 import BriefGroup from '../components/BriefGroup.astro';
 import { site } from '../data/site';
 import { works } from '../data/works';
+import { jsonLd, structuredData } from '../data/structured';
 import { languageScript, plotterFlagScript } from '../data/inline.mjs';
 import { counterEndpoint } from '../data/counter.mjs';
 import { content, langs, langPath } from '../i18n';
@@ -47,60 +48,13 @@ const briefMain = c.brief.filter((g) => !g.more && !g.folded);
 const briefWide = c.brief.filter((g) => g.more && !g.folded);
 const briefSide = c.brief.filter((g) => g.folded);
 
-const profile = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
+// what search engines read about the page and the person (src/data/structured.ts)
+const structured = structuredData(lang, {
   url: pageUrl.href,
-  name: c.title,
-  inLanguage: lang,
-  dateModified: new Date().toISOString().slice(0, 10),
-  mainEntity: {
-    '@type': 'Person',
-    '@id': 'https://slawek.page/#person',
-    name: site.name,
-    alternateName: ['Slawomir Andrzej Meczynski', 'Slawek Meczynski'],
-    givenName: site.first,
-    familyName: site.last,
-    url: 'https://slawek.page/',
-    image: new URL(portrait.src, Astro.site).href,
-    email: `mailto:${site.email}`,
-    jobTitle: c.jobTitle,
-    description: c.description,
-    address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
-    sameAs: [site.github, site.linkedin],
-    worksFor: { '@type': 'Organization', name: 'Genosen', url: 'https://genosen.ai' },
-    affiliation: [
-      { '@type': 'CollegeOrUniversity', name: 'University of Amsterdam', url: 'https://www.uva.nl' },
-      { '@type': 'CollegeOrUniversity', name: 'Vrije Universiteit Amsterdam', url: 'https://vu.nl' },
-    ],
-    alumniOf: [
-      { '@type': 'CollegeOrUniversity', name: 'Vrije Universiteit Amsterdam', url: 'https://vu.nl' },
-      { '@type': 'CollegeOrUniversity', name: 'Seoul National University', url: 'https://en.snu.ac.kr' },
-    ],
-    knowsLanguage: ['pl', 'en', 'nl'],
-    knowsAbout: [
-      'artificial intelligence',
-      'machine learning',
-      'deep learning',
-      'knowledge distillation',
-      'equivariant neural networks',
-      'generative recommendation',
-      'large language models',
-      'agent memory',
-      'knowledge graphs',
-      'link prediction',
-      'computer vision',
-      'natural language processing',
-      'doxastic logic',
-      'AI ethics',
-    ],
-    award: [
-      'Scholarship of the Prime Minister of Poland, 2019 and 2021',
-      'FLEX scholarship of the US Department of State, 2019',
-      'Finalist of the Polish Innovations Olympiad, 2022',
-    ],
-  },
-};
+  home: urlFor('en').href,
+  portrait: new URL(portrait.src, Astro.site).href,
+  built: new Date().toISOString().slice(0, 10),
+});
 ---
 
 <!doctype html>
@@ -133,16 +87,18 @@ const profile = {
     <meta property="og:description" content={c.description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={c.title} />
+    <meta property="og:image:alt" content={c.cardAlt} />
     <meta property="profile:first_name" content={site.first} />
     <meta property="profile:last_name" content={site.last} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={c.title} />
     <meta name="twitter:description" content={c.description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+    <meta name="twitter:image:alt" content={c.cardAlt} />
+    {structured.map((data) => <script type="application/ld+json" set:html={jsonLd(data)} />)}
   </head>
   <body>
     {/* first in the body, after the security policy in the head, which lists its hash (src/data/inline.mjs) */}
@@ -155,33 +111,43 @@ const profile = {
         <button class="burger" type="button" aria-label={ui.sections} aria-expanded="false" aria-controls="sections">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2 Q12 6.6 21 7.1 M3 12.1 Q12 12.5 21 11.9 M3 16.9 Q12 17.3 21 17" /></svg>
         </button>
+        {/* Each ' ' below writes one space into the HTML between two neighbours that the style
+            sheet sets apart by itself (items of a row, or blocks under each other), so a browser
+            never draws it. It is there for readers that take the page without the style sheet, as
+            a search engine may: there "Slawomir" and "Meczynski" in two elements with nothing
+            between them are one word, "SlawomirMeczynski". Only between two neighbours, never
+            after the last one of a row: with a space at the end of a paragraph of links, the text
+            of the page as a script reads it (innerText) loses an empty line in Safari's engine. */}
         <div class="top-name">
-          <span>{site.name}</span>
+          <span>{site.name}</span>{' '}
           <span>{site.city}</span>
         </div>
         <nav aria-label="Page">
-          <a href="#works" class="hide-narrow">{ui.works}</a>
-          <a href="#brief" class="hide-narrow">{ui.inBrief}</a>
+          <a href="#works" class="hide-narrow">{ui.works}</a>{' '}
+          <a href="#brief" class="hide-narrow">{ui.inBrief}</a>{' '}
           <span class="sep" aria-hidden="true"></span>
-          <a href={site.github} class="hide-narrow" target="_blank" rel="noopener">GitHub</a>
-          <a href={site.linkedin} class="hide-narrow" target="_blank" rel="noopener">LinkedIn</a>
+          <a href={site.github} class="hide-narrow" target="_blank" rel="noopener">GitHub</a>{' '}
+          <a href={site.linkedin} class="hide-narrow" target="_blank" rel="noopener">LinkedIn</a>{' '}
           <span class="mail">
-            <a href={`mailto:${site.email}`}>{ui.email}</a>
+            <a href={`mailto:${site.email}`}>{ui.email}</a>{' '}
             <span class="mail-pop">
-              <span class="mail-address">{site.email}</span>
+              <span class="mail-address">{site.email}</span>{' '}
               <button type="button" class="mail-copy" data-copy={site.email} data-done={ui.copied}>
                 {ui.copy}
-              </button>
+              </button>{' '}
               <a class="mail-write" href={`mailto:${site.email}`}>{ui.write}</a>
             </span>
-          </span>
+          </span>{' '}
           <span class="sep hide-narrow" aria-hidden="true"></span>
           <span class="lang" role="group" aria-label={ui.language}>
             {
-              langs.map((l) => (
-                <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
-                  {l.toUpperCase()}
-                </a>
+              langs.map((l, i) => (
+                <Fragment>
+                  {i > 0 && ' '}
+                  <a href={urlFor(l).pathname} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+                    {l.toUpperCase()}
+                  </a>
+                </Fragment>
               ))
             }
           </span>
@@ -210,7 +176,7 @@ const profile = {
             <span>{c.role}</span>
           </p>
           <h1>
-            <span>{site.first}</span>
+            <span>{site.first}</span>{' '}
             <span><em>{site.last}</em></span>
           </h1>
           <div class="statement">
@@ -241,8 +207,8 @@ const profile = {
             </ul>
           </div>
           <p class="hero-links mono">
-            <a href={site.github} target="_blank" rel="noopener">GitHub</a>
-            <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <a href={site.github} target="_blank" rel="noopener">GitHub</a>{' '}
+            <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>{' '}
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
@@ -292,7 +258,7 @@ const profile = {
               return (
                 <li>
                   <p class="listing-head">
-                    <span class="listing-name">{t.name}</span>
+                    <span class="listing-name">{t.name}</span>{' '}
                     <span class="mono">{t.tag}</span>
                   </p>
                   <p class="listing-text">{t.note}</p>
@@ -320,7 +286,7 @@ const profile = {
               return (
                 <li>
                   <p class="listing-head">
-                    <span class="listing-name">{t.name}</span>
+                    <span class="listing-name">{t.name}</span>{' '}
                     <span class="mono">{t.tag}</span>
                   </p>
                   {t.note && <p class="listing-text">{t.note}</p>}
@@ -396,7 +362,7 @@ const profile = {
               return (
                 <li>
                   <p class="listing-head">
-                    <span class="listing-name">{t.name}</span>
+                    <span class="listing-name">{t.name}</span>{' '}
                     <span class="mono">{t.tag}</span>
                   </p>
                   <p class="listing-text">{t.note}</p>
@@ -404,15 +370,18 @@ const profile = {
                     <ul class="listing-sites">
                       {s.sites.map((w) => (
                         <li>
-                          <span>{t.sites?.[w.key]}</span>
+                          <span>{t.sites?.[w.key]}</span>{' '}
                           <span class="work-links">
                             <a href={w.href} target="_blank" rel="noopener">
                               {ui.linkLabels.site ?? 'site'}
                             </a>
                             {w.code && (
-                              <a href={w.code} target="_blank" rel="noopener">
-                                {ui.linkLabels.code ?? 'code'}
-                              </a>
+                              <Fragment>
+                                {' '}
+                                <a href={w.code} target="_blank" rel="noopener">
+                                  {ui.linkLabels.code ?? 'code'}
+                                </a>
+                              </Fragment>
                             )}
                           </span>
                         </li>
@@ -421,10 +390,13 @@ const profile = {
                   )}
                   {s.links.length > 0 && (
                     <p class="work-links">
-                      {s.links.map((l) => (
-                        <a href={l.href} target="_blank" rel="noopener">
-                          {t.linkLabels?.[l.label] ?? l.label}
-                        </a>
+                      {s.links.map((l, i) => (
+                        <Fragment>
+                          {i > 0 && ' '}
+                          <a href={l.href} target="_blank" rel="noopener">
+                            {t.linkLabels?.[l.label] ?? l.label}
+                          </a>
+                        </Fragment>
                       ))}
                     </p>
                   )}
@@ -454,8 +426,8 @@ const profile = {
           <div class="contact-card">
             <p class="mono">{ui.contact}</p>
             <p class="contact-note">{c.contactNote}</p>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.github} target="_blank" rel="me noopener">github.com/slawmecz</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>{' '}
+            <a href={site.github} target="_blank" rel="me noopener">github.com/slawmecz</a>{' '}
             <a href={site.linkedin} target="_blank" rel="me noopener">linkedin.com/in/slaw-mecz</a>
           </div>
           <div class="aside">
@@ -492,10 +464,10 @@ const profile = {
 
     <footer class="foot">
       <div class="foot-inner mono">
-        <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>
-        <span>{ui.plotted}</span>
+        <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>{' '}
+        <span>{ui.plotted}</span>{' '}
         <span class="foot-seed">
-          <span>{ui.seed} <span data-seed>48213</span></span>
+          <span>{ui.seed} <span data-seed>48213</span></span>{' '}
           <button type="button" data-replot-all>{ui.replot}</button>
         </span>
       </div>

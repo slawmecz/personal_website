@@ -119,3 +119,45 @@ export async function labelProblems(page: Page, grow = 0.06): Promise<string[]> 
     return problems;
   }, grow);
 }
+
+// Words that run together for a reader without the style sheet, which is how a search engine
+// may read a page. There only the elements that are blocks by themselves (a paragraph, a
+// heading, a list item) keep their text apart: any other two neighbours with no space between
+// them become one word, "SlawomirMeczynski". The page is read as the server sends it, before
+// any script. Drawings are left out: each of their labels is placed by itself.
+export async function runTogether(page: Page, path: string): Promise<string[]> {
+  const html = await (await page.request.get(path)).text();
+  return page.evaluate((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const blocks = new Set(
+      'ADDRESS ARTICLE ASIDE BLOCKQUOTE BODY BR DD DETAILS DIV DL DT FIGCAPTION FIGURE FOOTER H1 H2 H3 H4 H5 H6 HEADER HR LI MAIN NAV OL P SECTION SUMMARY UL'.split(' '),
+    );
+    const found: string[] = [];
+    // the text read last, and what began or ended since: a block, or an element of another kind
+    let before = '';
+    let apart = true;
+    let crossed = false;
+    const read = (node: Node) => {
+      if (node.nodeType === 3) {
+        const text = node.textContent ?? '';
+        if (text === '') return;
+        if (before !== '' && !apart && crossed && !/\s$/.test(before) && !/^\s/.test(text)) {
+          found.push(`${before.slice(-24)} + ${text.slice(0, 24)}`);
+        }
+        before = text;
+        apart = false;
+        crossed = false;
+        return;
+      }
+      if (node.nodeType !== 1 || ['svg', 'script', 'style'].includes(node.nodeName.toLowerCase())) return;
+      const block = blocks.has(node.nodeName);
+      if (block) apart = true;
+      else crossed = true;
+      node.childNodes.forEach(read);
+      if (block) apart = true;
+      else crossed = true;
+    };
+    read(doc.body);
+    return found;
+  }, html);
+}

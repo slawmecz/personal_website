@@ -11,8 +11,11 @@ export interface WorkText {
 export interface Content {
   lang: Lang;
   langName: string;
+  // the line a search engine shows as the link to the page, and the lines under it
   title: string;
   description: string;
+  // what the picture shown with a link to the site says (public/og.jpg), for those who cannot see it
+  cardAlt: string;
   jobTitle: string;
   role: string;
   statement: string[];

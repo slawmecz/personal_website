@@ -3,9 +3,10 @@ import type { Content } from './types';
 export const nl: Content = {
   lang: 'nl',
   langName: 'Nederlands',
-  title: 'Slawomir Meczynski, onderzoeker in kunstmatige intelligentie',
+  title: 'Slawomir Meczynski, AI-onderzoeker: embodied AI, 3D vision',
   description:
-    'Slawomir Meczynski doet onderzoek naar kunstmatige intelligentie aan de Universiteit van Amsterdam: kennisdistillatie, symmetrie in neurale netwerken, embodied agents, 3D-reconstructie en veiligere trainingsdata.',
+    'Slawomir Meczynski doet AI-onderzoek aan de Universiteit van Amsterdam, in de industrie en in 2027 aan de ETH Zürich: embodied AI, 3D-reconstructie, LLM-agents.',
+  cardAlt: 'Slawomir Meczynski, onderzoeker in kunstmatige intelligentie',
   jobTitle: 'Onderzoeker in kunstmatige intelligentie',
   role: 'Onderzoeker, kunstmatige intelligentie',
   statement: [

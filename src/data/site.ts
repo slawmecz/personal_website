@@ -8,6 +8,8 @@ export const site = {
   email: 'slaw.mecz@gmail.com',
   github: 'https://github.com/slawmecz',
   linkedin: 'https://www.linkedin.com/in/slaw-mecz/',
+  // the day of the first version of the site
+  created: '2026-12-01',
   research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
   // logos beside the lines of the Study group in In brief, in the order of those lines
   study: ['eth', 'uva', 'snu', 'vu', 'fruitport', 'zse', 'psm'],

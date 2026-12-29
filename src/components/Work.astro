@@ -21,10 +21,14 @@ const { work, text, ui, lang, index } = Astro.props;
     {
       work.links && (
         <p class="work-links">
-          {work.links.map((l) => (
-            <a href={l.href} target="_blank" rel="noopener">
-              {ui.linkLabels[l.label] ?? l.label}
-            </a>
+          {/* the space between two links is for readers without the style sheet (see the layout) */}
+          {work.links.map((l, i) => (
+            <Fragment>
+              {i > 0 && ' '}
+              <a href={l.href} target="_blank" rel="noopener">
+                {ui.linkLabels[l.label] ?? l.label}
+              </a>
+            </Fragment>
           ))}
         </p>
       )

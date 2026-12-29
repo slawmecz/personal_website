@@ -3,9 +3,10 @@ import type { Content } from './types';
 export const en: Content = {
   lang: 'en',
   langName: 'English',
-  title: 'Slawomir Meczynski, researcher in artificial intelligence',
+  title: 'Slawomir Meczynski, AI researcher: embodied AI, 3D vision',
   description:
-    'Slawomir Meczynski does research in artificial intelligence at the University of Amsterdam: knowledge distillation, symmetry in neural networks, embodied agents, 3D reconstruction and safer training data.',
+    'Slawomir Meczynski does AI research at the University of Amsterdam, in 2027 at ETH Zurich, and in industry: embodied AI, 3D reconstruction, LLM agents.',
+  cardAlt: 'Slawomir Meczynski, researcher in artificial intelligence',
   jobTitle: 'Researcher in artificial intelligence',
   role: 'Researcher, artificial intelligence',
   statement: [
