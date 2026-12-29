@@ -15,6 +15,7 @@ import BriefGroup from '../components/BriefGroup.astro';
 import { site } from '../data/site';
 import { works } from '../data/works';
 import { languageScript, plotterFlagScript } from '../data/inline.mjs';
+import { counterEndpoint } from '../data/counter.mjs';
 import { content, langs, langPath } from '../i18n';
 import type { Lang } from '../i18n/types';
 
@@ -506,5 +507,7 @@ const profile = {
       import { boot } from '../plotter/engine';
       boot();
     </script>
+    {/* the visit counter (src/data/counter.mjs): GoatCounter's script, served from this site */}
+    <script is:inline async src={`${base}/goatcounter.js`} data-goatcounter={counterEndpoint}></script>
   </body>
 </html>
