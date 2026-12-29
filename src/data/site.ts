@@ -7,7 +7,7 @@ export const site = {
   city: 'Amsterdam',
   email: 'slaw.mecz@gmail.com',
   github: 'https://github.com/slawmecz',
-  linkedin: 'https://www.linkedin.com/in/slawomir-meczynski/',
+  linkedin: 'https://www.linkedin.com/in/slaw-mecz/',
   research: [{ key: 'robots' }, { key: 'scenes' }, { key: 'genosen' }, { key: 'nebula' }],
   // logos beside the lines of the Study group in In brief, in the order of those lines
   study: ['eth', 'uva', 'snu', 'vu', 'fruitport', 'zse', 'psm'],
