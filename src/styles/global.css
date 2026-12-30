@@ -1636,7 +1636,7 @@ html.js .plot:not([data-state]) .pen-head {
   }
 }
 
-/* a small dog trots along the line above the footer now and then */
+/* a small dog walks along the line above the footer: 12 s across, then 8 s out of sight */
 
 .track {
   position: relative;
@@ -1658,7 +1658,7 @@ html.js .plot:not([data-state]) .pen-head {
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: translateX(-70px);
-  animation: cross 47s linear infinite;
+  animation: cross 20s linear infinite;
   cursor: default;
 }
 
@@ -1668,7 +1668,7 @@ html.js .plot:not([data-state]) .pen-head {
 }
 
 .critter .body {
-  animation: bob 0.32s ease-in-out infinite;
+  animation: bob 0.4s ease-in-out infinite;
 }
 
 .critter .head,
@@ -1686,11 +1686,11 @@ html.js .plot:not([data-state]) .pen-head {
 }
 
 .critter .legs {
-  animation: gait 0.32s steps(1, end) infinite;
+  animation: gait 0.4s steps(1, end) infinite;
 }
 
 .critter .legs.b {
-  animation-delay: 0.16s;
+  animation-delay: 0.2s;
 }
 
 .critter .legs.rest {
@@ -1732,7 +1732,7 @@ html.js .plot:not([data-state]) .pen-head {
   0% {
     transform: translateX(-70px);
   }
-  18% {
+  60% {
     transform: translateX(100vw);
   }
   100% {
