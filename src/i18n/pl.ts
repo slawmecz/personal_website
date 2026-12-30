@@ -188,7 +188,7 @@ export const pl: Content = {
     },
     scenes: {
       name: 'Rekonstrukcja 3D z niewielu ujęć',
-      tag: 'Projekt badawczy, Uniwersytet Amsterdamski',
+      tag: 'Projekt badawczy, ETH Zürich i Uniwersytet Amsterdamski',
       note: 'Rekonstrukcja całych wnętrz metodą 3D Gaussian Splatting z zaledwie kilku zdjęć. Sednem problemu jest pogodzenie dwóch celów: modele generatywne muszą uzupełnić to, czego nie pokazuje żadne zdjęcie, a geometria ma pozostać wierna temu, co zdjęcia pokazują, prowadzona przez priory z modeli bazowych 3D. Na holenderskim superkomputerze krajowym dostroiłem wielowidokowy model dyfuzyjny o 5 miliardach parametrów i rozszerzyłem go o warunkowanie głębią, prowadzenie przekształconymi zdjęciami, opisy scen z modelu wizyjno-językowego, funkcje straty spójności głębi i spójności między widokami oraz własne ograniczenia geometryczne wewnątrz pętli generowania. Ewaluacja ocenia osobno obszary widoczne i niewidoczne na zdjęciach, z przedziałami ufności, planami analizy ustalonymi z góry i porównaniem z najnowszymi metodami z czołówki. Praca zmierza ku nowej architekturze, która godzi wierną rekonstrukcję z generatywnym uzupełnianiem.',
     },
     genosen: {

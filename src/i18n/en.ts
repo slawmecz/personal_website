@@ -188,7 +188,7 @@ export const en: Content = {
     },
     scenes: {
       name: 'Sparse-view 3D reconstruction',
-      tag: 'Research project, University of Amsterdam',
+      tag: 'Research project, ETH Zurich and University of Amsterdam',
       note: 'Reconstructing whole indoor scenes with 3D Gaussian Splatting from only a handful of photos. The core problem is reconciling two goals: generative models must complete what no photo shows, while the geometry stays faithful to what the photos do show, guided by priors from 3D foundation models. I fine-tuned a 5-billion-parameter multi-view diffusion model on the Dutch national supercomputer and extended it with depth conditioning, warped-photo guidance, scene captions from a vision-language model, depth and multi-view consistency losses, and geometric constraints of my own inside the generation loop. The evaluation scores seen and unseen regions separately, with confidence intervals, analysis plans fixed in advance and comparisons against recent state-of-the-art methods. The work is building toward a new architecture that balances faithful reconstruction with generative completion.',
     },
     genosen: {

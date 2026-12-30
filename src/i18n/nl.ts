@@ -188,7 +188,7 @@ export const nl: Content = {
     },
     scenes: {
       name: '3D-reconstructie uit weinig beelden',
-      tag: 'Onderzoeksproject, Universiteit van Amsterdam',
+      tag: 'Onderzoeksproject, ETH Zürich en Universiteit van Amsterdam',
       note: 'Complete binnenruimtes reconstrueren met 3D Gaussian Splatting uit maar een handvol foto\'s. De kern van het probleem is twee doelen te verenigen: generatieve modellen moeten aanvullen wat geen enkele foto laat zien, terwijl de geometrie trouw blijft aan wat de foto\'s wel tonen, gestuurd door priors uit 3D-foundationmodellen. Op de nationale supercomputer heb ik een multiview-diffusiemodel met 5 miljard parameters gefinetuned en uitgebreid met diepteconditionering, sturing met geprojecteerde foto\'s, scènebeschrijvingen van een vision-languagemodel, verliestermen voor diepte- en multiviewconsistentie, en eigen geometrische beperkingen binnen de generatielus. De evaluatie scoort geziene en ongeziene gebieden apart, met betrouwbaarheidsintervallen, vooraf vastgelegde analyseplannen en vergelijkingen met recente state-of-the-art-methoden. Het werk leidt naar een nieuwe architectuur die getrouwe reconstructie in balans brengt met generatieve aanvulling.',
     },
     genosen: {
